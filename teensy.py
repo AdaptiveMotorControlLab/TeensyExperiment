@@ -13,6 +13,7 @@ import serial
 import time
 import threading
 import pandas
+import struct
 
 class Teensy(object):
 
@@ -45,25 +46,22 @@ class Teensy(object):
             buffer = buffer + self.ser.read(self.ser.in_waiting)
             if b'\n' in buffer:
                 lines = buffer.split(b'\n')
-                last_received = lines[-2]
+                last_received = lines[-2].decode()
                 buffer = lines[-1]
-                try:
-                    this_read = [ord(x) for x in last_received.decode()]
-                    if len(this_read)==len(self.inputs):
-                        self.input_data.append([time.time()]+this_read)
-                except:
-                    pass
+                this_read = np.array(last_received.split(','), dtype=float)
+                if len(this_read)==len(self.inputs):
+                    self.input_data.append([time.time()]+this_read.tolist())
 
     def start_read_buffer(self):
         self.reading = True
         threading.Thread(target=self.read_on_thread).start()
 
     def read(self, index=-1, input=None):
-        keys = ('time',)+self.inputs
+        keys = ['time']+self.inputs
         vals = self.input_data[index]
         return_dict = {}
-        for key, val in keys, vals:
-            return_dict[key] = val
+        for i in range(len(keys)):
+            return_dict[keys[i]] = vals[i]
 
         if input is None:
             return return_dict
@@ -76,12 +74,10 @@ class Teensy(object):
             print("WARNING :: did not provide the correct number of parameters for the command. No command was sent!")
         else:
             self.output_data.append([time.time(), output] + params)
-            command = self.outputs[output]['command']
+            command = self.outputs[output]['command'].encode()
             for i in range(len(params)):
-                command += chr(params[i])
-
-            print("writing :: %s" % command)
-            self.ser.write(command.encode())
+                command += struct.pack('I', params[i])
+            self.ser.write(command)
             self.ser.flush()
 
     def stop(self):
@@ -91,7 +87,7 @@ class Teensy(object):
         if format is 'array':
             return np.array(self.input_data)
         elif format is 'frame':
-            df = pandas.DataFrame(self.input_data)
+            df = pandas.DataFrame(np.getfromtxt('teensy_temp.csv', delimiter=','))
             df.columns = ['time']+self.inputs
             return df
 

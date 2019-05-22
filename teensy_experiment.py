@@ -5,15 +5,18 @@ GUI to run teensy experiments
 GK 05/07/2019
 '''
 
-import system_setup
 import os
 import json
-from tkinter import Tk, Label, Button, Entry, Radiobutton, END, IntVar, StringVar
+import pickle
+from tkinter import Tk, Label, Button, Entry, Radiobutton, END, LEFT, IntVar, StringVar
 from tkinter.ttk import Combobox
 import numpy as np
 import importlib
 import threading
 import datetime
+import time
+
+import system_setup
 from teensy import Teensy
 
 class TeensyExperimentGUI(object):
@@ -28,7 +31,7 @@ class TeensyExperimentGUI(object):
     def connect_teensy(self):
         teensy_info = self.setup['rigs'][self.rig.get()]
         self.teensy = Teensy(teensy_info['port'], teensy_info['baudrate'], teensy_info['inputs'], teensy_info['outputs'])
-        print("connected to rig %s" % self.rig.get())
+        self.rig_button['text'] = "Connected to Rig %s" % self.rig.get()
 
     def submit_params(self, window, entries):
         index = 0
@@ -72,22 +75,61 @@ class TeensyExperimentGUI(object):
     def init_task(self):
         task_info = self.setup['tasks'][self.task_name.get()]
         task_module_name = "tasks." + self.task_name.get()
-        print(task_module_name)
         task_module = importlib.import_module(task_module_name)
         task_object = getattr(task_module, task_info['object'])
         self.task = task_object(self.teensy, **task_info['params'])
+        self.task_label = Label(self.window, text="Task :: %s" % self.task_name.get())
+        self.task_label.grid(row=self.init_task_button.grid_info()['row']+1, column=1)
+        try:
+            self.reset_progress_labels()
+        except:
+            pass
+        finally:
+            self.info_labels=[]
+            self.value_labels=[]
+
+    def print_task_progress(self, info):
+        index = 0
+        if len(self.info_labels)==0:
+            for k, v in info.items():
+                self.info_labels.append(Label(self.window, text=k+': '))
+                self.info_labels[-1].grid(row=self.next_row+index, column=0)
+                self.value_labels.append(Label(self.window, text=str(v)))
+                self.value_labels[-1].grid(row=self.next_row+index, column=1)
+                index += 1
+        else:
+            for k, v in info.items():
+                self.value_labels[index]['text'] = str(v)
+                index += 1
+
+    def reset_progress_labels(self):
+        index = 0
+        while index < len(self.info_labels):
+            self.info_labels[index].destroy()
+            self.value_labels[index].destroy()
+            index += 1
 
     def run_task_on_thread(self):
-        print("starting task...")
         self.task.start()
+        task_start = time.time()
+        next_print = task_start + .1
         continue_task = True
         while continue_task and self.task_on.get():
-            continue_task = self.task.loop()
+            continue_task, info = self.task.loop()
+            if time.time()>next_print:
+                self.print_task_progress(info)
+                next_print += .1
+
         self.task.stop()
-        print("task stopped!")
+        self.task_on.set(0)
 
     def run_task(self):
-        threading.Thread(target=self.run_task_on_thread).start()
+        self.task_thread = threading.Thread(target=self.run_task_on_thread).start()
+
+    def dump_data(self, data_to_save, filename, window):
+        pickle.dump(data_to_save, open(filename, 'wb'))
+        Label(window, text="File saved to %s" % filename).pack()
+        Button(window, text="Close", command=lambda: window.quit()).pack()
 
     def save_data(self):
         dir = self.setup['tasks'][self.task_name.get()]['out_dir']
@@ -96,17 +138,34 @@ class TeensyExperimentGUI(object):
         yyyy = str(date.year)
         mm = str(date.month) if date.month >= 10 else '0'+str(date.month)
         dd = str(date.day) if date.day >= 10 else '0'+str(date.day)
-        filename = os.path.normpath(dir+'/'+sub+'_'+yyyy+'-'+mm+'-'+dd+'_'+self.attempt.get())
-        json.dump(open(filename,'w'), self.task.get_data())
+        filename = os.path.normpath(dir+'/'+sub+'_'+yyyy+'-'+mm+'-'+dd+'_'+self.attempt.get()+'.pickle')
+        data_to_save = self.task.get_data()
+        file_window = Tk()
+        if os.path.isfile(filename):
+            Label(file_window, text="File %s already exists!\nOverwrite, change attempt number, or cancel?" % filename).pack()#grid(row=0,column=0,rowspan=2,columnspan=2)
+            Button(file_window, text="Overwrite", command=lambda: self.dump_data(data_to_save, filename, file_window)).pack()#grid(row=2,column=0,columnspan=2)
+            Button(file_window, text="Cancel", command=lambda: file_window.quit()).pack()
+        else:
+            self.dump_data(data_to_save, filename, file_window)
+        file_window.mainloop()
+        file_window.destroy()
 
     def close_window(self):
-        try:
-            self.teensy.stop()
-        except:
-            pass
-        finally:
-            self.window.quit()
-            self.window.destroy()
+
+        if self.task_on.get():
+            task_open_window = Tk()
+            Label(task_open_window, text="Task is currently open. Please stop task before closing.").pack()
+            Button(task_open_window, text="Ok", command=lambda: task_open_window.quit()).pack()
+            task_open_window.mainloop()
+            task_open_window.destroy()
+        else:
+            try:
+                self.teensy.stop()
+            except Exception as e:
+                print(e)
+            finally:
+                self.window.quit()
+                self.window.destroy()
 
     def create_gui(self):
         window = Tk()
@@ -122,7 +181,8 @@ class TeensyExperimentGUI(object):
         self.rig_entry.grid(sticky="nsew", row=cur_row, column=1)
         cur_row += 1
 
-        Button(window, text="Connect To Rig", command=self.connect_teensy).grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
+        self.rig_button = Button(window, text="Connect To Rig", command=self.connect_teensy)
+        self.rig_button.grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
         cur_row += 1
 
         # Empty line
@@ -161,7 +221,8 @@ class TeensyExperimentGUI(object):
         Button(window, text="Edit Task Parameters", command=self.edit_task).grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
         cur_row += 1
 
-        Button(window, text="Initialize Task", command=self.init_task).grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
+        self.init_task_button = Button(window, text="Initialize Task", command=self.init_task)
+        self.init_task_button.grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
         cur_row += 1
 
         # Empty line
@@ -190,6 +251,7 @@ class TeensyExperimentGUI(object):
         # close
         Button(window, text="Close", command=self.close_window).grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
 
+        self.next_row = cur_row + 1
         return window
 
     def run_gui(self):

@@ -10,10 +10,11 @@ class Task(object):
 
     def __init__(self, teensy):
         self.teensy = teensy
-
+        self.teensy.reset()
 
     def start(self):
         self.teensy.write('start')
+        self.task_on = True
         self.start_time = time.time()
 
     def stop(self):
@@ -23,4 +24,5 @@ class Task(object):
         pass
 
     def get_data(self):
-        pass
+        return {'inputs' : self.teensy.get_input_data(),
+                'outputs' : self.teensy.get_output_data()}
