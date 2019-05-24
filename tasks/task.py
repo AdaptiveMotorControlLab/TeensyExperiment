@@ -5,6 +5,7 @@ GK 05/07/2019
 '''
 
 import time
+import numpy as np
 
 class Task(object):
 
@@ -24,5 +25,9 @@ class Task(object):
         pass
 
     def get_data(self):
-        return {'inputs' : self.teensy.get_input_data(),
+        input_data = self.teensy.get_input_data()
+        input_dict = {}
+        for i in range(len(self.teensy.inputs)):
+            input_dict[self.teensy.inputs[i]] = np.array([x[i] for x in input_data])
+        return {'inputs' : input_dict,
                 'outputs' : self.teensy.get_output_data()}

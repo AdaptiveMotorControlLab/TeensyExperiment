@@ -54,7 +54,7 @@ class Teensy(object):
 
     def start_read_buffer(self):
         self.reading = True
-        threading.Thread(target=self.read_on_thread).start()
+        threading.Thread(target=self.read_on_thread, daemon=True).start()
 
     def read(self, index=-1, input=None):
         keys = ['time']+self.inputs
