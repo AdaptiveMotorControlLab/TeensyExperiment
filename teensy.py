@@ -57,6 +57,9 @@ class Teensy(object):
         threading.Thread(target=self.read_on_thread, daemon=True).start()
 
     def read(self, index=-1, input=None):
+        # if abs(index) > len(self.input_data):
+        #     return {}
+
         keys = ['time']+self.inputs
         vals = self.input_data[index]
         return_dict = {}
@@ -84,12 +87,11 @@ class Teensy(object):
         self.reading = False
 
     def get_input_data(self, format='array'):
-        if format is 'array':
-            return np.array(self.input_data)
-        elif format is 'frame':
-            df = pandas.DataFrame(np.getfromtxt('teensy_temp.csv', delimiter=','))
-            df.columns = ['time']+self.inputs
-            return df
+        return np.array(self.input_data)
+        # elif format is 'frame':
+        #     df = pandas.DataFrame(np.getfromtxt('teensy_temp.csv', delimiter=','))
+        #     df.columns = ['time']+self.inputs
+        #     return df
 
     def get_output_data(self):
         return self.output_data

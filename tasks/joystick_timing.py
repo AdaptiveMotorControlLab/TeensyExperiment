@@ -10,10 +10,11 @@ import time
 
 class JoystickTiming(Task):
 
-    def __init__(self, teensy, target_y=40, hold_time=[1,0], release=False, reward=100, timeout_reward=0, max_rewards=500, max_time=1800):
+    def __init__(self, teensy, target_y=5, hold_time=[0.5,0], release=False, reward=100, timeout_reward=0, max_rewards=500, max_time=1800):
         super().__init__(teensy)
+        self.target_y = target_y
         self.joystick = Joystick(self.teensy, locations = np.array([[-1000,1000,-1000,target_y],[-1000,1000,target_y,1000]]))
-        self.locations = ["base", "forward"]
+        self.locations = ["base", "target"]
         self.release = release
         self.reward_location = 0 if self.release else 1
         self.hold_time = np.array(hold_time)
@@ -28,36 +29,37 @@ class JoystickTiming(Task):
         self.timeout_reward = timeout_reward if timeout_reward > 0 else np.Inf
         self.timeout_rewards = 0
         self.time_since_reward = 0
-        self.last_loop = time.time()
+        self.last_reward_time = 0
 
     def loop(self):
 
         cur_time = time.time()-self.start_time
         self.location, self.location_time = self.joystick.get_location(np.max(self.hold_time))
+        self.time_since_reward = cur_time - self.last_reward_time
 
         if (self.location == self.reward_location) & (self.location_time >= self.hold_time[self.location]):
             if not self.rew_delivered:
                 self.rew_delivered = True
                 self.teensy.write('water', [self.reward])
                 self.teensy.write('led', [self.reward])
+                self.last_reward_time = cur_time
                 self.n_rewards += 1
-                self.time_since_reward = 0
-        elif (self.location == (not self.reward_location)) & (self.location_time >= self.hold_time[self.location]):
-            self.rew_delivered = False
-            self.time_since_reward += cur_time - self.last_loop
+                self.last_reward_time = cur_time
         elif self.time_since_reward > self.timeout_reward:
             self.teensy.write('water', [self.reward])
             self.teensy.write('led', [self.reward])
+            self.last_reward_time = cur_time
             self.timeout_rewards += 1
-            self.time_since_reward = 0
-        else:
-            self.time_since_reward += cur_time - self.last_loop
-        self.last_loop = cur_time
+            self.last_reward_time = cur_time
+        elif (self.location == (not self.reward_location)) & (self.location_time >= self.hold_time[self.location]):
+            self.rew_delivered = False
 
         print_info = {'time' : round(cur_time, 1),
+                      'joystick_y' : self.teensy.read(input='joystick_y'),
                       'location' : self.locations[self.location],
                       'location time' : round(self.location_time, 1),
                       'rewards' : self.n_rewards,
+                      'timeout_rewards' : self.timeout_rewards,
                       'lick' : self.teensy.read(input='lick')}
 
         if (self.n_rewards < self.max_rewards) & (cur_time < self.max_time):
@@ -71,7 +73,7 @@ class JoystickTiming(Task):
         for i in range(len(self.teensy.inputs)):
             input_dict[self.teensy.inputs[i]] = np.array([x[i] for x in input_data])
         return {'start_time' : self.start_time,
-                'target_value' : 40,
+                'target_value' : self.target_y,
                 'hold_time' : self.hold_time,
                 'release' : self.release,
                 'reward' : self.reward,

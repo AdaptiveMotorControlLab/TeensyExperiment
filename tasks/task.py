@@ -13,16 +13,35 @@ class Task(object):
         self.teensy = teensy
         self.teensy.reset()
 
+        self.states = []
+        self.state = None
+        self.state_entries = []
+        self.state_session = []
+
+        self.cur_time = 0
+
     def start(self):
         self.teensy.write('start')
         self.task_on = True
+        time.sleep(.01)
         self.start_time = time.time()
 
-    def stop(self):
-        self.teensy.write('stop')
+    def move_to_state(self, state):
+        state_num = np.where(np.array(self.states) == state)[0][0]
+        self.state = state_num
+        self.state_entry = self.cur_time
+        self.state_entries.append(self.cur_time)
+        self.state_session.append(state)
+
+    def uniform_random(self, mean, range):
+        return mean + 2*range*(np.random.random()-0.5)
 
     def loop(self):
         pass
+
+
+    def stop(self):
+        self.teensy.write('stop')
 
     def get_data(self):
         input_data = self.teensy.get_input_data()
