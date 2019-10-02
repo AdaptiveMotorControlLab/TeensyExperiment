@@ -93,26 +93,53 @@ class PassiveTiming(Task):
 
 class ActiveTiming(Task):
 
-    def __init__(self, teensy, delay=[1.25], epoch_times=[1200], error_threshold=.25, reward=100):
+    def __init__(self, teensy, delay=1.25, epoch_times=900, p_opto_trial=0.0, opto_delay=0.7, opto_stim_freq=30, opto_pulse_dur=3, error_threshold=.25, reward=100):
         super().__init__(teensy)
 
-        self.delay = delay if type(delay) is list else [delay]
         self.epoch_times = epoch_times if type(epoch_times) is list else [epoch_times]
         self.epoch_times = np.cumsum(epoch_times)
         self.error_threshold = error_threshold
         self.reward = reward
-        self.rew_freq = rew_freq
-        self.err_freq = err_freq
+
+        # argument check
+        check = True
+        n_epochs = len(self.epoch_times)
+        if type(delay) is list:
+            if len(delay) != n_epochs:
+                check = False
+        if type(p_opto_trial) is list:
+            if len(p_opto_trial) != n_epochs:
+                check = False
+        if type(opto_delay) is list:
+            if len(opto_delay) != n_epochs:
+                check = False
+        if type(opto_stim_freq) is list:
+            if len(opto_stim_freq) != n_epochs:
+                check = False
+        if type(opto_pulse_dur) is list:
+            if len(opto_puse_dur) != n_epochs:
+                check = False
+        if not check:
+            raise Exception('Arguments have incorrect lengths!')
+
+        self.delay = delay if type(delay) is list else [delay for n in range(n_epochs)]
+        self.p_opto_trial = p_opto_trial if type(p_opto_trial) is list else [p_opto_trial for n in range(n_epochs)]
+        self.opto_delay = opto_delay if type(opto_delay) is list else [opto_delay for n in range(n_epochs)]
+        self.opto_stim_freq = opto_stim_freq if type(opto_stim_freq) is list else [opto_stim_freq for n in range(n_epochs)]
+        self.opto_pulse_dur = opto_pulse_dur if type(opto_pulse_dur) is list else [opto_pulse_dur for n in range(n_epochs)]
 
         self.states = np.array(["delay", "response"])
         self.move_to_state("response")
         self.state_entry = 0
         self.epoch = 0
+        self.this_opto_trial = False
+        self.laser_on = False
 
         self.lick_times = [0]
         self.reward_times = []
         self.error_times = []
         self.response_time = []
+        self.opto_trial = []
         self.iri = []
         self.delay_at_response = []
         self.n_rewards = 0
@@ -126,6 +153,7 @@ class ActiveTiming(Task):
         self.response_time.append(self.cur_time)
         self.iri.append(self.cur_time-self.lick_times[-1])
         self.delay_at_response.append(self.delay[self.epoch])
+        self.opto_trial.append(self.this_opto_trial)
 
     def loop(self):
 
@@ -147,18 +175,29 @@ class ActiveTiming(Task):
                     self.n_errors += 1
                 self.lick_times.append(self.cur_time)
                 self.move_to_state("delay")
+            elif (self.this_opto_trial) and (not self.laser_on) and (self.cur_time-self.state_entry > self.opto_delay[self.epoch]*self.delay[self.epoch]):
+                self.teensy.write('opto_ttl', [int(self.opto_stim_freq[self.epoch]), int(self.opto_pulse_dur[self.epoch]), int(2e6)])
+                self.laser_on = True
             elif self.cur_time-self.state_entry > self.delay[self.epoch]:
                 self.move_to_state("response")
 
         elif self.states[self.state] == "response":
 
+            if (self.laser_on) and (self.cur_time-self.state_entry > (1-self.opto_delay[self.epoch])*self.delay[self.epoch]):
+                self.teensy.write('opto_ttl', [0, 0, 0])
+                self.laser_on = False
+
             if read['lick'] == 1:
+                self.deliver_reward()
                 self.count_response()
+                if self.laser_on:
+                    self.teensy.write('opto_ttl', [0, 0, 0])
+                    self.laser_on = False
                 self.lick_times.append(self.cur_time)
                 self.reward_times.append(self.cur_time)
-                self.deliver_reward()
                 self.n_rewards += 1
                 self.move_to_state("delay")
+                self.this_opto_trial = np.random.random() < self.p_opto_trial[self.epoch]
 
         self.last_lick = read['lick']
 
@@ -182,6 +221,10 @@ class ActiveTiming(Task):
         return {'start_time' : self.start_time,
                 'delay' : self.delay,
                 'epoch_times' : self.epoch_times,
+                'p_opto_trial' : self.p_opto_trial,
+                'opto_delay' : self.opto_delay,
+                'opto_stim_freq' : self.opto_stim_freq,
+                'opto_pulse_dur' : self.opto_pulse_dur,
                 'error_threshold' : self.error_threshold,
                 'n_rewards' : self.n_rewards,
                 'n_errors' : self.n_errors,
@@ -191,7 +234,8 @@ class ActiveTiming(Task):
                 'error_times' : self.error_times,
                 'response_time' : self.response_time,
                 'iri' : self.iri,
-                'delay_at_response' : self.delay_at_response}
+                'delay_at_response' : self.delay_at_response,
+                'opto_trial' : self.opto_trial}
 
 
 class Go(Task):

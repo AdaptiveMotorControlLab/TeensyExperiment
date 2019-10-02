@@ -18,5 +18,3 @@ dependencies:
     - python-dateutil==2.8.0
     - pytz==2019.1
     - six==1.12.0
-prefix: C:\Users\Mathis_Lab_3\Anaconda3\envs\teensy
-

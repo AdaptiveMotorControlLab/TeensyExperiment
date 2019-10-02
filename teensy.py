@@ -1,6 +1,6 @@
 """
 Teensy controller for experiments
-    -inputs and outputs are defined in teensyIO.json (created using teensyIO.py)
+    -inputs and outputs are defined in system_setup.json (created using system_setup.py)
     -consistently reads inputs over serial port at sampling rate defined by teensy
     -writes output over serial on command
 
@@ -72,9 +72,8 @@ class Teensy(object):
             return return_dict[input]
 
     def write(self, output, params=[]):
-
         if len(params) != len(self.outputs[output]['params']):
-            print("WARNING :: did not provide the correct number of parameters for the command. No command was sent!")
+            print("WARNING :: command = %s not sent; did not provide the correct number of parameters.\nParam needed = %d, param given = %d" % (output, len(self.outputs[output]['params']), len(params)))
         else:
             self.output_data.append([time.time(), output] + params)
             command = self.outputs[output]['command'].encode()

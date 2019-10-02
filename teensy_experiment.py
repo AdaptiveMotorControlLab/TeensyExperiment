@@ -12,6 +12,7 @@ from tkinter import Tk, Label, Button, Entry, Radiobutton, END, LEFT, IntVar, St
 from tkinter.ttk import Combobox
 import numpy as np
 import importlib
+import inspect
 import threading
 import datetime
 import time
@@ -26,10 +27,20 @@ class TeensyExperimentGUI(object):
         # load system setup from json file
         setup_file = os.path.normpath(os.path.dirname(os.path.realpath(__file__)) + '/system_setup.json')
         self.setup = json.load(open(setup_file, 'r'))
+        self.get_default_task_parameters()
         self.window = self.create_gui()
         self.task = None
         self.task_label = None
         self.connect = False
+
+    def get_default_task_parameters(self):
+        mod = importlib.import_module("tasks")
+        for t in self.setup['tasks']:
+            obj = getattr(mod, self.setup['tasks'][t]['object'])
+            args = inspect.getargspec(obj)
+            self.setup['tasks'][t]['params'] = {}
+            for i in range(2, len(args[0])):
+                self.setup['tasks'][t]['params'][args[0][i]] = args[3][i-2]
 
     def connect_teensy(self):
         if not self.connect:
