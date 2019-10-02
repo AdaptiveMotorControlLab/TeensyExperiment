@@ -42,15 +42,5 @@ class Joystick(object):
                 loc_time = read_time - last_time
                 index -= 1
             return loc, loc_time
-            #
-            # if loc_time > self.switch_time:
-            #     self.loc = loc
-            #     self.loc_time = loc_time
-            # else:
-            #     self.loc_time = min(max_time, self.loc_time+(read_time-last_read_time))
-            #
-            #
-            # return self.loc, self.loc_time
-
         except IndexError:
             return -1, 0

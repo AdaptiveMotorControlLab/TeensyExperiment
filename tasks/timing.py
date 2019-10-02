@@ -93,14 +93,14 @@ class PassiveTiming(Task):
 
 class ActiveTiming(Task):
 
-    def __init__(self, teensy, delay=[1.25], error_threshold=.25, epoch_times=[1200], reward=100, rew_freq=4000, err_freq=10000):
+    def __init__(self, teensy, delay=[1.25], epoch_times=[1200], error_threshold=.25, reward=100):
         super().__init__(teensy)
 
         self.delay = delay if type(delay) is list else [delay]
-        self.error_threshold = error_threshold
-        self.reward = reward
         self.epoch_times = epoch_times if type(epoch_times) is list else [epoch_times]
         self.epoch_times = np.cumsum(epoch_times)
+        self.error_threshold = error_threshold
+        self.reward = reward
         self.rew_freq = rew_freq
         self.err_freq = err_freq
 
