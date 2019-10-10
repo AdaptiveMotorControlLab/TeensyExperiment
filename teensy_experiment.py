@@ -182,7 +182,7 @@ class TeensyExperimentGUI(object):
         if self.task is None:
             self.no_task_window(False)
         else:
-            dir = self.setup['tasks'][self.task_name.get()]['out_dir']
+            dir = self.setup['out_dir']
             if not os.path.isdir(dir):
                 os.makedirs(dir)
             sub = self.subject.get()

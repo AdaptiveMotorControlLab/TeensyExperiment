@@ -11,17 +11,19 @@ import threading
 
 class PrimeWater(Task):
 
-    def __init__(self, teensy):
+    def __init__(self, teensy, reward=250):
         super().__init__(teensy)
         self.continuous = False
+        self.reward = reward
+        self.delay=250
 
     def deliver_water(self):
-        self.teensy.write('water', [100])
+        self.teensy.write('water', [self.reward])
 
     def deliver_water_loop(self):
         while self.continuous:
             self.deliver_water()
-            time.sleep(.2)
+            time.sleep(2*self.reward/1000)
 
     def deliver_water_continuous(self):
         self.continuous = True

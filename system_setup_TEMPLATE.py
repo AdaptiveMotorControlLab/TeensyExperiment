@@ -20,29 +20,32 @@ import json
 import numpy as np
 import os
 
-subjects = np.load('C:/Users/mathis_lab/Desktop/experiment_code/dropdownMenu6.npy').item()['Mouse']
+subjects = np.load('D:/data/datajoint/dropdownMenu6.npy').item()['Mouse']
 
-inputs = ['left_velocity', 'right_velocity']
+inputs = ['lick']
 
 outputs = {'start' : {'command' : 'A', 'params' : []},
            'stop' : {'command' : 'Z', 'params' : []},
-           'left_velocity' : {'command' : 'L', 'params' : ['velocity (int rpm)']},
-           'right_velocity' : {'command' : 'R', 'params' : ['velocity (int rpm)']}}
+           'water' : {'command' : 'W', 'params' : ['time (ms)']},
+           'tone' : {'command' : 'T', 'params' : ['frequency (Hz)', 'time (ms)']},
+           'led_center' : {'command' : 'C', 'params' : ['time (ms)']},
+           'led_left' : {'command' : 'L', 'params' : ['time (ms)']},
+           'led_right' : {'command' : 'R', 'params' : ['time (ms)']},
+           'opto_ttl' : {'command' : 'O', 'params' : ['pulse frequency (Hz)', 'pulse duration (ms)', 'stimulation time (ms)']},
+           'ephys_ttl' : {'command' : 'E', 'params' : ['time (ms)']}}
 
-rigs = {'8' : {'port' : 'COM3',
+rigs = {'7' : {'port' : 'COM10',
                'baudrate' : 2000000,
                'inputs' : inputs,
                'outputs' : outputs}}
 
-tasks = {'split_belt_treadmill' : {'object' : 'SplitBeltTreadmill',
-                                   'params' : {'left_velocity': [10,10,10],
-                                               'right_velocity': [10,10,10],
-                                               'epoch_times': [120,240,240]},
-                                   'out_dir' : 'C:/Users/mathis_lab/Desktop/RIG_DATA/split_belt/data'}}
+tasks = {'prime_water' : {'object' : 'PrimeWater'},
+         'active_timing' : {'object' : 'ActiveTiming'}}
 
 system_setup = {'subjects' : subjects,
                 'rigs' : rigs,
-                'tasks' : tasks}
+                'tasks' : tasks,
+                'out_dir' : 'C:/Users/mathis-rig-6/Desktop/RIG6_DATA/data'}
 
 out = os.path.realpath(__file__).replace('.py','.json')
 json.dump(system_setup, open(out, 'w'))

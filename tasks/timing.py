@@ -93,9 +93,10 @@ class PassiveTiming(Task):
 
 class ActiveTiming(Task):
 
-    def __init__(self, teensy, delay=1.25, epoch_times=900, p_opto_trial=0.0, opto_delay=0.7, opto_stim_freq=30, opto_pulse_dur=3, error_threshold=.25, reward=100):
+    def __init__(self, teensy, session_label="", delay=1.25, epoch_times=900, p_opto_trial=0.0, opto_delay=.375, opto_stim_freq=30, opto_pulse_dur=3, error_threshold=.5, reward=100):
         super().__init__(teensy)
 
+        self.session_label = session_label
         self.epoch_times = epoch_times if type(epoch_times) is list else [epoch_times]
         self.epoch_times = np.cumsum(epoch_times)
         self.error_threshold = error_threshold
@@ -175,7 +176,7 @@ class ActiveTiming(Task):
                     self.n_errors += 1
                 self.lick_times.append(self.cur_time)
                 self.move_to_state("delay")
-            elif (self.this_opto_trial) and (not self.laser_on) and (self.cur_time-self.state_entry > self.opto_delay[self.epoch]*self.delay[self.epoch]):
+            elif (self.this_opto_trial) and (not self.laser_on) and (self.cur_time-self.state_entry > self.delay[self.epoch]-self.opto_delay[self.epoch]):
                 self.teensy.write('opto_ttl', [int(self.opto_stim_freq[self.epoch]), int(self.opto_pulse_dur[self.epoch]), int(2e6)])
                 self.laser_on = True
             elif self.cur_time-self.state_entry > self.delay[self.epoch]:
@@ -183,7 +184,7 @@ class ActiveTiming(Task):
 
         elif self.states[self.state] == "response":
 
-            if (self.laser_on) and (self.cur_time-self.state_entry > (1-self.opto_delay[self.epoch])*self.delay[self.epoch]):
+            if (self.laser_on) and (self.cur_time-self.state_entry > self.opto_delay[self.epoch]):
                 self.teensy.write('opto_ttl', [0, 0, 0])
                 self.laser_on = False
 
@@ -205,9 +206,10 @@ class ActiveTiming(Task):
                       'interval' : self.delay[self.epoch],
                       'state' : self.states[self.state],
                       'state_time' : round(self.cur_time-self.state_entry,1),
-                      'lick' : self.teensy.read(input='lick'),
+                      'lick' : int(self.teensy.read(input='lick')),
                       'rewards' : self.n_rewards,
-                      'errors' : self.n_errors}
+                      'errors' : self.n_errors,
+                      'opto_trial' : int(self.this_opto_trial)}
 
         if self.cur_time > self.epoch_times[self.epoch]:
             self.epoch += 1
@@ -218,7 +220,8 @@ class ActiveTiming(Task):
             return False, print_info
 
     def get_data(self):
-        return {'start_time' : self.start_time,
+        return {'session_label' : self.session_label,
+                'start_time' : self.start_time,
                 'delay' : self.delay,
                 'epoch_times' : self.epoch_times,
                 'p_opto_trial' : self.p_opto_trial,
@@ -226,8 +229,6 @@ class ActiveTiming(Task):
                 'opto_stim_freq' : self.opto_stim_freq,
                 'opto_pulse_dur' : self.opto_pulse_dur,
                 'error_threshold' : self.error_threshold,
-                'n_rewards' : self.n_rewards,
-                'n_errors' : self.n_errors,
                 'session_time' : self.teensy.read(input='time')-self.start_time,
                 'lick_times' : self.lick_times[1:],
                 'reward_times' : self.reward_times,
