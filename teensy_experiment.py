@@ -178,6 +178,17 @@ class TeensyExperimentGUI(object):
         Label(window, text="File saved to %s" % filename).pack()
         Button(window, text="Close", command=lambda: window.quit()).pack()
 
+    def add_note(self):
+        add_note_window = Tk()
+        note = StringVar()
+        Label(add_note_window, txt="Session Note:").pack()
+        Entry(add_note_window, textvariable=note).pack()
+        Button(add_note_window, text="Submit", command=lambda: add_note_window.quit()).pack()
+        add_note_window.mainloop()
+        note = note.get()
+        add_note_window.destroy()
+        return note
+
     def save_data(self):
         if self.task is None:
             self.no_task_window(False)
@@ -192,6 +203,7 @@ class TeensyExperimentGUI(object):
             dd = str(date.day) if date.day >= 10 else '0'+str(date.day)
             filename = os.path.normpath(dir+'/'+sub+'_'+yyyy+'-'+mm+'-'+dd+'_'+self.attempt.get()+'.pickle')
             data_to_save = self.task.get_data()
+            #data_to_save.update(session_note=note)
             file_window = Tk()
             if os.path.isfile(filename):
                 Label(file_window, text="File %s already exists!\nOverwrite, change attempt number, or cancel?" % filename).pack()#grid(row=0,column=0,rowspan=2,columnspan=2)

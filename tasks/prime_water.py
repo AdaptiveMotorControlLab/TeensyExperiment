@@ -15,7 +15,6 @@ class PrimeWater(Task):
         super().__init__(teensy)
         self.continuous = False
         self.reward = reward
-        self.delay=250
 
     def deliver_water(self):
         self.teensy.write('water', [self.reward])

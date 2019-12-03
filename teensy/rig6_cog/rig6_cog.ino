@@ -15,7 +15,7 @@ unsigned int center_led_start = 0, center_led_dur = 0,
               left_led_start = 0, left_led_dur = 0,
               right_led_start = 0, right_led_dur = 0;
 unsigned int lick_state = 0;
-unsigned int opto_ttl_start = 0, opto_ttl_next = 0, opto_ttl_freq = 0, opto_ttl_width = 0, opto_ttl_dur = 0,
+unsigned int opto_ttl_start = 0, opto_duty_cycle = 0, opto_ttl_freq = 0, opto_ttl_width = 0, opto_ttl_dur = 0,
               ephys_ttl_start = 0, ephys_ttl_dur = 0;
 
 // variables to control serial output
@@ -38,8 +38,11 @@ void setup() {
 
   pinMode(lick, INPUT);
   attachInterrupt(digitalPinToInterrupt(lick), lick_interrupt, CHANGE);
+
+  analogWriteResolution(12);
   
   Serial.begin(2000000);
+  
 }
 
 unsigned int get_next_parameter() {
@@ -74,6 +77,8 @@ void loop() {
         digitalWrite(center_led, LOW);
         digitalWrite(left_led, LOW);
         digitalWrite(right_led, LOW);
+        analogWrite(opto_ttl, 0);
+        digitalWrite(ephys_ttl, LOW);
         noTone(speaker);
 
      } else if (cmd == 'W') {
@@ -109,13 +114,14 @@ void loop() {
         digitalWrite(right_led, HIGH);
         
       } else if (cmd == 'O') {
-
+        
         opto_ttl_start = curr_time;
-        opto_ttl_next = curr_time;
         opto_ttl_freq = get_next_parameter();
         opto_ttl_width = get_next_parameter();
         opto_ttl_dur = get_next_parameter();
-        digitalWrite(opto_ttl, HIGH);
+        opto_duty_cycle = opto_ttl_width * opto_ttl_freq * 4096 / 1000;
+        analogWriteFrequency(opto_ttl, opto_ttl_freq);
+        analogWrite(opto_ttl, opto_duty_cycle);
         
       } else if (cmd == 'E') {
 
@@ -135,14 +141,8 @@ void loop() {
       digitalWrite(left_led, LOW);
     if (curr_time > right_led_start + right_led_dur)
       digitalWrite(right_led, LOW);
-    if (curr_time > opto_ttl_next + opto_ttl_width) {
-      digitalWrite(opto_ttl, LOW);
-      if (curr_time < opto_ttl_start + opto_ttl_dur) {
-        opto_ttl_next = curr_time + int(1000/opto_ttl_freq);
-      }
-    } else if (curr_time > opto_ttl_next) {
-      digitalWrite(opto_ttl, HIGH);
-    }
+    if (curr_time > opto_ttl_start + opto_ttl_dur)
+      analogWrite(opto_ttl, 0);
     if (curr_time > ephys_ttl_start + ephys_ttl_dur)
       digitalWrite(ephys_ttl, LOW);
   
@@ -158,10 +158,18 @@ void loop() {
   } else {
     
     if (Serial.available() > 0){
+      
       int cmd = Serial.read();
-      if (cmd == 'A')
+      if (cmd == 'A') {
+        
         task_on = true;
-    }
+        
+      } else if (cmd == 'Y') {
+        
+        _reboot_Teensyduino_();
+        
+      }     
+    }   
   }
   
 }
