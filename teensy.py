@@ -22,8 +22,10 @@ class Teensy(object):
         self.serial_port = serial_port
         self.baudrate = baudrate
         self.connect_serial()
+        self.lr = LineReader(self.ser)
 
         self.inputs = inputs
+        self.n_inputs = len(self.inputs)
         self.outputs = outputs
         self.input_data = []
         self.output_data = []
@@ -44,15 +46,27 @@ class Teensy(object):
         buffer = self.ser.read(self.ser.in_waiting)
         while self.reading:
             buffer = buffer + self.ser.read(self.ser.in_waiting)
-            if b'\n' in buffer:
-                lines = buffer.split(b'\n')
-                last_received = lines[-2].decode()
+            if b'\r\n' in buffer:
+                lines = buffer.split(b'\r\n')
                 buffer = lines[-1]
-                this_read = np.array(last_received.split(','), dtype=float)
-                if len(this_read)==len(self.inputs):
-                    self.input_data.append([time.time()]+this_read.tolist())
+                this_read = struct.unpack('h'*self.n_inputs, lines[-2])
+                self.input_data.append(list((time.time(),)+this_read))
+
+    # def read_on_thread(self):
+    #     buffer = self.ser.read(self.ser.in_waiting)
+    #     while self.reading:
+    #         buffer = buffer + self.ser.read(self.ser.in_waiting)
+    #         if b'\n' in buffer:
+    #             #print(time.time()-self.start_read_time)
+    #             lines = buffer.split(b'\n')
+    #             last_received = lines[-2].decode()
+    #             buffer = lines[-1]
+    #             this_read = np.array(last_received.split(','), dtype=float)
+    #             if len(this_read)==len(self.inputs):
+    #                 self.input_data.append([time.time()]+this_read.tolist())
 
     def start_read_buffer(self):
+        self.start_read_time = time.time()
         self.reading = True
         threading.Thread(target=self.read_on_thread, daemon=True).start()
 
