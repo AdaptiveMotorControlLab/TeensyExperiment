@@ -12,7 +12,6 @@ import numpy as np
 import serial
 import time
 import threading
-import pandas
 import struct
 
 class Teensy(object):
@@ -102,10 +101,6 @@ class Teensy(object):
 
     def get_input_data(self, format='array'):
         return np.array(self.input_data)
-        # elif format is 'frame':
-        #     df = pandas.DataFrame(np.getfromtxt('teensy_temp.csv', delimiter=','))
-        #     df.columns = ['time']+self.inputs
-        #     return df
 
     def get_output_data(self):
         return self.output_data

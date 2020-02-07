@@ -4,6 +4,7 @@
 cfg/
 example_tasks/
 example_teensy/
+teensy_environment.yml
 
 
 ####################################################################

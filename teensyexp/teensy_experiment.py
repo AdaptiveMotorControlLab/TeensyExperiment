@@ -38,7 +38,7 @@ class TeensyExperimentGUI(object):
 
 
     def get_default_path(self):
-        return os.path.dirname(os.path.realpath(__file__))
+        return os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 
 
     def get_setup_file_name(self, name='default'):
