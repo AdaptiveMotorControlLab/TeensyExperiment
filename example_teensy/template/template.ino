@@ -3,7 +3,7 @@
  * 
  * Important constants at the top of sketch:
  * BAUD_RATE = baud rate to communicate computer via serial port. Typically 115200
- * SAMPLE_RATE = rate to print data to serial port (500 = 500 Hz or every 2 ms)
+ * SAMPLE_RATE = rate to print data to serial port (500 = 500 Hz or every 2 ms), accurate only to 1 ms
  * 
  * Pin channel definitions: what pins are hardware modules connected to?
  * 
@@ -31,9 +31,12 @@
  * First, the loop function does nothing until receiving a "Start command"
  * Upon "Start" command, it will look for other commands and print sensor data until receiving a "Stop" command
  * 
- * Commands implemented here:
+ * Must implement the following commands:
  * A = Start
  * Z = Stop
+ * Y = Reboot
+ * 
+ * Additional commands implemented here:
  * W = turn on water, parameters = duration
  * T = turn on tone, parameters = frequency, duration
  * 
@@ -50,6 +53,7 @@ const int lick = 2;
 
 // public variables to control I/O devices
 bool task_on = false;
+int last_print = 0;
 bool water_on = false;
 int water_start = 0, water_dur = 0;
 int tone_freq = 0, tone_dur = 0;
@@ -96,10 +100,10 @@ void write16i(int x){
 
 void loop() {
 
-  unsigned int curr_time = millis();
+  int curr_time = millis();
 
   // read commands
-  while(Serial.avaiable() > 0){
+  while(Serial.available() > 0){
     unsigned int cmd = Serial.read();
     if (task_on){
       if(cmd == 'Z'){
@@ -123,6 +127,8 @@ void loop() {
     }else{
       if (cmd == 'A'){
         task_on = true;
+      }else if(cmd == 'Y'){
+        _reboot_Teensyduino_();
       }
     }
   }
@@ -134,9 +140,11 @@ void loop() {
   }
 
   if(task_on){
-    if(curr_time > last_print+1/SAMPLE_RATE){
+    if(curr_time >= last_print + 1000/SAMPLE_RATE){
+      last_print = curr_time;
       write16i(lick_state);
       Serial.println();
+      Serial.flush();
     }
   }
 

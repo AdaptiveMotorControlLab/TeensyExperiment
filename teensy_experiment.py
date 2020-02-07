@@ -6,9 +6,10 @@ GK 05/07/2019
 '''
 
 import os
+import sys
 import json
 import pickle
-from tkinter import Tk, Label, Button, Entry, Radiobutton, END, LEFT, IntVar, StringVar
+from tkinter import Tk, Label, Button, Entry, Radiobutton, END, LEFT, IntVar, StringVar, messagebox, filedialog, simpledialog
 from tkinter.ttk import Combobox
 import numpy as np
 import importlib
@@ -17,53 +18,313 @@ import threading
 import datetime
 import time
 
-import system_setup
+# import system_setup
 from teensy import Teensy
 
 class TeensyExperimentGUI(object):
 
     def __init__(self):
 
-        # load system setup from json file
-        setup_file = os.path.normpath(os.path.dirname(os.path.realpath(__file__)) + '/system_setup.json')
-        self.setup = json.load(open(setup_file, 'r'))
-        self.get_default_task_parameters()
+        ### load configuration from json file
+        self.setup_list = self.get_setup_list()
+        self.setup = self.load_setup('default')
         self.window = self.create_gui()
         self.task = None
-        self.task_label = None
-        self.connect = False
+        self.teensy = None
 
-    def get_default_task_parameters(self):
-        mod = importlib.import_module("tasks")
-        for t in self.setup['tasks']:
-            obj = getattr(mod, self.setup['tasks'][t]['object'])
+
+    def get_setup_list(self):
+        return [os.path.splitext(f)[0] for f in os.listdir(os.path.dirname(self.get_setup_file_name()))]
+
+
+    def get_default_path(self):
+        return os.path.dirname(os.path.realpath(__file__))
+
+
+    def get_setup_file_name(self, name='default'):
+        return os.path.normpath(self.get_default_path() + '/cfg/' + name + '.json')
+
+
+    def load_setup(self, name='default'):
+
+        # if hasattr(self, "setup_name"):
+        #     name = self.setup_name.get()
+        # else:
+        #     name = "default"
+
+        setup_file = self.get_setup_file_name(name)
+        if not os.path.isfile(setup_file):
+            parent_window = self.window if hasattr(self, "window") else None
+            messagebox.showerror("Setup does not exist!", "This setup file does not exist! Resetting it to default settings.", parent=parent_window)
+            self.reset_setup(name)
+
+        setup = json.load(open(setup_file, 'r'))
+        # if name=='default':
+        #     self.setup_list = setup['cfg_list']
+        #     if 'last_config' in setup:
+        #         if setup['last_config']:
+        #             name = setup['last_config']
+        #             setup = json.load(open(name+'.json', 'r'))
+
+        # import tasks and load task_list
+        if 'task_dir' not in setup:
+            setup['task_dir'] = os.path.normpath(self.get_default_path() + '/example_tasks')
+        if hasattr(self, 'task_dir'):
+            self.task_dir.set(setup['task_dir'])
+        self.update_tasks(setup['task_dir'])
+
+        # get rig info
+        if 'rigs' not in setup:
+            setup['rigs'] = {}
+        if hasattr(self, "rig_entry"):
+            self.rig_entry['values'] = tuple(setup['rigs'].keys()) + ('Add New Rig', )
+
+        if 'subjects' not in setup:
+            setup['subjects'] = []
+        if hasattr(self, "subject_entry"):
+            self.subject_entry['values'] = tuple(setup['subjects'])
+
+        if 'out_dir' not in setup:
+            setup['out_dir'] = []
+        if hasattr(self, "out_dir_entry"):
+            self.out_dir_entry['values'] = tuple(setup['out_dir']) + ('Browse', )
+
+        return setup
+
+
+    def save_setup(self, setup=None, setup_name=None, notify=False):
+        setup = self.setup if setup is None else setup
+        setup_name = self.setup_name.get() if setup_name is None else setup_name
+        json.dump(setup, open(self.get_setup_file_name(setup_name), 'w'))
+        if notify:
+            messagebox.showinfo("Config Saved", "Configuration file has been saved.", parent=self.window)
+
+
+    def reset_setup(self, name='default'):
+        self.save_setup({}, name)
+
+
+    def change_setup(self, event=None):
+        ret = True
+        if self.setup_name.get() == 'Create New Setup':
+            ret = self.create_new_setup()
+        if ret:
+            self.setup = self.load_setup(self.setup_name.get())
+        else:
+            self.setup_name.set("")
+
+
+    def create_new_setup(self):
+
+        # get new setup name
+        new_name = simpledialog.askstring("", "Please enter a name (no special characters).", parent=self.window)
+
+        if new_name:
+            if new_name not in self.setup_list:
+                self.setup_list.append(new_name)
+                self.setup_entry['values'] = tuple(self.setup_list) + ('Create New Setup',)
+                self.setup_name.set(new_name)
+                self.reset_setup(new_name)
+            return True
+        else:
+            return False
+
+    def remove_setup(self):
+
+        self.setup_list.remove(self.setup_name.get())
+        self.setup_entry['values'] = tuple(self.setup_list) + ('Create New Setup',)
+        self.setup_name.set("")
+
+
+    def update_tasks(self, task_dir):
+
+        sys.path.insert(0, os.path.normpath(os.path.dirname(task_dir)))
+        task_spec = importlib.util.find_spec(os.path.normpath(os.path.basename(task_dir)))
+        try:
+            self.task_module = importlib.util.module_from_spec(task_spec)
+            task_spec.loader.exec_module(self.task_module)
+            task_list = [t for t in dir(self.task_module) if '__' not in t]
+        except AttributeError:
+            messagebox.showerror("Failed to load tasks!", "Failed to load tasks from directory = " + task_dir + ".\nPlease select a different directory.")
+            task_list = []
+
+        #task_list = [t for t in dir(self.task_module) if '__' not in t]
+
+        self.task_params = {}
+        for t in task_list:
+            obj = getattr(self.task_module, t)
             args = inspect.getargspec(obj)
-            self.setup['tasks'][t]['params'] = {}
+            self.task_params[t] = {}
             for i in range(2, len(args[0])):
-                self.setup['tasks'][t]['params'][args[0][i]] = args[3][i-2]
+                self.task_params[t][args[0][i]] = args[3][i-2]
+
+        if hasattr(self, 'task_entry'):
+            self.task_entry['values'] = tuple(self.task_params.keys())
+
+    def add_new_rig(self):
+
+        new_rig_gui = Tk()
+        new_rig_gui.title("Add New Rig")
+
+        # get serial ports with Arduino or Teensy
+        from serial.tools.list_ports import comports
+        ports = []
+        look_for = ['USB Serial Device', 'Teensy', 'Arduino']
+        for p in comports():
+            if any([l in p.description for l in look_for]):
+                ports.append(p[0])
+
+        new_rig_gui.cur_row = 0
+
+        Label(new_rig_gui, text="Rig Name: ").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
+        this_rig = StringVar(new_rig_gui)
+        Entry(new_rig_gui, textvariable=this_rig).grid(sticky="nsew", row=new_rig_gui.cur_row, column=1)
+        new_rig_gui.cur_row += 1
+
+        Label(new_rig_gui, text="Port: ").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
+        this_port = StringVar(new_rig_gui)
+        port_entry = Combobox(new_rig_gui, textvariable=this_port)
+        port_entry['values'] = tuple(ports)
+        port_entry.grid(sticky="nsew", row=new_rig_gui.cur_row, column=1)
+        new_rig_gui.cur_row += 1
+
+        Label(new_rig_gui, text="Baud Rate: ").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
+        this_baud = StringVar(new_rig_gui, value="115200")
+        baud_entry = Combobox(new_rig_gui, textvariable=this_baud)
+        baud_entry['values'] = ('9600', '14400', '19200', '28800', '38400', '57600', '115200')
+        baud_entry.grid(sticky="nsew", row=new_rig_gui.cur_row, column=1)
+        new_rig_gui.cur_row += 1
+
+        Label(new_rig_gui, text="Inputs: ").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
+        this_inputs = StringVar(new_rig_gui)
+        Entry(new_rig_gui, textvariable=this_inputs).grid(sticky="nsew", row=new_rig_gui.cur_row, column=1)
+        new_rig_gui.cur_row += 1
+
+        Label(new_rig_gui, text="").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
+        new_rig_gui.cur_row += 1
+
+        def add_teensy_output(new_rig_gui):
+            Label(new_rig_gui, text="Name: ").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
+            new_rig_gui.output_names.append(StringVar(new_rig_gui))
+            Entry(new_rig_gui, textvariable=new_rig_gui.output_names[-1]).grid(sticky="nsew", row=new_rig_gui.cur_row, column=1)
+            new_rig_gui.cur_row += 1
+
+            Label(new_rig_gui, text="Command: ").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
+            new_rig_gui.output_commands.append(StringVar(new_rig_gui))
+            Entry(new_rig_gui, textvariable=new_rig_gui.output_commands[-1]).grid(sticky="nsew", row=new_rig_gui.cur_row, column=1)
+            new_rig_gui.cur_row += 1
+
+            Label(new_rig_gui, text="Parameters: ").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
+            new_rig_gui.output_params.append(StringVar(new_rig_gui))
+            Entry(new_rig_gui, textvariable=new_rig_gui.output_params[-1]).grid(sticky="nsew", row=new_rig_gui.cur_row, column=1)
+            new_rig_gui.cur_row += 1
+
+            Label(new_rig_gui, text="").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
+            new_rig_gui.cur_row += 1
+
+        new_rig_gui.output_names = []
+        new_rig_gui.output_commands = []
+        new_rig_gui.output_params = []
+        Label(new_rig_gui, text="Outputs: ").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
+        Button(new_rig_gui, text="Add Output", command=lambda : add_teensy_output(new_rig_gui)).grid(sticky="nsew", row=new_rig_gui.cur_row, column=1)
+        new_rig_gui.cur_row += 1
+
+        Label(new_rig_gui, text="").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
+        new_rig_gui.cur_row += 1
+
+        def add_teensy_config(new_rig_gui):
+
+            output_dict = {'start' : {'command' : 'A'},
+                           'stop' : {'command' : 'Z'},
+                           'reboot' : {'command' : 'Y'}}
+
+            for i in range(len(new_rig_gui.output_names)):
+                output_dict[new_rig_gui.output_names[i].get()] = {}
+                output_dict[new_rig_gui.output_names[i].get()]['command'] =  new_rig_gui.output_commands[i].get()
+                if new_rig_gui.output_params[i].get():
+                    output_dict[new_rig_gui.output_names[i].get()]['params'] = new_rig_gui.output_params[i].get().split(',')
+
+            self.setup['rigs'][this_rig.get()] = {'port' : this_port.get(),
+                                     'baudrate' : this_baud.get(),
+                                     'inputs' : this_inputs.get().split(','),
+                                     'outputs' : output_dict}
+            self.rig_entry['values'] = tuple(self.setup['rigs'].keys()) + ('Add New Rig',)
+
+            if messagebox.askyesno("Save New Rig?", "Would you like to save the new rig to the configuration file?"):
+                self.save_setup()
+            new_rig_gui.destroy()
+
+        Button(new_rig_gui, text="Submit", command=lambda : add_teensy_config(new_rig_gui)).grid(sticky="nsew", row=100, column=1)
+        Button(new_rig_gui, text="Cancel", command=new_rig_gui.destroy).grid(sticky="nsew", row=101, column=1)
+        new_rig_gui.mainloop()
 
     def connect_teensy(self):
-        if not self.connect:
-            teensy_info = self.setup['rigs'][self.rig.get()]
-            self.teensy = Teensy(teensy_info['port'], teensy_info['baudrate'], teensy_info['inputs'], teensy_info['outputs'])
-            self.rig_button['text'] = "Connected to Rig %s" % self.rig.get()
-            self.connect = True
-        else:
-            already_connect = Tk()
-            Label(already_connect, text="Teensy already connected, must exit program to disconnect.").pack()
-            Button(already_connect, text="Ok", command=lambda: already_connect.quit()).pack()
-            already_connect.mainloop()
-            already_connect.destroy()
+
+        if self.rig.get() == 'Add New Rig':
+            self.add_new_rig()
+            return
+
+        if self.teensy:
+            if messagebox.askyesno("Already Connected!", "Already connected to: " + self.rig_label['text'] + ".\nWould you like to close this connection and connect to: " + self.rig.get() + "?"):
+                self.disconnect_teensy()
+            else:
+                return
+
+        teensy_info = self.setup['rigs'][self.rig.get()]
+        self.teensy = Teensy(teensy_info['port'], teensy_info['baudrate'], teensy_info['inputs'], teensy_info['outputs'])
+        self.rig_label['text'] = self.rig.get()
+
+    def disconnect_teensy(self):
+
+        if self.teensy:
+            self.teensy.close()
+            self.teensy = None
+            self.rig_label['text'] = "Not Connected"
+
+    def add_sub_to_cfg(self):
+        self.setup['subjects'].append(self.subject.get())
+        self.subject_entry['values'] = tuple(self.setup['subjects'])
+        self.save_setup()
+
+    def rm_sub_from_cfg(self):
+        self.setup['subjects'].remove(self.subject.get())
+        self.subject_entry['values'] = tuple(self.setup['subjects'])
+        self.subject.set("")
+        self.save_setup()
+
+    def browse_out_dir(self, event=None):
+        if self.out_dir.get() == "Browse":
+            new_dir = filedialog.askdirectory(parent=self.window, title="Select Save Directory")
+            if new_dir:
+                self.setup['out_dir'].append(new_dir)
+                self.out_dir_entry['values'] = tuple(self.setup['out_dir']) + ('Browse', )
+                self.out_dir.set(new_dir)
+                self.save_setup()
+
+    def rm_out_dir(self):
+        self.setup['out_dir'].remove(self.out_dir.get())
+        self.out_dir_entry['values'] = tuple(self.setup['out_dir']) + ('Browse', )
+        self.out_dir.set("")
+        self.save_setup()
+
+    def browse_task_dir(self):
+        new_dir = filedialog.askdirectory(parent=self.window, title="Select Task Directory")
+        if new_dir:
+            if new_dir != self.task_dir.get():
+                self.setup['task_dir'] = new_dir
+                self.task_dir.set(new_dir)
+                self.update_tasks(new_dir)
+                self.save_setup()
 
     def submit_params(self, window, entries):
         index = 0
-        for key, value in self.setup['tasks'][self.task_name.get()]['params'].items():
+        for key, value in self.task_params[self.task_name.get()].items():
             convert_type = type(value) if type(value) is not list else type(value[0])
             split_entries = entries[index].get().split(',')
             if (len(split_entries) > 1) or (type(value) is list):
-                self.setup['tasks'][self.task_name.get()]['params'][key] = np.array(split_entries, dtype=convert_type).tolist()
+                self.task_params[self.task_name.get()][key] = np.array(split_entries, dtype=convert_type).tolist()
             else:
-                self.setup['tasks'][self.task_name.get()]['params'][key] = convert_type(split_entries[0])
+                self.task_params[self.task_name.get()][key] = convert_type(split_entries[0])
             index += 1
         window.quit()
         window.destroy()
@@ -75,7 +336,7 @@ class TeensyExperimentGUI(object):
         cur_row = 0
         entry_vars = []
         entries = []
-        for key, value in self.setup['tasks'][self.task_name.get()]['params'].items():
+        for key, value in self.task_params[self.task_name.get()].items():
             entry_vars.append(StringVar())
             Label(window, text=key+": ").grid(sticky="n", row=cur_row, column=0)
             entries.append(Entry(window, textvariable=entry_vars[-1]))
@@ -102,23 +363,24 @@ class TeensyExperimentGUI(object):
             no_task_gui.destroy()
 
     def init_task(self):
-        task_info = self.setup['tasks'][self.task_name.get()]
-        task_module = importlib.import_module("tasks")
-        task_object = getattr(task_module, task_info['object'])
-        self.task = task_object(self.teensy, **task_info['params'])
-        if self.task_label is None:
-            self.task_label = Label(self.window, text="Task :: %s" % self.task_name.get())
-            self.task_label.grid(row=self.init_task_button.grid_info()['row']+1, column=1)
-        else:
-            self.task_label['text'] = "Task :: %s" % self.task_name.get()
 
-        try:
-            self.reset_progress_labels()
-        except:
-            pass
-        finally:
-            self.info_labels=[]
-            self.value_labels=[]
+        if not self.teensy:
+
+            messagebox.showerror("No Rig!", "The rig has not been initialized.\nPlease connect to the rig before starting the task!")
+
+        else:
+
+            task_object = getattr(self.task_module, self.task_name.get())
+            self.task = task_object(self.teensy, **self.task_params[self.task_name.get()])
+            self.task_label['text'] = self.task_name.get()
+
+            try:
+                self.reset_progress_labels()
+            except:
+                pass
+            finally:
+                self.info_labels=[]
+                self.value_labels=[]
 
     def print_task_progress(self, info):
         index = 0
@@ -224,7 +486,8 @@ class TeensyExperimentGUI(object):
             task_open_window.destroy()
         else:
             try:
-                self.teensy.stop()
+                if self.teensy:
+                    self.teensy.close()
             except Exception as e:
                 print(e)
             finally:
@@ -232,77 +495,111 @@ class TeensyExperimentGUI(object):
                 self.window.destroy()
 
     def create_gui(self):
+
         window = Tk()
         window.title("Teensy Experiment")
         cur_row = 0
+        combobox_width = 15
 
-        # connect to rig
-        Label(window, text="Rig #: ").grid(sticky="n", row=cur_row, column=0)
-        self.rig = StringVar()
-        self.rig_entry = Combobox(window, textvariable=self.rig)
-        self.rig_entry['values'] = tuple(self.setup['rigs'].keys())
-        self.rig_entry.current(0)
-        self.rig_entry.grid(sticky="nsew", row=cur_row, column=1)
+
+        # select cfg file
+        Label(window, text="Config: ").grid(row=cur_row, column=0)
+        self.setup_name = StringVar(window, value="default")
+        self.setup_entry = Combobox(window, textvariable=self.setup_name, width=combobox_width)
+        self.setup_entry['values'] = tuple(self.setup_list) + ('Create New Setup', )
+        self.setup_entry.bind("<<ComboboxSelected>>", self.change_setup)
+        self.setup_entry.grid(sticky="nsew", row=cur_row, column=1)
+        Button(window, text="Remove Setup", command=self.remove_setup).grid(sticky="nsew", row=cur_row, column=2)
         cur_row += 1
 
-        self.rig_button = Button(window, text="Connect To Rig", command=self.connect_teensy)
-        self.rig_button.grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
+        # empty line
+        cur_row += 1
+
+        # connect to rig
+        Label(window, text="Rig: ").grid(row=cur_row, column=0)
+        self.rig = StringVar(window)
+        self.rig_entry = Combobox(window, textvariable=self.rig, width=combobox_width)
+        self.rig_entry['values'] = tuple(self.setup['rigs'].keys()) + ('Add New Rig',)
+        self.rig_entry.current(0)
+        self.rig_entry.grid(sticky="nsew", row=cur_row, column=1)
+        Button(window, text="Connect", command=self.connect_teensy).grid(sticky="nsew", row=cur_row, column=2)
+        cur_row += 1
+
+        Label(window, text="Current Rig: ").grid(row=cur_row, column=0)
+        self.rig_label = Label(window, text="Not Connected")
+        self.rig_label.grid(sticky="nsew", row=cur_row, column=1)
+        Button(window, text="Disconnect", command=self.disconnect_teensy).grid(sticky="nsew", row=cur_row, column=2)
         cur_row += 1
 
         # Empty line
-        Label(window, text="").grid(row=cur_row, column=0)
         cur_row += 1
 
         # select subject
         Label(window, text="Subject: ").grid(sticky="n", row=cur_row, column=0)
-        self.subject = StringVar()
-        self.subject_entry = Combobox(window, textvariable=self.subject)
+        self.subject = StringVar(window)
+        self.subject_entry = Combobox(window, textvariable=self.subject, width=combobox_width)
         self.subject_entry['values'] = tuple(self.setup['subjects'])
         self.subject_entry.grid(sticky="nsew", row=cur_row, column=1)
+        Button(window, text="Add Subject", command=self.add_sub_to_cfg).grid(sticky="nsew", row=cur_row, column=2)
+        Button(window, text="Remove Subject", command=self.rm_sub_from_cfg).grid(sticky="nsew", row=cur_row+1, column=2)
         cur_row += 1
 
         # select attmept
         Label(window, text="Attempt: ").grid(sticky="n", row=cur_row, column=0)
-        self.attempt = StringVar()
-        self.attempt_entry = Combobox(window, textvariable=self.attempt)
+        self.attempt = StringVar(window)
+        self.attempt_entry = Combobox(window, textvariable=self.attempt, width=combobox_width)
         self.attempt_entry['values'] = tuple(range(1,10))
         self.attempt_entry.current(0)
         self.attempt_entry.grid(sticky="nsew", row=cur_row, column=1)
         cur_row += 1
 
-        # Empty line
-        Label(window, text="").grid(row=cur_row, column=0)
+        # select data directory
+        Label(window, text="Save Dir: ").grid(row=cur_row, column=0)
+        self.out_dir = StringVar(window)
+        self.out_dir_entry = Combobox(window, textvariable=self.out_dir, width=combobox_width)
+        self.out_dir_entry['values'] = ('', 'Browse') if len(self.setup['out_dir']) == 0 else tuple(self.setup['out_dir']) + ('Browse', )
+        self.out_dir_entry.current(0)
+        self.out_dir_entry.bind("<<ComboboxSelected>>", self.browse_out_dir)
+        self.out_dir_entry.grid(sticky="nsew", row=cur_row, column=1)
+        #Button(window, text="Browse", command=self.browse_out_dir).grid(sticky="nsew", row=cur_row, column=2)
+        Button(window, text="Remove Dir", command=self.rm_out_dir).grid(sticky="nsew", row=cur_row, column=2)
         cur_row += 1
 
-        # select and initialize task
-        Label(window, text="Task: ").grid(sticky="n", row=cur_row, column=0)
-        self.task_name = StringVar()
-        self.task_entry = Combobox(window, textvariable=self.task_name)
-        self.task_entry['values'] = tuple(self.setup['tasks'].keys())
-        self.task_entry.grid(sticky="nsew", row=cur_row, column=1)
-        cur_row += 1
-
-        Button(window, text="Edit Task Parameters", command=self.edit_task).grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
-        cur_row += 1
-
-        self.init_task_button = Button(window, text="Initialize Task", command=self.init_task)
-        self.init_task_button.grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
-        cur_row += 1
-
-        # Empty line
-        Label(window, text="").grid(row=cur_row, column=0)
-        Label(window, text="").grid(row=cur_row+1, column=0)
+        # 2 empty lines
         cur_row += 2
 
+        # select and initialize task
+        Label(window, text="Task Dir: ").grid(row=cur_row, column=0)
+        self.task_dir = StringVar(window, value=self.setup['task_dir'])
+        Entry(window, textvariable=self.task_dir).grid(sticky="nsew", row=cur_row, column=1)
+        Button(window, text="Browse", command=self.browse_task_dir).grid(sticky="nsew", row=cur_row, column=2)
+        cur_row += 1
+
+        Label(window, text="Task: ").grid(sticky="n", row=cur_row, column=0)
+        self.task_name = StringVar(window)
+        self.task_entry = Combobox(window, textvariable=self.task_name, width=combobox_width)
+        self.task_entry['values'] = tuple(self.task_params.keys())
+        self.task_entry.grid(sticky="nsew", row=cur_row, column=1)
+        Button(window, text="Edit Task", command=self.edit_task).grid(sticky="nsew", row=cur_row, column=2)
+        cur_row += 1
+
+        Button(window, text="Init Task", command=self.init_task).grid(sticky="nsew", row=cur_row, column=2)
+        Label(window, text="Current Task: ").grid(row=cur_row, column=0)
+        self.task_label = Label(window, text="No Task")
+        self.task_label.grid(sticky="nsew", row=cur_row, column=1)
+        cur_row += 1
+
+        # empty line
+        cur_row += 1
+
         # start and stop task
-        self.task_on = IntVar(value=0)
+        self.task_on = IntVar(window, value=0)
         Radiobutton(window, text="Start", indicatoron=0, variable=self.task_on, value=1, command=self.run_task).grid(sticky="nsew", row=cur_row, column=1)
         cur_row += 1
         Radiobutton(window, text="Stop", indicatoron=0, variable=self.task_on, value=0).grid(sticky="nsew", row=cur_row, column=1)
         cur_row += 1
 
         # Empty line
-        Label(window, text="").grid(row=cur_row, column=0)
         cur_row += 1
 
         # save data
@@ -310,11 +607,17 @@ class TeensyExperimentGUI(object):
         cur_row +=1
 
         # Empty line
-        Label(window, text="").grid(row=cur_row, column=0)
         cur_row += 1
 
         # close
         Button(window, text="Close", command=self.close_window).grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
+
+
+        # configure size of empty rows
+        col_count, row_count = window.grid_size()
+        for r in range(row_count):
+            window.grid_rowconfigure(r, minsize=20)
+
 
         self.next_row = cur_row + 1
         return window

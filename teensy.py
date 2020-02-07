@@ -22,7 +22,6 @@ class Teensy(object):
         self.serial_port = serial_port
         self.baudrate = baudrate
         self.connect_serial()
-        self.lr = LineReader(self.ser)
 
         self.inputs = inputs
         self.n_inputs = len(self.inputs)
@@ -71,8 +70,8 @@ class Teensy(object):
         threading.Thread(target=self.read_on_thread, daemon=True).start()
 
     def read(self, index=-1, input=None):
-        # if abs(index) > len(self.input_data):
-        #     return {}
+        if abs(index) > len(self.input_data):
+            return {}
 
         keys = ['time']+self.inputs
         vals = self.input_data[index]
@@ -86,15 +85,17 @@ class Teensy(object):
             return return_dict[input]
 
     def write(self, output, params=[]):
-        if len(params) != len(self.outputs[output]['params']):
-            print("WARNING :: command = %s not sent; did not provide the correct number of parameters.\nParam needed = %d, param given = %d" % (output, len(self.outputs[output]['params']), len(params)))
-        else:
-            self.output_data.append([time.time(), output] + params)
-            command = self.outputs[output]['command'].encode()
-            for i in range(len(params)):
-                command += struct.pack('I', params[i])
-            self.ser.write(command)
-            self.ser.flush()
+        if 'params' in self.outputs[output]:
+            if len(params) != len(self.outputs[output]['params']):
+                print("WARNING :: command = %s not sent; did not provide the correct number of parameters.\nParam needed = %d, param given = %d" % (output, len(self.outputs[output]['params']), len(params)))
+                return
+
+        self.output_data.append([time.time(), output] + params)
+        command = self.outputs[output]['command'].encode()
+        for i in range(len(params)):
+            command += struct.pack('h', params[i])
+        self.ser.write(command)
+        self.ser.flush()
 
     def stop(self):
         self.reading = False
@@ -114,4 +115,5 @@ class Teensy(object):
         self.output_data = []
 
     def close(self):
+        self.stop()
         self.ser.close()
