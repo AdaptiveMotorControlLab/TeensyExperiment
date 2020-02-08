@@ -6,6 +6,9 @@ example_tasks/
 example_teensy/
 teensy_environment.yml
 
+*.DS_Store
+
+
 
 ####################################################################
 ### standard gitignore from:

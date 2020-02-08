@@ -19,7 +19,7 @@ import datetime
 import time
 
 # import system_setup
-from teensy import Teensy
+from . import Teensy
 
 class TeensyExperimentGUI(object):
 
@@ -38,7 +38,7 @@ class TeensyExperimentGUI(object):
 
 
     def get_default_path(self):
-        return os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+        return os.path.dirname(os.path.realpath(__file__))
 
 
     def get_setup_file_name(self, name='default'):
@@ -68,7 +68,7 @@ class TeensyExperimentGUI(object):
 
         # import tasks and load task_list
         if 'task_dir' not in setup:
-            setup['task_dir'] = os.path.normpath(self.get_default_path() + '/example_tasks')
+            setup['task_dir'] = os.path.normpath(self.get_default_path() + '/tasks')
         if hasattr(self, 'task_dir'):
             self.task_dir.set(setup['task_dir'])
         self.update_tasks(setup['task_dir'])
@@ -131,9 +131,13 @@ class TeensyExperimentGUI(object):
 
     def remove_setup(self):
 
-        self.setup_list.remove(self.setup_name.get())
-        self.setup_entry['values'] = tuple(self.setup_list) + ('Create New Setup',)
-        self.setup_name.set("")
+        delete_setup = messagebox.yesnocancel("Delete Setup Permanently?", "Would you like to delete the setup permanently (yes), remove the setup from the list for this session (no), or neither (cancel).", parent=self.window)
+        if delete_setup is not None:
+            if delete_setup:
+                os.remove(self.get_setup_file_name(self.setup_name.get()))
+            self.setup_list.remove(self.setup_name.get())
+            self.setup_entry['values'] = tuple(self.setup_list) + ('Create New Setup',)
+            self.setup_name.set("")
 
 
     def update_tasks(self, task_dir):
@@ -145,7 +149,7 @@ class TeensyExperimentGUI(object):
             task_spec.loader.exec_module(self.task_module)
             task_list = [t for t in dir(self.task_module) if '__' not in t]
         except AttributeError:
-            messagebox.showerror("Failed to load tasks!", "Failed to load tasks from directory = " + task_dir + ".\nPlease select a different directory.")
+            messagebox.showerror("Failed to load tasks!", "Failed to load tasks from directory = " + task_dir + ".\nPlease select a different directory.", parent=self.window)
             task_list = []
 
         #task_list = [t for t in dir(self.task_module) if '__' not in t]
@@ -250,7 +254,7 @@ class TeensyExperimentGUI(object):
                                      'outputs' : output_dict}
             self.rig_entry['values'] = tuple(self.setup['rigs'].keys()) + ('Add New Rig',)
 
-            if messagebox.askyesno("Save New Rig?", "Would you like to save the new rig to the configuration file?"):
+            if messagebox.askyesno("Save New Rig?", "Would you like to save the new rig to the configuration file?", parent=self.windpw):
                 self.save_setup()
             new_rig_gui.destroy()
 
@@ -265,7 +269,7 @@ class TeensyExperimentGUI(object):
             return
 
         if self.teensy:
-            if messagebox.askyesno("Already Connected!", "Already connected to: " + self.rig_label['text'] + ".\nWould you like to close this connection and connect to: " + self.rig.get() + "?"):
+            if messagebox.askyesno("Already Connected!", "Already connected to: " + self.rig_label['text'] + ".\nWould you like to close this connection and connect to: " + self.rig.get() + "?", parent=self.window):
                 self.disconnect_teensy()
             else:
                 return
@@ -366,7 +370,7 @@ class TeensyExperimentGUI(object):
 
         if not self.teensy:
 
-            messagebox.showerror("No Rig!", "The rig has not been initialized.\nPlease connect to the rig before starting the task!")
+            messagebox.showerror("No Rig!", "The rig has not been initialized.\nPlease connect to the rig before starting the task!", parent=self.window)
 
         else:
 

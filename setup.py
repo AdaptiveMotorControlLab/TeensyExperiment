@@ -9,4 +9,6 @@ setuptools.setup(
     url = "https://github.com/gkane26/teensy_experiment",
     install_requires = ['numpy>=1.16.0', 'pyserial'],
     packages = setuptools.find_packages(),
+    package_data = {'teensy_exp' : ['cfg/*']},
+    include_package_data = True
 )
