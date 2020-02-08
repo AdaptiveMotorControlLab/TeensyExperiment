@@ -50,19 +50,6 @@ class Teensy(object):
                 this_read = struct.unpack('h'*self.n_inputs, lines[-2])
                 self.input_data.append(list((time.time(),)+this_read))
 
-    # def read_on_thread(self):
-    #     buffer = self.ser.read(self.ser.in_waiting)
-    #     while self.reading:
-    #         buffer = buffer + self.ser.read(self.ser.in_waiting)
-    #         if b'\n' in buffer:
-    #             #print(time.time()-self.start_read_time)
-    #             lines = buffer.split(b'\n')
-    #             last_received = lines[-2].decode()
-    #             buffer = lines[-1]
-    #             this_read = np.array(last_received.split(','), dtype=float)
-    #             if len(this_read)==len(self.inputs):
-    #                 self.input_data.append([time.time()]+this_read.tolist())
-
     def start_read_buffer(self):
         self.start_read_time = time.time()
         self.reading = True
@@ -70,7 +57,10 @@ class Teensy(object):
 
     def read(self, index=-1, input=None):
         if abs(index) > len(self.input_data):
-            return {}
+            if input is None:
+                return {}
+            else:
+                return -1
 
         keys = ['time']+self.inputs
         vals = self.input_data[index]

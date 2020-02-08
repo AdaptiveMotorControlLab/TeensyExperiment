@@ -39,6 +39,8 @@ class Task(object):
     def loop(self):
         pass
 
+    def get_info(self):
+        return {}
 
     def stop(self):
         self.teensy.write('stop')

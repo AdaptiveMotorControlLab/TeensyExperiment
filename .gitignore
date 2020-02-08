@@ -1,10 +1,10 @@
 ### package specific ###
 
 *test*
-cfg/
-example_tasks/
-example_teensy/
+example_teensy/*
 teensy_environment.yml
+*/example_tasks/*
+*/cfg/*
 
 *.DS_Store
 

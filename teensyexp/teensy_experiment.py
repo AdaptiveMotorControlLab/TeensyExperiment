@@ -9,10 +9,10 @@ import os
 import sys
 import json
 import pickle
-from tkinter import Tk, Label, Button, Entry, Radiobutton, END, LEFT, IntVar, StringVar, messagebox, filedialog, simpledialog
+from tkinter import Tk, Toplevel, Label, Button, Entry, Radiobutton, END, LEFT, IntVar, StringVar, messagebox, filedialog, simpledialog
 from tkinter.ttk import Combobox
 import numpy as np
-import importlib
+import importlib.util
 import inspect
 import threading
 import datetime
@@ -25,50 +25,63 @@ class TeensyExperimentGUI(object):
 
     def __init__(self):
 
+        ### check if default path exists
+        if not os.path.isdir(self.get_default_path()):
+            os.mkdir(self.get_default_path())
+        if not os.path.isdir(os.path.dirname(self.get_setup_file_name(''))):
+            os.mkdir(os.path.normpath(self.get_default_path() + '/cfg'))
+
         ### load configuration from json file
         self.setup_list = self.get_setup_list()
-        self.setup = self.load_setup('default')
+        self.setup = self.load_setup()
         self.window = self.create_gui()
         self.task = None
         self.teensy = None
-
-
-    def get_setup_list(self):
-        return [os.path.splitext(f)[0] for f in os.listdir(os.path.dirname(self.get_setup_file_name()))]
+        self.gui_on = True
 
 
     def get_default_path(self):
-        return os.path.dirname(os.path.realpath(__file__))
+        if 'win' in sys.platform:
+            home_folder = os.environ['USERPROFILE']
+        else:
+            home_folder = os.environ['HOME']
+        return os.path.normpath(home_folder + '/Documents/teensyexp')
 
 
-    def get_setup_file_name(self, name='default'):
+    def get_setup_file_name(self, name=''):
         return os.path.normpath(self.get_default_path() + '/cfg/' + name + '.json')
 
 
-    def load_setup(self, name='default'):
+    def get_setup_list(self):
+        cfg_files = os.listdir(os.path.dirname(self.get_setup_file_name()))
+        return [os.path.splitext(f)[0] for f in os.listdir(os.path.dirname(self.get_setup_file_name()))]
+
+
+    def load_setup(self, name=None):
 
         # if hasattr(self, "setup_name"):
         #     name = self.setup_name.get()
         # else:
         #     name = "default"
 
-        setup_file = self.get_setup_file_name(name)
-        if not os.path.isfile(setup_file):
-            parent_window = self.window if hasattr(self, "window") else None
-            messagebox.showerror("Setup does not exist!", "This setup file does not exist! Resetting it to default settings.", parent=parent_window)
-            self.reset_setup(name)
+        if name is None:
+            setup = {}
+        else:
+            setup_file = self.get_setup_file_name(name)
+            if not os.path.isfile(setup_file):
+                if hasattr(self, "window"):
+                    messagebox.showerror("Setup does not exist!", "This setup file does not exist, please create a new setup file with this name.", parent=self.window)
+                    self.setup_name.set("")
+                    self.remove_setup(name)
+                return {}
+                    #messagebox.showerror("Setup does not exist!", "This setup file does not exist! Resetting it to default settings.", parent=self.window)
+                #self.reset_setup(name)
 
-        setup = json.load(open(setup_file, 'r'))
-        # if name=='default':
-        #     self.setup_list = setup['cfg_list']
-        #     if 'last_config' in setup:
-        #         if setup['last_config']:
-        #             name = setup['last_config']
-        #             setup = json.load(open(name+'.json', 'r'))
+            setup = json.load(open(setup_file, 'r'))
 
         # import tasks and load task_list
         if 'task_dir' not in setup:
-            setup['task_dir'] = os.path.normpath(self.get_default_path() + '/tasks')
+            setup['task_dir'] = ''
         if hasattr(self, 'task_dir'):
             self.task_dir.set(setup['task_dir'])
         self.update_tasks(setup['task_dir'])
@@ -78,6 +91,7 @@ class TeensyExperimentGUI(object):
             setup['rigs'] = {}
         if hasattr(self, "rig_entry"):
             self.rig_entry['values'] = tuple(setup['rigs'].keys()) + ('Add New Rig', )
+            self.rig_entry.current(0)
 
         if 'subjects' not in setup:
             setup['subjects'] = []
@@ -88,6 +102,7 @@ class TeensyExperimentGUI(object):
             setup['out_dir'] = []
         if hasattr(self, "out_dir_entry"):
             self.out_dir_entry['values'] = tuple(setup['out_dir']) + ('Browse', )
+            self.out_dir.set(setup['out_dir'][0] if len(setup['out_dir']) > 0 else "")
 
         return setup
 
@@ -100,7 +115,7 @@ class TeensyExperimentGUI(object):
             messagebox.showinfo("Config Saved", "Configuration file has been saved.", parent=self.window)
 
 
-    def reset_setup(self, name='default'):
+    def reset_setup(self, name):
         self.save_setup({}, name)
 
 
@@ -129,27 +144,45 @@ class TeensyExperimentGUI(object):
         else:
             return False
 
-    def remove_setup(self):
+    def remove_setup(self, name=None):
 
-        delete_setup = messagebox.yesnocancel("Delete Setup Permanently?", "Would you like to delete the setup permanently (yes), remove the setup from the list for this session (no), or neither (cancel).", parent=self.window)
+        if name is None:
+            name = self.setup_name.get()
+        delete_setup = messagebox.askyesnocancel("Delete Setup Permanently?", "Would you like to delete the setup permanently (yes),\nremove the setup from the list for this session (no),\nor neither (cancel).", parent=self.window)
         if delete_setup is not None:
             if delete_setup:
-                os.remove(self.get_setup_file_name(self.setup_name.get()))
-            self.setup_list.remove(self.setup_name.get())
+                os.remove(self.get_setup_file_name(name))
+            self.setup_list.remove(name)
             self.setup_entry['values'] = tuple(self.setup_list) + ('Create New Setup',)
             self.setup_name.set("")
+            # TODO :: reset to default drop down boxes!
 
 
     def update_tasks(self, task_dir):
 
-        sys.path.insert(0, os.path.normpath(os.path.dirname(task_dir)))
-        task_spec = importlib.util.find_spec(os.path.normpath(os.path.basename(task_dir)))
-        try:
-            self.task_module = importlib.util.module_from_spec(task_spec)
-            task_spec.loader.exec_module(self.task_module)
-            task_list = [t for t in dir(self.task_module) if '__' not in t]
-        except AttributeError:
-            messagebox.showerror("Failed to load tasks!", "Failed to load tasks from directory = " + task_dir + ".\nPlease select a different directory.", parent=self.window)
+        if task_dir:
+            if hasattr(self, "task_module"):
+                sys.path.remove(sys.path[0])
+
+            new_path = os.path.normpath(os.path.dirname(task_dir))
+            if new_path not in sys.path:
+                sys.path.insert(0, new_path)
+
+            new_mod = os.path.basename(task_dir)
+            if new_mod in sys.modules:
+                del sys.modules[new_mod]
+
+            task_spec = importlib.util.find_spec(os.path.basename(task_dir))
+            try:
+                self.task_module = importlib.util.module_from_spec(task_spec)
+                task_spec.loader.exec_module(self.task_module)
+                task_list = [t for t in dir(self.task_module) if '__' not in t]
+            except AttributeError:
+                if hasattr(self, "window"):
+                    messagebox.showerror("Failed to load tasks!", "Failed to load tasks from directory = " + task_dir + ".\nPlease select a different directory.", parent=self.window)
+                task_list = []
+
+        else:
             task_list = []
 
         #task_list = [t for t in dir(self.task_module) if '__' not in t]
@@ -163,11 +196,12 @@ class TeensyExperimentGUI(object):
                 self.task_params[t][args[0][i]] = args[3][i-2]
 
         if hasattr(self, 'task_entry'):
+            self.task_name.set("")
             self.task_entry['values'] = tuple(self.task_params.keys())
 
     def add_new_rig(self):
 
-        new_rig_gui = Tk()
+        new_rig_gui = Toplevel(self.window)
         new_rig_gui.title("Add New Rig")
 
         # get serial ports with Arduino or Teensy
@@ -254,13 +288,12 @@ class TeensyExperimentGUI(object):
                                      'outputs' : output_dict}
             self.rig_entry['values'] = tuple(self.setup['rigs'].keys()) + ('Add New Rig',)
 
-            if messagebox.askyesno("Save New Rig?", "Would you like to save the new rig to the configuration file?", parent=self.windpw):
+            if messagebox.askyesno("Save New Rig?", "Would you like to save the new rig to the configuration file?", parent=self.window):
                 self.save_setup()
             new_rig_gui.destroy()
 
         Button(new_rig_gui, text="Submit", command=lambda : add_teensy_config(new_rig_gui)).grid(sticky="nsew", row=100, column=1)
         Button(new_rig_gui, text="Cancel", command=new_rig_gui.destroy).grid(sticky="nsew", row=101, column=1)
-        new_rig_gui.mainloop()
 
     def connect_teensy(self):
 
@@ -304,6 +337,8 @@ class TeensyExperimentGUI(object):
                 self.out_dir_entry['values'] = tuple(self.setup['out_dir']) + ('Browse', )
                 self.out_dir.set(new_dir)
                 self.save_setup()
+            else:
+                self.out_dir.set("")
 
     def rm_out_dir(self):
         self.setup['out_dir'].remove(self.out_dir.get())
@@ -334,7 +369,7 @@ class TeensyExperimentGUI(object):
         window.destroy()
 
     def create_param_gui(self):
-        window = Tk()
+        window = Toplevel(self.window)
         window.title(self.task_name.get() + " -- enter parameters")
 
         cur_row = 0
@@ -358,22 +393,14 @@ class TeensyExperimentGUI(object):
     def edit_task(self):
         if self.task_name.get():
             param_gui = self.create_param_gui()
-            param_gui.mainloop()
         else:
-            no_task_gui = Tk()
-            Label(no_task_gui, text="No task selected. Please select a task!").pack()
-            Button(no_task_gui, text="Close", command=no_task_gui.quit)
-            no_task_gui.mainloop()
-            no_task_gui.destroy()
+            messagebox.showerror("No Task", "No task selected. Please select a task first.", parent=self.window)
 
     def init_task(self):
 
         if not self.teensy:
-
             messagebox.showerror("No Rig!", "The rig has not been initialized.\nPlease connect to the rig before starting the task!", parent=self.window)
-
         else:
-
             task_object = getattr(self.task_module, self.task_name.get())
             self.task = task_object(self.teensy, **self.task_params[self.task_name.get()])
             self.task_label['text'] = self.task_name.get()
@@ -385,8 +412,15 @@ class TeensyExperimentGUI(object):
             finally:
                 self.info_labels=[]
                 self.value_labels=[]
+                self.task_info = {}
+                self.print_task_progress(self.task.get_info())
 
-    def print_task_progress(self, info):
+
+    def print_task_progress(self, info=None):
+
+        if info is None:
+            info = self.task_info
+
         index = 0
         if len(self.info_labels)==0:
             for k, v in info.items():
@@ -409,43 +443,52 @@ class TeensyExperimentGUI(object):
 
     def run_task_on_thread(self):
         self.task.start()
-        task_start = time.time()
-        next_print = task_start + .01
+        # task_start = time.time()
+        # next_print = task_start + .01
         continue_task = True
-        while continue_task and self.task_on.get():
-            continue_task, info = self.task.loop()
-            if time.time()>next_print:
-                self.print_task_progress(info)
-                next_print += .01
+        while continue_task and self.task_on_button:
+            continue_task, self.task_info = self.task.loop()
+            # if time.time()>next_print:
+            #     self.print_task_progress(info)
+            #     next_print += .01
 
         self.task.stop()
-        self.task_on.set(0)
+        self.task_on_button = False
 
     def no_task_window(self, start_button=True):
         self.task_on.set(0)
-        no_task_window = Tk()
         if start_button:
-            txt = "No task has not been initialized.\nPlease select a task before starting the session."
+            txt = "A task has not been initialized.\nPlease select a task before starting the session."
         else:
-            txt = "No task has not been initialized.\nPlease select a task and run a session before trying to save data."
-        Label(no_task_window, text=txt).pack()
-        Button(no_task_window, text="Close", command=lambda: no_task_window.quit()).pack()
-        no_task_window.mainloop()
-        no_task_window.destroy()
+            txt = "A task has not been initialized.\nPlease select a task and run a session before trying to save data."
+        messagebox.showerror("No Task", txt, parent=self.window)
 
     def run_task(self):
-        if self.task is None:
-            self.no_task_window()
-        else:
-            self.task_thread = threading.Thread(target=self.run_task_on_thread).start()
 
-    def dump_data(self, data_to_save, filename, window):
+        if not self.task_on_button:
+            if self.task is None:
+                self.no_task_window()
+            else:
+                self.task_on_button = True
+                run_with_gui = False
+                if 'gui' in self.task_params[self.task_name.get()]:
+                    if self.task_params[self.task_name.get()]['gui']:
+                        run_with_gui = True
+                if run_with_gui:
+                    self.run_task_on_thread()
+                else:
+                    self.task_thread = threading.Thread(target=self.run_task_on_thread).start()
+
+    def turn_off_task_button(self):
+        self.task_on.set(0)
+        self.task_on_button = False
+
+    def dump_data(self, data_to_save, filename):
         pickle.dump(data_to_save, open(filename, 'wb'))
-        Label(window, text="File saved to %s" % filename).pack()
-        Button(window, text="Close", command=lambda: window.quit()).pack()
+        messagebox.showinfo("File Saved", "File saved to %s" % filename, parent=self.window)
 
     def add_note(self):
-        add_note_window = Tk()
+        add_note_window = Toplevel(self.window)
         note = StringVar()
         Label(add_note_window, txt="Session Note:").pack()
         Entry(add_note_window, textvariable=note).pack()
@@ -459,7 +502,7 @@ class TeensyExperimentGUI(object):
         if self.task is None:
             self.no_task_window(False)
         else:
-            dir = self.setup['out_dir']
+            dir = self.out_dir.get()
             if not os.path.isdir(dir):
                 os.makedirs(dir)
             sub = self.subject.get()
@@ -470,24 +513,15 @@ class TeensyExperimentGUI(object):
             filename = os.path.normpath(dir+'/'+sub+'_'+yyyy+'-'+mm+'-'+dd+'_'+self.attempt.get()+'.pickle')
             data_to_save = self.task.get_data()
             #data_to_save.update(session_note=note)
-            file_window = Tk()
             if os.path.isfile(filename):
-                Label(file_window, text="File %s already exists!\nOverwrite, change attempt number, or cancel?" % filename).pack()#grid(row=0,column=0,rowspan=2,columnspan=2)
-                Button(file_window, text="Overwrite", command=lambda: self.dump_data(data_to_save, filename, file_window)).pack()#grid(row=2,column=0,columnspan=2)
-                Button(file_window, text="Cancel", command=lambda: file_window.quit()).pack()
-            else:
-                self.dump_data(data_to_save, filename, file_window)
-            file_window.mainloop()
-            file_window.destroy()
+                if not messagebox.askyesno("File Already Exists", "File %s already exists!\nWould you like to overwrite this file?\nIf no, you can change attempt number and click save again." % filename, parent=self.window):
+                    return
+            self.dump_data(data_to_save, filename)
 
     def close_window(self):
 
         if self.task_on.get():
-            task_open_window = Tk()
-            Label(task_open_window, text="Task is currently open. Please stop task before closing.").pack()
-            Button(task_open_window, text="Ok", command=lambda: task_open_window.quit()).pack()
-            task_open_window.mainloop()
-            task_open_window.destroy()
+            messagebox.showerror("Task Open", "Task is currently open. Please stop task before closing.", parent=self.window)
         else:
             try:
                 if self.teensy:
@@ -505,15 +539,22 @@ class TeensyExperimentGUI(object):
         cur_row = 0
         combobox_width = 15
 
-
         # select cfg file
+        if len(self.setup_list) > 0:
+            initial_setup = self.setup_list[0]
+        else:
+            initial_setup = ""
+
         Label(window, text="Config: ").grid(row=cur_row, column=0)
-        self.setup_name = StringVar(window, value="default")
+        self.setup_name = StringVar(window, value=initial_setup)
         self.setup_entry = Combobox(window, textvariable=self.setup_name, width=combobox_width)
         self.setup_entry['values'] = tuple(self.setup_list) + ('Create New Setup', )
         self.setup_entry.bind("<<ComboboxSelected>>", self.change_setup)
         self.setup_entry.grid(sticky="nsew", row=cur_row, column=1)
         Button(window, text="Remove Setup", command=self.remove_setup).grid(sticky="nsew", row=cur_row, column=2)
+
+        if os.path.isfile(self.get_setup_file_name(initial_setup)):
+            self.change_setup(initial_setup)
         cur_row += 1
 
         # empty line
@@ -597,10 +638,11 @@ class TeensyExperimentGUI(object):
         cur_row += 1
 
         # start and stop task
+        self.task_on_button = False
         self.task_on = IntVar(window, value=0)
         Radiobutton(window, text="Start", indicatoron=0, variable=self.task_on, value=1, command=self.run_task).grid(sticky="nsew", row=cur_row, column=1)
         cur_row += 1
-        Radiobutton(window, text="Stop", indicatoron=0, variable=self.task_on, value=0).grid(sticky="nsew", row=cur_row, column=1)
+        Radiobutton(window, text="Stop", indicatoron=0, variable=self.task_on, value=0, command=self.turn_off_task_button).grid(sticky="nsew", row=cur_row, column=1)
         cur_row += 1
 
         # Empty line
@@ -614,21 +656,37 @@ class TeensyExperimentGUI(object):
         cur_row += 1
 
         # close
-        Button(window, text="Close", command=self.close_window).grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
-
+        Button(window, text="Close", command=lambda: setattr(self, "gui_on", False)).grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
 
         # configure size of empty rows
         col_count, row_count = window.grid_size()
         for r in range(row_count):
             window.grid_rowconfigure(r, minsize=20)
 
-
         self.next_row = cur_row + 1
         return window
 
-    def run_gui(self):
+    def run_experiment(self):
         self.window.mainloop()
 
-if __name__ == "__main__":
+    def gui_update_loop(self):
+
+        last_print = time.time()
+        print_delay = .1
+
+        while self.gui_on:
+            curr_time = time.time()
+            if self.task_on_button:
+                if curr_time-last_print > print_delay:
+                    self.print_task_progress()
+                    last_print = curr_time
+            elif self.task_on.get():
+                self.task_on.set(0)
+            self.window.update()
+
+        self.close_window()
+
+
+def main():
     exp = TeensyExperimentGUI()
-    exp.run_gui()
+    exp.gui_update_loop()
