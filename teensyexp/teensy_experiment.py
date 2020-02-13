@@ -9,7 +9,7 @@ import os
 import sys
 import json
 import pickle
-from tkinter import Tk, Toplevel, Label, Button, Entry, Radiobutton, END, LEFT, IntVar, StringVar, messagebox, filedialog, simpledialog
+from tkinter import Tk, Toplevel, Label, Button, Entry, Radiobutton, END, DISABLED, IntVar, StringVar, messagebox, filedialog, simpledialog
 from tkinter.ttk import Combobox
 import numpy as np
 import importlib.util
@@ -18,7 +18,6 @@ import threading
 import datetime
 import time
 
-# import system_setup
 from . import Teensy
 
 class TeensyExperimentGUI(object):
@@ -91,7 +90,7 @@ class TeensyExperimentGUI(object):
             setup['rigs'] = {}
         if hasattr(self, "rig_entry"):
             self.rig_entry['values'] = tuple(setup['rigs'].keys()) + ('Add New Rig', )
-            self.rig_entry.current(0)
+            self.rig.set("" if len(setup['rigs'].keys()) == 0 else list(setup['rigs'].keys())[0])
 
         if 'subjects' not in setup:
             setup['subjects'] = []
@@ -287,6 +286,7 @@ class TeensyExperimentGUI(object):
                                      'inputs' : this_inputs.get().split(','),
                                      'outputs' : output_dict}
             self.rig_entry['values'] = tuple(self.setup['rigs'].keys()) + ('Add New Rig',)
+            self.rig.set(this_rig.get())
 
             if messagebox.askyesno("Save New Rig?", "Would you like to save the new rig to the configuration file?", parent=self.window):
                 self.save_setup()
@@ -403,7 +403,9 @@ class TeensyExperimentGUI(object):
         else:
             task_object = getattr(self.task_module, self.task_name.get())
             self.task = task_object(self.teensy, **self.task_params[self.task_name.get()])
+            self.gui_task = True if 'GuiTask' in [c.__name__ for c in self.task.__class__.__mro__] else False
             self.task_label['text'] = self.task_name.get()
+            self.task_on.set(-1)
 
             try:
                 self.reset_progress_labels()
@@ -443,14 +445,9 @@ class TeensyExperimentGUI(object):
 
     def run_task_on_thread(self):
         self.task.start()
-        # task_start = time.time()
-        # next_print = task_start + .01
         continue_task = True
         while continue_task and self.task_on_button:
             continue_task, self.task_info = self.task.loop()
-            # if time.time()>next_print:
-            #     self.print_task_progress(info)
-            #     next_print += .01
 
         self.task.stop()
         self.task_on_button = False
@@ -470,18 +467,23 @@ class TeensyExperimentGUI(object):
                 self.no_task_window()
             else:
                 self.task_on_button = True
-                run_with_gui = False
-                if 'gui' in self.task_params[self.task_name.get()]:
-                    if self.task_params[self.task_name.get()]['gui']:
-                        run_with_gui = True
-                if run_with_gui:
-                    self.run_task_on_thread()
-                else:
-                    self.task_thread = threading.Thread(target=self.run_task_on_thread).start()
+                if self.gui_task:
+                    self.task.window = self.task.create_gui(self.window)
+                self.task_thread = threading.Thread(target=self.run_task_on_thread).start()
 
-    def turn_off_task_button(self):
-        self.task_on.set(0)
+                # run_with_gui = False
+                # if 'gui' in self.task_params[self.task_name.get()]:
+                #     if self.task_params[self.task_name.get()]['gui']:
+                #         run_with_gui = True
+                # if run_with_gui:
+                #     self.run_task_on_thread()
+                # else:
+                #     self.task_thread = threading.Thread(target=self.run_task_on_thread).start()
+
+    def stop_task(self):
         self.task_on_button = False
+        if self.gui_task:
+            self.task.window.destroy()
 
     def dump_data(self, data_to_save, filename):
         pickle.dump(data_to_save, open(filename, 'wb'))
@@ -561,11 +563,15 @@ class TeensyExperimentGUI(object):
         cur_row += 1
 
         # connect to rig
+        if len(self.setup['rigs'].keys()) > 0:
+            initial_rig = list(self.setup['rigs'].keys())[0]
+        else:
+            initial_rig = ""
+
         Label(window, text="Rig: ").grid(row=cur_row, column=0)
-        self.rig = StringVar(window)
+        self.rig = StringVar(window, value=initial_rig)
         self.rig_entry = Combobox(window, textvariable=self.rig, width=combobox_width)
         self.rig_entry['values'] = tuple(self.setup['rigs'].keys()) + ('Add New Rig',)
-        self.rig_entry.current(0)
         self.rig_entry.grid(sticky="nsew", row=cur_row, column=1)
         Button(window, text="Connect", command=self.connect_teensy).grid(sticky="nsew", row=cur_row, column=2)
         cur_row += 1
@@ -640,9 +646,12 @@ class TeensyExperimentGUI(object):
         # start and stop task
         self.task_on_button = False
         self.task_on = IntVar(window, value=0)
+        Radiobutton(window, text="Ready", indicatoron=0, variable=self.task_on, value=-1, state=DISABLED).grid(sticky="nsew", row=cur_row, column=1)
+        cur_row += 1
         Radiobutton(window, text="Start", indicatoron=0, variable=self.task_on, value=1, command=self.run_task).grid(sticky="nsew", row=cur_row, column=1)
         cur_row += 1
-        Radiobutton(window, text="Stop", indicatoron=0, variable=self.task_on, value=0, command=self.turn_off_task_button).grid(sticky="nsew", row=cur_row, column=1)
+        Radiobutton(window, text="Stop", indicatoron=0, variable=self.task_on, value=0, command=self.stop_task).grid(sticky="nsew", row=cur_row, column=1)
+        # Radiobutton(window, text="Stop", indicatoron=0, variable=self.task_on, value=0, command=lambda: setattr(self, "task_on_button", False)).grid(sticky="nsew", row=cur_row, column=1)
         cur_row += 1
 
         # Empty line
@@ -672,7 +681,7 @@ class TeensyExperimentGUI(object):
     def gui_update_loop(self):
 
         last_print = time.time()
-        print_delay = .1
+        print_delay = .01
 
         while self.gui_on:
             curr_time = time.time()
@@ -680,8 +689,11 @@ class TeensyExperimentGUI(object):
                 if curr_time-last_print > print_delay:
                     self.print_task_progress()
                     last_print = curr_time
-            elif self.task_on.get():
+            elif self.task_on.get() == 1:
                 self.task_on.set(0)
+                if self.gui_task:
+                    self.task.window.destroy()
+
             self.window.update()
 
         self.close_window()
