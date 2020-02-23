@@ -137,6 +137,7 @@ void loop() {
   if(water_on){
     if(curr_time > water_start+water_dur)
       digitalWrite(water, LOW);
+      water_on = false;
   }
 
   if(task_on){

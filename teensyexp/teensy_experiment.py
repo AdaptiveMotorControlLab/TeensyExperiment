@@ -7,6 +7,7 @@ GK 05/07/2019
 
 import os
 import sys
+import shutil
 import json
 import pickle
 from tkinter import Tk, Toplevel, Label, Button, Entry, Radiobutton, END, DISABLED, IntVar, StringVar, messagebox, filedialog, simpledialog
@@ -21,6 +22,7 @@ import time
 from . import Teensy
 
 class TeensyExperimentGUI(object):
+
 
     def __init__(self):
 
@@ -58,11 +60,6 @@ class TeensyExperimentGUI(object):
 
     def load_setup(self, name=None):
 
-        # if hasattr(self, "setup_name"):
-        #     name = self.setup_name.get()
-        # else:
-        #     name = "default"
-
         if name is None:
             setup = {}
         else:
@@ -73,8 +70,6 @@ class TeensyExperimentGUI(object):
                     self.setup_name.set("")
                     self.remove_setup(name)
                 return {}
-                    #messagebox.showerror("Setup does not exist!", "This setup file does not exist! Resetting it to default settings.", parent=self.window)
-                #self.reset_setup(name)
 
             setup = json.load(open(setup_file, 'r'))
 
@@ -143,6 +138,7 @@ class TeensyExperimentGUI(object):
         else:
             return False
 
+
     def remove_setup(self, name=None):
 
         if name is None:
@@ -184,8 +180,6 @@ class TeensyExperimentGUI(object):
         else:
             task_list = []
 
-        #task_list = [t for t in dir(self.task_module) if '__' not in t]
-
         self.task_params = {}
         for t in task_list:
             obj = getattr(self.task_module, t)
@@ -197,6 +191,7 @@ class TeensyExperimentGUI(object):
         if hasattr(self, 'task_entry'):
             self.task_name.set("")
             self.task_entry['values'] = tuple(self.task_params.keys())
+
 
     def add_new_rig(self):
 
@@ -295,6 +290,7 @@ class TeensyExperimentGUI(object):
         Button(new_rig_gui, text="Submit", command=lambda : add_teensy_config(new_rig_gui)).grid(sticky="nsew", row=100, column=1)
         Button(new_rig_gui, text="Cancel", command=new_rig_gui.destroy).grid(sticky="nsew", row=101, column=1)
 
+
     def connect_teensy(self):
 
         if self.rig.get() == 'Add New Rig':
@@ -311,6 +307,7 @@ class TeensyExperimentGUI(object):
         self.teensy = Teensy(teensy_info['port'], teensy_info['baudrate'], teensy_info['inputs'], teensy_info['outputs'])
         self.rig_label['text'] = self.rig.get()
 
+
     def disconnect_teensy(self):
 
         if self.teensy:
@@ -318,16 +315,19 @@ class TeensyExperimentGUI(object):
             self.teensy = None
             self.rig_label['text'] = "Not Connected"
 
+
     def add_sub_to_cfg(self):
         self.setup['subjects'].append(self.subject.get())
         self.subject_entry['values'] = tuple(self.setup['subjects'])
         self.save_setup()
+
 
     def rm_sub_from_cfg(self):
         self.setup['subjects'].remove(self.subject.get())
         self.subject_entry['values'] = tuple(self.setup['subjects'])
         self.subject.set("")
         self.save_setup()
+
 
     def browse_out_dir(self, event=None):
         if self.out_dir.get() == "Browse":
@@ -340,11 +340,13 @@ class TeensyExperimentGUI(object):
             else:
                 self.out_dir.set("")
 
+
     def rm_out_dir(self):
         self.setup['out_dir'].remove(self.out_dir.get())
         self.out_dir_entry['values'] = tuple(self.setup['out_dir']) + ('Browse', )
         self.out_dir.set("")
         self.save_setup()
+
 
     def browse_task_dir(self):
         new_dir = filedialog.askdirectory(parent=self.window, title="Select Task Directory")
@@ -354,6 +356,7 @@ class TeensyExperimentGUI(object):
                 self.task_dir.set(new_dir)
                 self.update_tasks(new_dir)
                 self.save_setup()
+
 
     def submit_params(self, window, entries):
         index = 0
@@ -367,6 +370,7 @@ class TeensyExperimentGUI(object):
             index += 1
         window.quit()
         window.destroy()
+
 
     def create_param_gui(self):
         window = Toplevel(self.window)
@@ -390,20 +394,28 @@ class TeensyExperimentGUI(object):
 
         return window
 
+
     def edit_task(self):
         if self.task_name.get():
             param_gui = self.create_param_gui()
         else:
             messagebox.showerror("No Task", "No task selected. Please select a task first.", parent=self.window)
 
+
     def init_task(self):
 
         if not self.teensy:
             messagebox.showerror("No Rig!", "The rig has not been initialized.\nPlease connect to the rig before starting the task!", parent=self.window)
+            self.task_on.set(0)
+        elif self.task_on_button:
+            messagebox.showerror("Task Running!", "A task is currently running.\nPlease stop the current task before preparing another one.", parent=self.window)
+            self.task_on.set(1)
         else:
             task_object = getattr(self.task_module, self.task_name.get())
             self.task = task_object(self.teensy, **self.task_params[self.task_name.get()])
-            self.gui_task = True if 'GuiTask' in [c.__name__ for c in self.task.__class__.__mro__] else False
+            parent_class = [c.__name__ for c in self.task.__class__.__mro__]
+            self.gui_task = True if 'GuiTask' in parent_class else False
+            self.unity_task = True if 'UnityTask' in parent_class else False
             self.task_label['text'] = self.task_name.get()
             self.task_on.set(-1)
 
@@ -414,11 +426,11 @@ class TeensyExperimentGUI(object):
             finally:
                 self.info_labels=[]
                 self.value_labels=[]
-                self.task_info = {}
-                self.print_task_progress(self.task.get_info())
+                self.task_info = self.task.get_info()
+                self.check_task_progress()
 
 
-    def print_task_progress(self, info=None):
+    def check_task_progress(self, info=None):
 
         if info is None:
             info = self.task_info
@@ -436,6 +448,15 @@ class TeensyExperimentGUI(object):
                 self.value_labels[index]['text'] = str(v)
                 index += 1
 
+        # if not initial:
+        #     if self.task_on_button:
+        #         self.window.after(1, self.check_task_progress)
+        #     else:
+        #         self.task_on.set(0)
+        #         if self.gui_task:
+        #             self.task.window.destroy()
+
+
     def reset_progress_labels(self):
         index = 0
         while index < len(self.info_labels):
@@ -443,14 +464,21 @@ class TeensyExperimentGUI(object):
             self.value_labels[index].destroy()
             index += 1
 
+
     def run_task_on_thread(self):
         self.task.start()
+        exec_time = .001
+        loop_time = 0
         continue_task = True
         while continue_task and self.task_on_button:
-            continue_task, self.task_info = self.task.loop()
+            curr_time = time.time()
+            if curr_time > loop_time + exec_time:
+                loop_time = curr_time
+                continue_task, self.task_info = self.task.loop()
 
         self.task.stop()
         self.task_on_button = False
+
 
     def no_task_window(self, start_button=True):
         self.task_on.set(0)
@@ -460,38 +488,34 @@ class TeensyExperimentGUI(object):
             txt = "A task has not been initialized.\nPlease select a task and run a session before trying to save data."
         messagebox.showerror("No Task", txt, parent=self.window)
 
+
     def run_task(self):
 
         if not self.task_on_button:
-            if self.task is None:
+            if (self.task is None) | (self.task_on.get() == 0):
                 self.no_task_window()
             else:
                 self.task_on_button = True
                 if self.gui_task:
                     self.task.window = self.task.create_gui(self.window)
                 self.task_thread = threading.Thread(target=self.run_task_on_thread).start()
+                self.check_task_progress()
 
-                # run_with_gui = False
-                # if 'gui' in self.task_params[self.task_name.get()]:
-                #     if self.task_params[self.task_name.get()]['gui']:
-                #         run_with_gui = True
-                # if run_with_gui:
-                #     self.run_task_on_thread()
-                # else:
-                #     self.task_thread = threading.Thread(target=self.run_task_on_thread).start()
 
     def stop_task(self):
         self.task_on_button = False
         if self.gui_task:
             self.task.window.destroy()
 
+
     def dump_data(self, data_to_save, filename):
         pickle.dump(data_to_save, open(filename, 'wb'))
         messagebox.showinfo("File Saved", "File saved to %s" % filename, parent=self.window)
 
+
     def add_note(self):
         add_note_window = Toplevel(self.window)
-        note = StringVar()
+        note = StringVar(add_note_window)
         Label(add_note_window, txt="Session Note:").pack()
         Entry(add_note_window, textvariable=note).pack()
         Button(add_note_window, text="Submit", command=lambda: add_note_window.quit()).pack()
@@ -499,6 +523,7 @@ class TeensyExperimentGUI(object):
         note = note.get()
         add_note_window.destroy()
         return note
+
 
     def save_data(self):
         if self.task is None:
@@ -520,19 +545,30 @@ class TeensyExperimentGUI(object):
                     return
             self.dump_data(data_to_save, filename)
 
-    def close_window(self):
+            if self.unity_task:
+                tmp_file = os.path.normpath(self.get_default_path() + '/tmp/unity_video.avi')
+                if os.path.isfile(tmp_file):
+                    video_file = filename.replace('.pickle', '_video.avi')
+                    shutil.move(tmp_file, video_file)
 
+
+    def check_close(self):
         if self.task_on.get():
             messagebox.showerror("Task Open", "Task is currently open. Please stop task before closing.", parent=self.window)
         else:
-            try:
-                if self.teensy:
-                    self.teensy.close()
-            except Exception as e:
-                print(e)
-            finally:
-                self.window.quit()
-                self.window.destroy()
+            self.gui_on = False
+
+
+    def close_window(self):
+        try:
+            if self.teensy:
+                self.teensy.close()
+        except Exception as e:
+            print(e)
+        finally:
+            self.window.quit()
+            self.window.destroy()
+
 
     def create_gui(self):
 
@@ -634,7 +670,7 @@ class TeensyExperimentGUI(object):
         Button(window, text="Edit Task", command=self.edit_task).grid(sticky="nsew", row=cur_row, column=2)
         cur_row += 1
 
-        Button(window, text="Init Task", command=self.init_task).grid(sticky="nsew", row=cur_row, column=2)
+        # Button(window, text="Init Task", command=self.init_task).grid(sticky="nsew", row=cur_row, column=2)
         Label(window, text="Current Task: ").grid(row=cur_row, column=0)
         self.task_label = Label(window, text="No Task")
         self.task_label.grid(sticky="nsew", row=cur_row, column=1)
@@ -646,12 +682,11 @@ class TeensyExperimentGUI(object):
         # start and stop task
         self.task_on_button = False
         self.task_on = IntVar(window, value=0)
-        Radiobutton(window, text="Ready", indicatoron=0, variable=self.task_on, value=-1, state=DISABLED).grid(sticky="nsew", row=cur_row, column=1)
+        Radiobutton(window, text="Ready", indicatoron=0, variable=self.task_on, value=-1, command=self.init_task).grid(sticky="nsew", row=cur_row, column=1)
         cur_row += 1
         Radiobutton(window, text="Start", indicatoron=0, variable=self.task_on, value=1, command=self.run_task).grid(sticky="nsew", row=cur_row, column=1)
         cur_row += 1
         Radiobutton(window, text="Stop", indicatoron=0, variable=self.task_on, value=0, command=self.stop_task).grid(sticky="nsew", row=cur_row, column=1)
-        # Radiobutton(window, text="Stop", indicatoron=0, variable=self.task_on, value=0, command=lambda: setattr(self, "task_on_button", False)).grid(sticky="nsew", row=cur_row, column=1)
         cur_row += 1
 
         # Empty line
@@ -665,7 +700,9 @@ class TeensyExperimentGUI(object):
         cur_row += 1
 
         # close
-        Button(window, text="Close", command=lambda: setattr(self, "gui_on", False)).grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
+        # Button(window, text="Close", command=lambda: setattr(self, "gui_on", False)).grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
+        Button(window, text="Close", command=self.check_close).grid(sticky="nsew", row=cur_row, column=1, columnspan=1)
+        cur_row += 1
 
         # configure size of empty rows
         col_count, row_count = window.grid_size()
@@ -675,19 +712,17 @@ class TeensyExperimentGUI(object):
         self.next_row = cur_row + 1
         return window
 
+
     def run_experiment(self):
-        self.window.mainloop()
 
-    def gui_update_loop(self):
-
-        last_print = time.time()
         print_delay = .01
+        last_print = time.time()
 
         while self.gui_on:
             curr_time = time.time()
             if self.task_on_button:
                 if curr_time-last_print > print_delay:
-                    self.print_task_progress()
+                    self.check_task_progress()
                     last_print = curr_time
             elif self.task_on.get() == 1:
                 self.task_on.set(0)
@@ -699,6 +734,7 @@ class TeensyExperimentGUI(object):
         self.close_window()
 
 
+
 def main():
     exp = TeensyExperimentGUI()
-    exp.gui_update_loop()
+    exp.run_experiment()

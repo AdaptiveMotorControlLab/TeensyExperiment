@@ -16,6 +16,7 @@ import struct
 
 class Teensy(object):
 
+
     def __init__(self, serial_port, baudrate, inputs, outputs):
 
         self.serial_port = serial_port
@@ -30,6 +31,7 @@ class Teensy(object):
 
         self.start_read_buffer()
 
+
     def connect_serial(self):
         connected = False
         while not connected:
@@ -39,6 +41,7 @@ class Teensy(object):
             except serial.SerialException:
                 pass
         self.ser.reset_input_buffer()
+
 
     def read_on_thread(self):
         buffer = self.ser.read(self.ser.in_waiting)
@@ -50,10 +53,12 @@ class Teensy(object):
                 this_read = struct.unpack('h'*self.n_inputs, lines[-2])
                 self.input_data.append(list((time.time(),)+this_read))
 
+
     def start_read_buffer(self):
         self.start_read_time = time.time()
         self.reading = True
         threading.Thread(target=self.read_on_thread, daemon=True).start()
+
 
     def read(self, index=-1, input=None):
         if abs(index) > len(self.input_data):
@@ -73,7 +78,12 @@ class Teensy(object):
         else:
             return return_dict[input]
 
+
     def write(self, output, params=[]):
+
+        if type(params) is not list:
+            params = [params]
+
         if 'params' in self.outputs[output]:
             if len(params) != len(self.outputs[output]['params']):
                 print("WARNING :: command = %s not sent; did not provide the correct number of parameters.\nParam needed = %d, param given = %d" % (output, len(self.outputs[output]['params']), len(params)))
@@ -86,18 +96,23 @@ class Teensy(object):
         self.ser.write(command)
         self.ser.flush()
 
+
     def stop(self):
         self.reading = False
+
 
     def get_input_data(self, format='array'):
         return np.array(self.input_data)
 
+
     def get_output_data(self):
         return self.output_data
+
 
     def reset(self):
         self.input_data = []
         self.output_data = []
+
 
     def close(self):
         self.stop()

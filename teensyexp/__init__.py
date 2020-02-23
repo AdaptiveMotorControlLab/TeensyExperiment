@@ -1,3 +1,3 @@
-from .tasks import Task, GuiTask
+from .tasks import *
 from .teensy import Teensy
 from .teensy_experiment import TeensyExperimentGUI
