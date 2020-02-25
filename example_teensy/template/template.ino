@@ -97,6 +97,11 @@ void write16i(int x){
   Serial.write(x >> 8);
 }
 
+void send_line(){
+  write16i(-32767);
+  write16i(32767);
+  Serial.flush();
+}
 
 void loop() {
 
@@ -144,8 +149,7 @@ void loop() {
     if(curr_time >= last_print + 1000/SAMPLE_RATE){
       last_print = curr_time;
       write16i(lick_state);
-      Serial.println();
-      Serial.flush();
+      send_line();
     }
   }
 

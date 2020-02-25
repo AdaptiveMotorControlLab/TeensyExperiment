@@ -21,6 +21,7 @@ class Teensy(object):
 
         self.serial_port = serial_port
         self.baudrate = baudrate
+        self.end_bytes = struct.pack('hh', -32767, 32767)
         self.connect_serial()
 
         self.inputs = inputs
@@ -47,8 +48,8 @@ class Teensy(object):
         buffer = self.ser.read(self.ser.in_waiting)
         while self.reading:
             buffer = buffer + self.ser.read(self.ser.in_waiting)
-            if b'\r\n' in buffer:
-                lines = buffer.split(b'\r\n')
+            if self.end_bytes in buffer:
+                lines = buffer.split(self.end_bytes)
                 buffer = lines[-1]
                 this_read = struct.unpack('h'*self.n_inputs, lines[-2])
                 self.input_data.append(list((time.time(),)+this_read))

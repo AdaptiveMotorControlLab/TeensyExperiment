@@ -7,6 +7,3 @@ class GuiTask(Task):
 
     def create_gui(self, parent):
         raise NotImplementedError
-
-    def close_gui(self):
-        raise NotImplementedError

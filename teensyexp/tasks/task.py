@@ -37,7 +37,7 @@ class Task(object):
         return mean + 2*range*(np.random.random()-0.5)
 
     def loop(self):
-        pass
+        raise NotImplementedError
 
     def get_info(self):
         return {}
