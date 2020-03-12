@@ -42,10 +42,10 @@ class TeensyExperimentGUI(object):
 
 
     def get_default_path(self):
-        if 'win' in sys.platform:
-            home_folder = os.environ['USERPROFILE']
-        else:
+        if sys.platform in ["linux", "darwin"]:
             home_folder = os.environ['HOME']
+        else:
+            home_folder = os.environ['USERPROFILE']
         return os.path.normpath(home_folder + '/Documents/teensyexp')
 
 
