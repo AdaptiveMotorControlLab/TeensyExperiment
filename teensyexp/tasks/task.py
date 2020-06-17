@@ -19,7 +19,7 @@ class Task(object):
         self.state_session = []
 
         self.cur_time = 0
-
+        
     def start(self):
         self.teensy.write('start')
         self.task_on = True
@@ -52,3 +52,6 @@ class Task(object):
             input_dict[self.teensy.inputs[i]] = np.array([x[i] for x in input_data])
         return {'inputs' : input_dict,
                 'outputs' : self.teensy.get_output_data()}
+    
+    def get_time_in_state(self):
+        return self.cur_time - self.state_entry
