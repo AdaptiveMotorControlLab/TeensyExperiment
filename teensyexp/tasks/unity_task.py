@@ -69,7 +69,7 @@ class UnityTask(Task):
 
 
     def as_list(self, val):
-        return val if type(val) is list else list[val]
+        return val if type(val) is list else [val]
 
 
     def get_epoch_value(self, name):

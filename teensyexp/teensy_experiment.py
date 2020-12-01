@@ -10,6 +10,7 @@ import sys
 import shutil
 import json
 import pickle
+import copy
 from tkinter import Tk, Toplevel, Label, Button, Entry, Radiobutton, END, DISABLED, IntVar, StringVar, messagebox, filedialog, simpledialog
 from tkinter.ttk import Combobox
 import numpy as np
@@ -18,6 +19,7 @@ import inspect
 import threading
 import datetime
 import time
+from distutils.util import strtobool
 
 from . import Teensy
 
@@ -364,9 +366,15 @@ class TeensyExperimentGUI(object):
             convert_type = type(value) if type(value) is not list else type(value[0])
             split_entries = entries[index].get().split(',')
             if (len(split_entries) > 1) or (type(value) is list):
-                self.task_params[self.task_name.get()][key] = np.array(split_entries, dtype=convert_type).tolist()
+                if convert_type is bool:
+                    self.task_params[self.task_name.get()][key] = np.array([strtobool(s) for s in split_entries], dtype=convert_type).tolist()
+                else:
+                    self.task_params[self.task_name.get()][key] = np.array(split_entries, dtype=convert_type).tolist()
             else:
-                self.task_params[self.task_name.get()][key] = convert_type(split_entries[0])
+                if convert_type is bool:
+                    self.task_params[self.task_name.get()][key] = convert_type(strtobool(split_entries[0]))
+                else:
+                    self.task_params[self.task_name.get()][key] = convert_type(split_entries[0])
             index += 1
         window.quit()
         window.destroy()
@@ -412,7 +420,8 @@ class TeensyExperimentGUI(object):
             self.task_on.set(1)
         else:
             task_object = getattr(self.task_module, self.task_name.get())
-            self.task = task_object(self.teensy, **self.task_params[self.task_name.get()])
+            task_params = copy.deepcopy(self.task_params[self.task_name.get()])
+            self.task = task_object(self.teensy, **task_params)
             parent_class = [c.__name__ for c in self.task.__class__.__mro__]
             self.gui_task = True if 'GuiTask' in parent_class else False
             self.unity_task = True if 'UnityTask' in parent_class else False
