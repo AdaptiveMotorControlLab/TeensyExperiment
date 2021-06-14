@@ -385,21 +385,25 @@ class TeensyExperimentGUI(object):
         window.title(self.task_name.get() + " -- enter parameters")
 
         cur_row = 0
+        cur_col = 0
         entry_vars = []
         entries = []
         for key, value in self.task_params[self.task_name.get()].items():
+            if (cur_row+1)%15 == 0:
+                cur_col +=2
+                cur_row = 0
             entry_vars.append(StringVar())
-            Label(window, text=key+": ").grid(sticky="n", row=cur_row, column=0)
+            Label(window, text=key+": ").grid(sticky="n", row=cur_row, column=cur_col)
             entries.append(Entry(window, textvariable=entry_vars[-1]))
             if type(value) is list:
                 entries[-1].insert(END, ','.join([str(v) for v in value]))
             else:
                 entries[-1].insert(END, str(value))
-            entries[-1].grid(sticky="nsew", row=cur_row, column=1)
+            entries[-1].grid(sticky="nsew", row=cur_row, column=cur_col+1)
             cur_row += 1
 
-        Button(window, text="Submit", command=lambda: self.submit_params(window, entries)).grid(sticky="nsew", row=cur_row, column=0, columnspan=2)
-
+        Button(window, text="Submit", command=lambda: self.submit_params(window, entries)).grid(sticky="nsew", row=cur_row, column=cur_col, columnspan=2)
+        
         return window
 
 
