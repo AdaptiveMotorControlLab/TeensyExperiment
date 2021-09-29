@@ -41,6 +41,7 @@ class TeensyExperimentGUI(object):
         self.task = None
         self.teensy = None
         self.gui_on = True
+        self.saved_ok = False
 
 
     def get_default_path(self):
@@ -526,6 +527,7 @@ class TeensyExperimentGUI(object):
     def dump_data(self, data_to_save, filename):
         pickle.dump(data_to_save, open(filename, 'wb'))
         messagebox.showinfo("File Saved", "File saved to %s" % filename, parent=self.window)
+        self.saved_ok = True
 
 
     def add_note(self):
@@ -568,10 +570,12 @@ class TeensyExperimentGUI(object):
 
 
     def check_close(self):
-        if self.task_on.get():
-            messagebox.showerror("Task Open", "Task is currently open. Please stop task before closing.", parent=self.window)
-        else:
-            self.gui_on = False
+        if self.saved_ok == False:
+            if messagebox.askokcancel("Exit", "ARE YOU SURE YOU SAVED YOUR Data?"):
+                if self.task_on.get():
+                    messagebox.showerror("Task Open", "Task is currently open. Please stop task before closing.", parent=self.window)
+                else:
+                    self.gui_on = False
 
 
     def close_window(self):
