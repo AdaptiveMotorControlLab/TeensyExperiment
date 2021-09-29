@@ -570,11 +570,11 @@ class TeensyExperimentGUI(object):
 
 
     def check_close(self):
-        if self.saved_ok == False:
-            if messagebox.askokcancel("Exit", "ARE YOU SURE YOU SAVED YOUR Data?"):
-                if self.task_on.get():
-                    messagebox.showerror("Task Open", "Task is currently open. Please stop task before closing.", parent=self.window)
-                else:
+        if self.task_on.get():
+            messagebox.showerror("Task Open", "Task is currently open. Please stop task before closing.", parent=self.window)
+        else:
+            if self.saved_ok == False:
+                if messagebox.askokcancel("Exit", "ARE YOU SURE YOU SAVED YOUR Data?"):
                     self.gui_on = False
 
 
