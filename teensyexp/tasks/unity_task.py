@@ -171,6 +171,9 @@ class UnityTask(Task):
         ### get info ###
         info = self.get_info()
 
+        ### Log agent state info before changing episode
+        self.state = step_result.obs[self.vec_obs_ind]
+
         ### check reset, epochs, and condition to end session; update state ###
         if self.terminal:
             self.episode += 1
@@ -185,8 +188,6 @@ class UnityTask(Task):
             self.epoch += 1
             if self.epoch > len(self.epochs)-1:
                 return False, info
-
-        self.state = step_result.obs[self.vec_obs_ind]
 
         return True, info
 
