@@ -29,8 +29,8 @@ class Teensy(object):
         self.outputs = outputs
         self.input_data = []
         self.output_data = []
-
-        self.start_read_buffer()
+        if len(self.inputs) != 0:
+             self.start_read_buffer()
 
 
     def connect_serial(self):
