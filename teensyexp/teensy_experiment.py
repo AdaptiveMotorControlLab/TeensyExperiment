@@ -388,6 +388,7 @@ class TeensyExperimentGUI(object):
 
         cur_row = 0
         cur_col = 0
+        cur_col = 0
         entry_vars = []
         entries = []
         for key, value in self.task_params[self.task_name.get()].items():
