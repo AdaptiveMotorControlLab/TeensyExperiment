@@ -41,6 +41,7 @@ class TeensyExperimentGUI(object):
         self.task = None
         self.teensy = None
         self.gui_on = True
+        self.saved_ok = False
 
 
     def get_default_path(self):
@@ -363,19 +364,20 @@ class TeensyExperimentGUI(object):
     def submit_params(self, window, entries):
         index = 0
         for key, value in self.task_params[self.task_name.get()].items():
-            convert_type = type(value) if type(value) is not list else type(value[0])
-            split_entries = entries[index].get().split(',')
-            if (len(split_entries) > 1) or (type(value) is list):
-                if convert_type is bool:
-                    self.task_params[self.task_name.get()][key] = np.array([strtobool(s) for s in split_entries], dtype=convert_type).tolist()
+            if value != None:
+                convert_type = type(value) if type(value) is not list else type(value[0])
+                split_entries = entries[index].get().split(',')
+                if (len(split_entries) > 1) or (type(value) is list):
+                    if convert_type is bool:
+                        self.task_params[self.task_name.get()][key] = np.array([strtobool(s) for s in split_entries], dtype=convert_type).tolist()
+                    else:
+                        self.task_params[self.task_name.get()][key] = np.array(split_entries, dtype=convert_type).tolist()
                 else:
-                    self.task_params[self.task_name.get()][key] = np.array(split_entries, dtype=convert_type).tolist()
-            else:
-                if convert_type is bool:
-                    self.task_params[self.task_name.get()][key] = convert_type(strtobool(split_entries[0]))
-                else:
-                    self.task_params[self.task_name.get()][key] = convert_type(split_entries[0])
-            index += 1
+                    if convert_type is bool:
+                        self.task_params[self.task_name.get()][key] = convert_type(strtobool(split_entries[0]))
+                    else:
+                        self.task_params[self.task_name.get()][key] = convert_type(split_entries[0])
+                index += 1
         window.quit()
         window.destroy()
 
@@ -386,21 +388,23 @@ class TeensyExperimentGUI(object):
 
         cur_row = 0
         cur_col = 0
+        cur_col = 0
         entry_vars = []
         entries = []
         for key, value in self.task_params[self.task_name.get()].items():
-            if (cur_row+1)%15 == 0:
-                cur_col +=2
-                cur_row = 0
-            entry_vars.append(StringVar())
-            Label(window, text=key+": ").grid(sticky="n", row=cur_row, column=cur_col)
-            entries.append(Entry(window, textvariable=entry_vars[-1]))
-            if type(value) is list:
-                entries[-1].insert(END, ','.join([str(v) for v in value]))
-            else:
-                entries[-1].insert(END, str(value))
-            entries[-1].grid(sticky="nsew", row=cur_row, column=cur_col+1)
-            cur_row += 1
+            if value != None:
+                if (cur_row+1)%15 == 0:
+                    cur_col +=2
+                    cur_row = 0
+                entry_vars.append(StringVar())
+                Label(window, text=key+": ").grid(sticky="n", row=cur_row, column=cur_col)
+                entries.append(Entry(window, textvariable=entry_vars[-1]))
+                if type(value) is list:
+                    entries[-1].insert(END, ','.join([str(v) for v in value]))
+                else:
+                    entries[-1].insert(END, str(value))
+                entries[-1].grid(sticky="nsew", row=cur_row, column=cur_col+1)
+                cur_row += 1
 
         Button(window, text="Submit", command=lambda: self.submit_params(window, entries)).grid(sticky="nsew", row=cur_row, column=cur_col, columnspan=2)
         
@@ -524,6 +528,7 @@ class TeensyExperimentGUI(object):
     def dump_data(self, data_to_save, filename):
         pickle.dump(data_to_save, open(filename, 'wb'))
         messagebox.showinfo("File Saved", "File saved to %s" % filename, parent=self.window)
+        self.saved_ok = True
 
 
     def add_note(self):
@@ -569,7 +574,9 @@ class TeensyExperimentGUI(object):
         if self.task_on.get():
             messagebox.showerror("Task Open", "Task is currently open. Please stop task before closing.", parent=self.window)
         else:
-            self.gui_on = False
+            if self.saved_ok == False:
+                if messagebox.askokcancel("Exit", "ARE YOU SURE YOU SAVED YOUR Data?"):
+                    self.gui_on = False
 
 
     def close_window(self):
