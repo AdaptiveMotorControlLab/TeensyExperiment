@@ -16,6 +16,9 @@ class UnityTask(Task):
 
         super().__init__(teensy)
 
+        self.agent_spec = None
+        self.agent = None
+        self.env = None
         self.env_path = env
         self.display_args = ["-monitor", str(monitor), "-fullscreen", str(fullscreen)]
         self.agent_group = agent_group

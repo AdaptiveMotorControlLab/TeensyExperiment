@@ -6,11 +6,11 @@ GK & SH 11/12/2020
 
 import os
 import numpy as np
-import serial
+#import serial
 import time
 import threading
 import struct
-from .teensy import Teensy
+from teensy import Teensy
 
 class Agent(Teensy):
 
