@@ -1,8 +1,10 @@
-from Mouse_track.TeensyExperiment.teensyexp import TeensyExperimentGUI
-from Mouse_track.TeensyExperiment.teensyexp.helpers import check_paths
+import sys
+sys.path.append("/home/mariiapopova/Downloads/Mouse_track/Mouse_track")
+from TeensyExperiment.teensyexp import TeensyExperimentGUI
 
+__name__ == '__main__'
+#check_paths()  #ADD GUI
+exp = TeensyExperimentGUI()  # TODO check return
+#exp.load_task_modules() #dynamically load module!!!
+exp.run_experiment() #tasks hierarshy
 
-def main():
-    check_paths()
-    exp = TeensyExperimentGUI() #TODO check return
-    exp.run_experiment()

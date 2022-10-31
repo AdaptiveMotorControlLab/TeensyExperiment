@@ -1,21 +1,33 @@
 import os
 import sys
 import time
+
+import cv2
 import numpy as np
+# import cv2
+from torchvision.io import write_video
+
+from . import Task
+
 from mlagents_envs.environment import UnityEnvironment
 from mlagents_envs.side_channel.float_properties_channel import FloatPropertiesChannel
-import cv2
-from . import Task
+
+from abc import ABC, abstractmethod
+
 
 class UnityTask(Task):
 
-    def __init__(self, teensy, env,
+    def __init__(self, env,
                  agent_group=0,
                  monitor=1, fullscreen=1, write_video=False, fps=60.0,
                  epochs=[1e5], epoch_trials=True):
 
-        super().__init__(teensy)
-
+        super().__init__()
+        self.reward = None
+        self.obs_dim = None
+        self.vis_obs_ind = None
+        self.vec_obs_ind = None
+        self.vid_writer = None
         self.agent_spec = None
         self.agent = None
         self.env = None
@@ -44,12 +56,12 @@ class UnityTask(Task):
         self.terminal_vec = []
         self.channel_dict = {}
 
-
-    def start(self):
+    def start(self, teensy, fps=None):
 
         ### start unity game ###
         self.set_channel()
-        self.env = UnityEnvironment(file_name=self.env_path, base_port=5004, args=self.display_args, side_channels=[self.channel])
+        self.env = UnityEnvironment(file_name=self.env_path, base_port=5004, args=self.display_args,
+                                    side_channels=[self.channel])
         self.env.reset()
 
         self.agent = self.env.get_agent_groups()[self.agent_group]
@@ -67,18 +79,15 @@ class UnityTask(Task):
         self.state = step_result.obs[self.vec_obs_ind]
         self.episode = 1
 
-        ### start teensy ###
-        super().start()
-
+        ### start Task ### + teensy communication
+        return super().start(teensy)
 
     def as_list(self, val):
         return val if type(val) is list else [val]
 
-
     def get_epoch_value(self, name):
         vals = getattr(self, name)
-        return vals[min(self.epoch, len(vals)-1)]
-
+        return vals[min(self.epoch, len(vals) - 1)]
 
     def create_vid_writer(self, im_shape, fps):
 
@@ -91,20 +100,17 @@ class UnityTask(Task):
         im_shape = self.obs_dim[self.obs_dim == 3]
         return cv2.VideoWriter(tmp_file, cv2.VideoWriter_fourcc(*'DIVX'), fps, (im_shape[1], im_shape[0]))
 
-
     def get_step_result(self):
         batch_result = self.env.get_step_result(self.agent)
         step_result = batch_result.get_agent_step_result(self.agent_num)
         return step_result
 
-
     def get_state(self):
         step_result = self.env.get_step_result(self.agent)
 
-
+    @abstractmethod
     def set_channel(self):
         pass
-
 
     def log_channel(self):
 
@@ -117,12 +123,9 @@ class UnityTask(Task):
         for prop in props:
             self.channel_dict[prop].append(self.channel.get_property(prop))
 
-
-
     def get_action(self):
         dtype = np.float32 if self.agent_spec.action_type == 'continuous' else np.int32
         return np.zeros(self.agent_spec.action_size, dtype=dtype)
-
 
     def check_reward(self):
         pass
@@ -137,7 +140,6 @@ class UnityTask(Task):
         self.state = step_result.obs[self.vec_obs_ind]
         self.ep_reward = 0
         self.episode_start_time = self.cur_time
-
 
     def loop(self):
 
@@ -160,7 +162,8 @@ class UnityTask(Task):
 
         ### get observations ###
         step_result = self.get_step_result()
-        if hasattr(self, 'vid_writer'):
+
+        if self.vis_obs_ind is not None:
             self.vid_writer.write(step_result.obs[self.vis_obs_ind])
 
         self.reward = step_result.reward
@@ -177,43 +180,42 @@ class UnityTask(Task):
         ### check reset, epochs, and condition to end session; update state ###
         if self.terminal:
             self.episode += 1
-            if (self.epoch_trials) & (self.episode > self.epochs[self.epoch]):
+            if self.epoch_trials & (self.episode > self.epochs[self.epoch]):
                 self.epoch += 1
-                if self.epoch > len(self.epochs)-1:
+                if self.epoch > len(self.epochs) - 1:
                     return False, info
             self.reset_environment()
             self.terminal = False
 
         if (not self.epoch_trials) & (self.cur_time - self.start_time > self.epochs[self.epoch]):
             self.epoch += 1
-            if self.epoch > len(self.epochs)-1:
+            if self.epoch > len(self.epochs) - 1:
                 return False, info
 
         self.state = step_result.obs[self.vec_obs_ind]
 
         return True, info
 
-
     def get_info(self):
 
-        return {'session time' : round(self.cur_time-self.start_time, 1),
-                'episode' : self.episode,
-                'episode_time' : round(self.cur_time - self.episode_start_time, 1)}
+        return {'session time': round(self.cur_time - self.start_time, 1),
+                'episode': self.episode,
+                'episode_time': round(self.cur_time - self.episode_start_time, 1)}
 
-    def get_data(self):
+    def get_data(self, teensy): #teensy???
 
-        data_dict = {'start_time' : self.start_time,
-                     'episode' : np.array(self.episode_vec),
-                     'step' : np.array(self.step_vec),
-                     'step_time' : np.array(self.time_vec),
-                     'state' : np.array(self.state_vec),
-                     'action' : np.array(self.action_vec),
-                     'reward' : np.array(self.reward_vec),
-                     'terminal' : np.array(self.terminal_vec)}
+        data_dict = {'start_time': self.start_time,
+                     'episode': np.array(self.episode_vec),
+                     'step': np.array(self.step_vec),
+                     'step_time': np.array(self.time_vec),
+                     'state': np.array(self.state_vec),
+                     'action': np.array(self.action_vec),
+                     'reward': np.array(self.reward_vec),
+                     'terminal': np.array(self.terminal_vec)}
 
         data_dict.update(self.channel_dict)
         return data_dict
 
-    def stop(self):
-        super().stop()
+    def stop(self, teensy):
+        super().stop(teensy)
         self.env.close()

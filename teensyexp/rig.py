@@ -2,35 +2,18 @@ import sys
 from tkinter import Label, Entry, StringVar, Button, Toplevel, messagebox
 from tkinter.ttk import Combobox
 
-from Mouse_track.TeensyExperiment.teensyexp import Teensy
+class Rig(object):
+    def __init__(self):
+        self.rig = None
+        self.rig_label = None
+        self.rig_entry = None
+        self.this_rig = None
+        self.this_port = None
+        self.this_baud = None
+        self.this_inputs = None
 
 
-def connect_teensy(rig, teensy, window, rig_label, setup, rig_entry, save_setup): # call via gui
-    if rig.get() == 'Add New Rig':
-        _add_new_rig(window, setup, rig, rig_entry, save_setup)
-        return
-
-    if teensy:
-        if messagebox.askyesno("Already Connected!", "Already connected to: " + rig_label[
-            'text'] + ".\nWould you like to close this connection and connect to: " + rig.get() + "?",
-                               parent=window):
-            disconnect_teensy()
-        else:
-            return
-
-    teensy_info = setup['rigs'][rig.get()]
-    teensy = Teensy(teensy_info['port'], teensy_info['baudrate'], teensy_info['inputs'],
-                    teensy_info['outputs'])
-
-    rig_label['text'] = rig.get()
-
-
-def disconnect_teensy(teensy, rig_label):
-    if teensy:
-        teensy.close()
-        teensy = None
-        rig_label['text'] = "Not Connected"
-
+#########################################
 
 def __add_teensy_output(new_rig_gui):
     Label(new_rig_gui, text="Name: ").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
@@ -55,8 +38,7 @@ def __add_teensy_output(new_rig_gui):
     new_rig_gui.cur_row += 1
 
 
-def __add_teensy_config(new_rig_gui, setup, rig, rig_entry, save_setup, window,
-                        this_rig, this_port, this_baud, this_inputs):
+def __add_teensy_config(new_rig_gui, setup_info, rig, window):
     output_dict = {'start': {'command': 'A'},
                    'stop': {'command': 'Z'},
                    'reboot': {'command': 'Y'}}
@@ -68,20 +50,20 @@ def __add_teensy_config(new_rig_gui, setup, rig, rig_entry, save_setup, window,
             output_dict[new_rig_gui.output_names[i].get()]['params'] = new_rig_gui.output_params[i].get().split(
                 ',')
 
-    setup['rigs'][this_rig.get()] = {'port': this_port.get(),
-                                     'baudrate': this_baud.get(),
-                                     'inputs': this_inputs.get().split(','),
-                                     'outputs': output_dict}
-    rig_entry['values'] = tuple(setup['rigs'].keys()) + ('Add New Rig',)
-    rig.set(this_rig.get())
+    setup_info.setup['rigs'][rig.this_rig.get()] = {'port': rig.this_port.get(),
+                                         'baudrate': rig.this_baud.get(),
+                                         'inputs': rig.this_inputs.get().split(','),
+                                         'outputs': output_dict}
+    rig.rig_entry['values'] = tuple(setup_info.setup['rigs'].keys()) + ('Add New Rig',)
+    rig.rig.set(rig.this_rig.get())
 
     if messagebox.askyesno("Save New Rig?", "Would you like to save the new rig to the configuration file?",
                            parent=window):
-        save_setup()
+        setup_info.setup.save_setup()
     new_rig_gui.destroy()
 
 
-def _add_new_rig(window, setup, rig, rig_entry, save_setup):
+def _add_new_rig(window, setup_spec, rig):
     new_rig_gui = Toplevel(window)
     new_rig_gui.title("Add New Rig")
 
@@ -136,9 +118,7 @@ def _add_new_rig(window, setup, rig, rig_entry, save_setup):
     Label(new_rig_gui, text="").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
     new_rig_gui.cur_row += 1
 
-    Button(new_rig_gui, text="Submit", command=lambda: __add_teensy_config(new_rig_gui, setup,
-                                                                           rig, rig_entry, save_setup, window,
-                                                                           this_rig, this_port, this_baud,
-                                                                           this_inputs)).grid(sticky="nsew", row=100,
-                                                                                              column=1)
+    Button(new_rig_gui, text="Submit", command=lambda: __add_teensy_config(new_rig_gui, setup_spec, rig, window)).grid(
+        sticky="nsew", row=100,
+        column=1)
     Button(new_rig_gui, text="Cancel", command=new_rig_gui.destroy).grid(sticky="nsew", row=101, column=1)
