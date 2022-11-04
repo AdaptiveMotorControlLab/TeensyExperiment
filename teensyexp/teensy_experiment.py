@@ -27,12 +27,57 @@ from task_spec import *
 
 
 class TeensyExperimentGUI(object):
+    """
+    A class used to the experiment session with Gui interface
+    ...
+    Attributes
+    ----------
+    spec : Spec object
+       ensemble of objects to exchange with gui
+    next_row : int
+        gui formatting
+    setup_info : SetupSpec object
+       keeps config input
+    window : int
+       gui main window
+    gui_on : bool
+    saved_ok : bool
 
+    Methods
+    -------
+    dump_data(data_to_save, filename)
+    add_note
+    save_data
+    check_close
+    close_window
+    create_gui
+        creates gui main window with all components
+    load_task_modules (debug)
+    run_experiment_debug
+    run_experiment
+        core method : runs the experiment's task(s)
+
+    """
     def __init__(self):
-
+        """
+        Class constructor
+        Basic initialization of main components
+        """
         ### load configuration from json file
 
         class Spec:
+            """
+            Inner class to keep together all external specifictions (gui input)
+            ...
+            Attributes
+            ----------
+            dir_spec : information about the directory
+            attempt_spec : information about the attempts
+            rig_spec : information about the rig
+            task_spec : information about the spec
+            teensy_spec : information about the teensy
+            labels_spec : information about the labels
+            """
             dir_spec = Dir()
             attempt_spec = Attempt()
             subject_spec = Subject()
@@ -49,10 +94,6 @@ class TeensyExperimentGUI(object):
 
         self.gui_on = True
         self.saved_ok = False
-
-
-
-
 
     def dump_data(self, data_to_save, filename):
         pickle.dump(data_to_save, open(filename, 'wb'))
@@ -162,12 +203,14 @@ class TeensyExperimentGUI(object):
         task_dir = "/home/mariiapopova/anaconda3/envs/teensy_exp/Mouse_track/Mouse_track/teensy_tasks/wheels/"
         update_tasks(self.spec.task_spec, self.window)
 
-    def run_experiment(self):
+    def run_experiment_debug(self):
         while self.gui_on:
             self.window.update()
 
-    def run_experiment_0(self):
-
+    def run_experiment(self):
+        """
+        start the task and run it while gui is on
+        """
         print_delay = .01
         last_print = time.time()
 

@@ -11,7 +11,27 @@ from abc import ABC, abstractmethod
 
 
 class Task(ABC):
+    """
+        Abstract class represents the basic Task object
+        ...
+        Attributes
+        ----------
+        start_time
+        states
+        state
+        state_entries
+        state_session
+        Methods
+        -------
+        start(teensy)
+        move_to_state(state, task_spec)
+        uniform_random(mean, range)
+        loop(self)
+            [abstract method]
+        stop(teensy)
+        get_time_in_state()
 
+    """
     def __init__(self):
         self.start_time = None
         self.states = []

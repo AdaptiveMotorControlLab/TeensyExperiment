@@ -20,14 +20,53 @@ import serial, sys
 sys.path.append("/home/mariiapopova/Downloads/Mouse_track/Mouse_track/TeensyExperiment")
 from teensyexp.rig import _add_new_rig
 
-
 # from teensy_agent import Agent
 import logging
 logging.basicConfig(filename='example.log', encoding='utf-8', level=logging.DEBUG)
 
 class Teensy(object):
-
+    """
+       A class represents the Teensy object
+       ...
+       Attributes
+       ----------
+       connected : bool
+            a state of teensy
+       ser : serial object
+            communication protocol object
+       reading : bool
+       start_read_time : int
+       serial_port :
+            port id
+       baudrate :
+       end_bytes :
+            delimiter in Teensy messages
+       inputs :
+       n_inputs :
+       outputs :
+       input_data :
+            communication buffer for input (for task)
+       output_data :
+            communication buffer for output (from task)
+       Methods
+       -------
+        connect_teensy(window, setup, rig)
+        disconnect_teensy(rig)
+        connect_serial
+        read_on_thread
+        start_read_buffer
+        read ?
+        write ?
+        stop
+        get_input_data
+        get_output_data
+        reset
+        close
+       """
     def __init__(self):
+        """
+        class constructor creates empty teensy object by default
+        """
         self.connected = False
         self.ser = None
         self.reading = None
@@ -40,9 +79,21 @@ class Teensy(object):
         self.outputs = None
         self.input_data = []
         self.output_data = []
-        logging.info("hello from T")
+        logging.info("Teensy empty object is created")
 
     def connect_teensy(self, window, setup, rig):  # call via gui
+        """
+        initialises class attributes (TODO? change to constructor)
+
+        Parameters
+        ----------
+        window : window object ref
+            gui window object for output
+        setup : setup object ref
+            info from config file
+        rig : rig object ref
+            rig output from gui
+        """
         if rig.rig.get() == 'Add New Rig':
             _add_new_rig(window, setup, rig)
             return
@@ -69,16 +120,32 @@ class Teensy(object):
         rig.rig_label['text'] = rig.rig.get()
         self.connect_serial()
         self.connected = True
-        # if len(self.inputs) != 0:
-        self.start_read_buffer()
+        if self.inputs:
+            self.start_read_buffer()
 
     def disconnect_teensy(self, rig):
+        """
+        logically disconnect teensy from task(TODO? change to class destructor)
+
+        Parameters
+        ----------
+        rig : rig object ref
+            rig link with gui
+        """
         if self.connected:
             self.close()
             self.connected = False
             rig.rig_label['text'] = "Not Connected"
 
     def connect_serial(self):
+        """
+        creates serial communication channel
+        clean up buffers
+        Raises
+        ------
+        serial.SerialException
+            TODO
+        """
         connected = False
         while not connected:
             try:
@@ -88,8 +155,11 @@ class Teensy(object):
                 pass
         self.ser.reset_input_buffer()
 
-
     def read_on_thread(self):
+        """
+        thread worker : constant reading from input buffer
+        decodes bytes input in app format
+        """
         buffer = "" #self.ser.read()#self.ser.in_waiting)
         delta = 1
         logging.info("hello start thread")
@@ -104,11 +174,18 @@ class Teensy(object):
                     self.input_data.append(list((time.time(),) + this_read))
 
     def start_read_buffer(self):
+        """
+        launch daemon thread Reader
+        """
         self.start_read_time = time.time()
         self.reading = True
         threading.Thread(target=self.read_on_thread, daemon=True).start()
 
     def read(self, index=-1, input=None):
+        """
+        (getter)
+        helps to external reader (Task) read from teensy's input buffer
+        """
         if abs(index) > len(self.input_data):
             if input is None:
                 return {}
@@ -127,7 +204,10 @@ class Teensy(object):
             return return_dict[input]
 
     def write(self, output, params=[]):
-
+        """
+        (setter)
+        helps to external writer (Task) write to rhe teensy's output buffer
+        """
         if type(params) is not list:
             params = [params]
 
@@ -146,6 +226,10 @@ class Teensy(object):
         self.ser.flush()
 
     def stop(self):
+        """
+        (switch state)
+        stop reading TODO thread correct end
+        """
         self.reading = False
 
     def get_input_data(self, format='array'):

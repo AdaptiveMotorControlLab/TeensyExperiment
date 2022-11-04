@@ -16,7 +16,19 @@ from abc import ABC, abstractmethod
 
 
 class UnityTask(Task):
+    """
+        Abstract class heritates Task abstract class and
+        represents the basic Unity Task object
+        ...
+        Attributes
+        ----------
 
+        Methods
+        -------
+        set_channel
+            [abstract method]
+
+       """
     def __init__(self, env,
                  agent_group=0,
                  monitor=1, fullscreen=1, write_video=False, fps=60.0,
