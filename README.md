@@ -34,4 +34,6 @@ teensy_experiment
 ```
 ### Codebase's structure at a glance
 
-Here is the map of the TeensyExperiment code to facilitate the navigation around the files and code overview. 
+Here is the map of the TeensyExperiment code to facilitate the navigation around the files and code overview.
+![Visualization of the codebase](./diagram.svg)
+
