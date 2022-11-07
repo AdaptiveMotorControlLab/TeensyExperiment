@@ -32,3 +32,5 @@ From a console, activate your conda environment (named `teensyexp` in the exampl
 conda activate teensyexp
 teensy_experiment
 ```
+### Codebase's structure at a glance
+![Visualization of the codebase](./diagram.svg)
