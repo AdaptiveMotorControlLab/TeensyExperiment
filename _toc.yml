@@ -1,7 +1,10 @@
 format: jb-book
 root: README
 parts:
-- caption: Documentation
+- caption: GUI Overview
+  chapters:
+  - file: teensyexp/README
+- caption: Task Documentation
   chapters:
   - file: docs/UseOverviewGuide
   - file: docs/installation
