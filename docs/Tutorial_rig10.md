@@ -3,7 +3,7 @@
 written by Michael Beauzile, see: https://3.basecamp.com/3651115/buckets/2580323/documents/2801447665
 ![Front right corner](https://user-images.githubusercontent.com/28102185/186139960-fb51a4fd-c824-4882-9eca-0d7f74c30fde.png)
 
-# Before running experiment:
+## Before running experiment:
 - Turn on computer/sign in
 - Plug in motors, teensy and fan
 - launch camera gui .bat file
