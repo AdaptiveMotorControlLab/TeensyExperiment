@@ -1,0 +1,11 @@
+format: jb-book
+root: README
+parts:
+- caption: Documentation
+  chapters:
+  - file: docs/UseOverviewGuide
+  - file: docs/installation
+  - file: docs/docker
+- caption: Tutorials
+  chapters:
+  - file: docs/Tutorial_rig10
