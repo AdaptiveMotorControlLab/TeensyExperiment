@@ -14,7 +14,7 @@ setuptools.setup(
     'mlagents-envs==0.14.0',
     'opencv-python'],
     extras_require={
-        "docs": ["numpydoc", "jupyter-book","ghp-import"]],
+        "docs": ["numpydoc", "jupyter-book","ghp-import"],
     },
     packages = setuptools.find_packages(),
     package_data = {'teensyexp' : ['cfg/*']},
