@@ -4,17 +4,17 @@ written by Michael Beauzile, see: https://3.basecamp.com/3651115/buckets/2580323
 ![Front right corner](https://user-images.githubusercontent.com/28102185/186139960-fb51a4fd-c824-4882-9eca-0d7f74c30fde.png)
 
 ## Before running experiment:
-- Turn on computer/sign in
+- Turn on computer and sign in
 - Plug in motors, teensy and fan
-- launch camera gui .bat file
+- launch `camera gui .bat `file
 - Initialize first and currently only camera: Wheels Under
    - Inclusion of a mirror in set up allows for both side view and bottom view
-- Set exposure
+- Set camera exposure
    - Amount of time camera shutter stays open
    - Units in seconds
    - 1/(camera frame rate) defines the maximum exposure value; for capturing 100 frame rate video, exposure can be no greater than 1/100 seconds or 0.01
    - Adjusting Infrared camera in rig can adjust how much light camera is able to pick up without changing exposure. Keep this consistent between tracking sessions for DeepLabCut.
-   - Use real experimental conditions i.e.. Rig doors shut.
+   - Use real experimental conditions i.e., Rig doors are shut.
 
 ## ATTENTION: the following steps must be done in order:
 - Choose subject
@@ -61,7 +61,7 @@ written by Michael Beauzile, see: https://3.basecamp.com/3651115/buckets/2580323
   - When ready to record select On and frames will be collected automatically
   - At the end of each session, first stop recording by clicking off, then select save video or delete video
 
-### Experiment gui
+## Experiment gui
 - Select configuration and rig number
 - Hit connect
 - Select subject, attempt, and save directory to match camera gui parameters
