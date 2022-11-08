@@ -1,4 +1,3 @@
-![Visualization of the codebase](./diagram.svg)
 
 ### TeensyExperiment: Control of behavioral tasks via python and Teensy/Arduino
 
