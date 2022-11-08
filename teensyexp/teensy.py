@@ -45,15 +45,17 @@ class Teensy(object):
 
 
     def read_on_thread(self):
-        buffer = self.ser.read(self.ser.in_waiting)
+        buffer = "" 
+        delta = 1
         while self.reading:
-            buffer = buffer + self.ser.read(self.ser.in_waiting)
-            if self.end_bytes in buffer:
-                lines = buffer.split(self.end_bytes)
-                buffer = lines[-1]
-                this_read = struct.unpack('h'*self.n_inputs, lines[-2])
-                self.input_data.append(list((time.time(),)+this_read))
-
+            if self.ser.inWaiting() > delta:
+                buffer = buffer + self.ser.read()#(self.ser.in_waiting)
+                if self.end_bytes in buffer:
+                    lines = buffer.split(self.end_bytes)
+                    buffer = lines[-1]
+                    this_read = struct.unpack('h' * self.n_inputs, lines[-2])
+                    self.input_data.append(list((time.time(),) + this_read))
+ 
 
     def start_read_buffer(self):
         self.start_read_time = time.time()
