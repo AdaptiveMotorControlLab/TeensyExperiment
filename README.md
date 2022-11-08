@@ -1,4 +1,4 @@
-### TeensyExperiment: Control of behavioral tasks via python and Teensy/Arduino
+### TeensyExperiment: Control of behavioral tasks via Python3 and Teensy 3.x Boards & Arduino
 
 This is a python package for the control of behavioral tasks for psychology and neuroscience experiments. Behavioral tasks are written in python, with input/output controlled via serial communication with a Teensy or Arduino microcontroller.
 
