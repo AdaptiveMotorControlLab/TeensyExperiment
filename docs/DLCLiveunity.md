@@ -9,7 +9,7 @@ This documentation provides a user guide for the installation and getting an vir
 
 ## Software requirements
 
-- Python3+ (tetsed on: 3.7)
+- Python3+ (tested on: 3.7)
 - Unity3D (versions tested: 2019.3.2.f1)
 
 
@@ -68,4 +68,18 @@ To download pre-made teensy tasks, use the following lines of code in the termin
  These DLC packages are also required to run the augmented reality setup. Prior to installation of these DLC packages ensure that you have followed the the prerequisites required for DLC installation such as installing the relevant GPU drivers and  CUDA support for your GPU. You can find information on how to do this [here](https://github.com/DeepLabCut/DeepLabCut/blob/master/docs/installation.md), just scroll down and follow the steps for GPU support. Please note that if you are doing this on a lambda workstation this step may not be necessary, as all drivers and CUDA are preinstalled.
 
  To check that the NVIDIA GPU drivers are installed simply type `nvidia-smi` into your terminal. To check the CUDA version that is installed type `nvcc -V`.
+
+Then to install DLC packages:
+`pip install DEEPLABCUT`
+`pip install deeplabcut-live`
+
+And then to also to read from a camera in real time you also want to install DLCLive GUI:
+`pip install deeplabcut-live-gui`
+
+
+### Add DLC model
+Next you want add a DLC model to track an animal. Currently we use the super mouse top view model 
+
+
+
 
