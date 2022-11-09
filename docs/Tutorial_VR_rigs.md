@@ -1,4 +1,4 @@
-# Tutorial: VR games for rapid motor learning via reinforcement learning (Rig 11)
+# Tutorial: VR games for rapid motor learning and adaptation
 
 Guide written by Sebastien Hausmann, Thomas Sainsbury, Mackenzie Mathis.
 ![Front right corner](https://user-images.githubusercontent.com/37653619/186148160-fd4b2056-ed20-4db3-81b0-f93959952af1.png)
@@ -18,7 +18,7 @@ Guide written by Sebastien Hausmann, Thomas Sainsbury, Mackenzie Mathis.
 
 ## Software Required:
 
-- Python3 (versions tested: 3.7 and higher)
+- Python3 (versions tested: 3.7+)
 - Unity3D (versions tested: 2019.3.2.f1)
 - Windows 10 OS
 - [Camera_Control software](https://github.com/AdaptiveMotorControlLab/Camera_Control)
@@ -28,7 +28,7 @@ Guide written by Sebastien Hausmann, Thomas Sainsbury, Mackenzie Mathis.
 
 ## Before running experiment:
 - Turn on computer and sign in.
-- Make sure the teensy is plugged in. if not:
+- Make sure the teensy is plugged in, and if not:
   - Plug in
   - launch Arduino software
   - Open script `teensy_wheels` in wheels/teensy_wheels/
