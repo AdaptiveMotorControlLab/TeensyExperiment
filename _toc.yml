@@ -9,6 +9,7 @@ parts:
   - file: docs/UseOverviewGuide
   - file: docs/installation
   - file: docs/docker
+  - file: docs/DLCLiveunity
 - caption: Tutorials
   chapters:
   - file: docs/Tutorial_rig10
