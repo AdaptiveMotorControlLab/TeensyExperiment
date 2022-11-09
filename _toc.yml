@@ -12,3 +12,4 @@ parts:
 - caption: Tutorials
   chapters:
   - file: docs/Tutorial_rig10
+  - file: docs/Tutorial_rig11
