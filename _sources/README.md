@@ -36,3 +36,5 @@ teensy_experiment
 ```
 
 #### For detailed instructions for using TeensyExperiment, please see [here](teensyexp).
+
+#### To build the docs, please `pip install -e .'[docs]'`. and then run `jupyter-book build .` from the root directory.
