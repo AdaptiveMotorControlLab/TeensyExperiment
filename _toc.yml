@@ -11,4 +11,5 @@ parts:
   - file: docs/docker
 - caption: Tutorials
   chapters:
+  - file: docs/Tutorial_rig6
   - file: docs/Tutorial_rig10
