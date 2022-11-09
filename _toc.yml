@@ -4,11 +4,14 @@ parts:
 - caption: GUI Overview
   chapters:
   - file: teensyexp/README
-- caption: Task Documentation
+- caption: Main Task Documentation
   chapters:
   - file: docs/UseOverviewGuide
   - file: docs/installation
   - file: docs/docker
-- caption: Tutorials
+- caption: VR tasks tutorials
+  chapters:
+  - file: docs/Tutorial_VR_rigs
+- caption: Split-belt tutorials
   chapters:
   - file: docs/Tutorial_rig10
