@@ -11,5 +11,7 @@ parts:
   - file: docs/docker
 - caption: VR tasks tutorials
   chapters:
-  - file: docs/Tutorial_rig10
   - file: docs/Tutorial_VR_rigs
+- caption: Split-belt tutorials
+  chapters:
+  - file: docs/Tutorial_rig10
