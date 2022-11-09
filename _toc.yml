@@ -12,4 +12,4 @@ parts:
 - caption: VR tasks tutorials
   chapters:
   - file: docs/Tutorial_rig10
-  - file: docs/Tutorial_rig11
+  - file: docs/Tutorial_VR_rigs
