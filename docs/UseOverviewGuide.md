@@ -15,6 +15,7 @@ This code was initially developed by Gary Kane, Michael Beauzile, and Mackenzie 
 - Motor Adaptation Tasks
 
 ## DLC-Live! + Unity:
+- Visual discrimination task
 
 ## Cognitive tasks:
 - joystick
