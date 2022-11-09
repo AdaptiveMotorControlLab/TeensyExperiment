@@ -8,7 +8,6 @@ sphinx:
     autodoc_mock_imports: "list"
   extra_extensions:
     - numpydoc
-    - jupyter-book
 
 execute:
   execute_notebooks: "off"

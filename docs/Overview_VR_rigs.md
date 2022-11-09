@@ -1,15 +1,15 @@
-# Tutorial: VR games for rapid motor learning and adaptation
+# Overview: VR games for rapid motor learning and adaptation
 
 Guide written by Sebastien Hausmann, Thomas Sainsbury, Mackenzie Mathis.
 ![Front right corner](https://user-images.githubusercontent.com/37653619/186148160-fd4b2056-ed20-4db3-81b0-f93959952af1.png)
 
-## Hardware tested on (not strict requirements): 
+## Hardware tested on (not strict requirements):
 
 - Teensy 3.2 board
 - GPUs
   - Rig 6 (adaptation): 1x NVIDIA GTX 1080, 1x NVIDIA Quadro P1000
   - Rig 11 (RL): 2x NVIDIA RTX 3080
-- Monitors: 
+- Monitors:
   - Ideally 2 main monitors, 1 is fine.
   - 3 Waveshare 3.5 inch HDMI LCD, 480x320, IPS
 - Custom designed VR rig (CAD image above), building materials are found [here](https://3.basecamp.com/3651115/buckets/2580323/vaults/2752511864).
@@ -51,7 +51,7 @@ The Camera control config can be found at ` "C:\Users\Windows\Documents\Camera_C
 
 Teensy experiments config can be found at  ` "C:\Users\Windows\Documents\teensyexp\cfg\a_wheels_wbreaks.json" `
 
-Open the each of these configs with a text editor and add the new mouse name under the "subjects" key. 
+Open the each of these configs with a text editor and add the new mouse name under the "subjects" key.
 `````
 
 `````{admonition} Launching the Camera_Control software:
@@ -87,10 +87,10 @@ Open the each of these configs with a text editor and add the new mouse name und
 
 ### Pump and water valve:
 - Syringe must contain exactly 20ml of water before running experiment
-- Prime water manually 
+- Prime water manually
   - Place paper towel under end of water tube delivery system
   - Using `teensy experiment` gui via `.bat`, select `manual water task`
-  
+
  ![Front right corner](https://user-images.githubusercontent.com/9136089/200037808-08e51911-a550-4898-a07e-7d53fe996851.png)
   - Set the time the valve is open in the GUI to 1000ms
   - Deliver several pulses of water until there are no air bubbles within tube
@@ -113,7 +113,7 @@ Open the each of these configs with a text editor and add the new mouse name und
 - Screw the right side of the headplate first
 - Then screw down the left side
 `````
-  
+
 - Adjust water tube (centered) just below tip of mouth and far enough away from the mouse to ilicit a full lick
 - Close rig doors
 
@@ -121,7 +121,7 @@ Open the each of these configs with a text editor and add the new mouse name und
   - To record press `On` and frames will be collected automatically.
   - To stop the recording press `Off`
 ```{warning}
-IMPORTANT: 
+IMPORTANT:
 - Video should be started slightly before starting the game through the game GUI.
 - At the end of each session, **first stop recording** by clicking off, **then select save video** or delete video
 - Don't forget to **Save Video**, before closing the GUI or launching setting up a new video.
@@ -130,7 +130,7 @@ IMPORTANT:
 - In the `TeensyExperiment GUI`:
   - click `start` (**after** having started to record the video)
   - At the end of a session, click `stop` then `save` task data.
-  
+
 ### Troubleshoot and Issues:
 - If the "connect" step fails:
   - often due to the teensy not recognizing the wheels being connected. One way to solve it could be to re-upload the teensy arduino script.
