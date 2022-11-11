@@ -16,7 +16,7 @@ This code was initially developed by Gary Kane, Michael Beauzile, and Mackenzie 
 
 #### Specific VR tasks:
 - [How to use VR Rigs (Rig6, Rig11)](Tutorial_VR_rigs)
-
+- [How to run mootor adaptation tasks](Tutorial_visuomotor_adaptation_tasks)
 ### DLC-Live! + Unity3D:
 
 - VR controlled via real-time pose estimation
