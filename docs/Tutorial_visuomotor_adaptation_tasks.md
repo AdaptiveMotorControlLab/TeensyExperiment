@@ -91,12 +91,141 @@ The parameter `target_dist` sets the total length of the platform by its distanc
 
 During the perturbation block, the platform length is for instance divided by a factor of 2. The entire perturbation session will therefore show a target that is either closer or farther away depending on the experimenter's choice. The mice will have to adapt their gait to slow down quicker or walk farther.
 
-### Other tasks:
+### Other tasks and parameters:
 
-- Moving and resizing target
-- Congruent wheels
-- Hiding field of view
-- Adding/removing tunnel and other optional configurations
+- `camera_fov`: default 30.0. This is pre-parameterised for the triple monitor system and enables optimal displaying of the 3 cameras from Unity game onto the 3 mini monitors. Experimenters that want to change this value should first experiment in Unity editor.
+- `camera_angle`: default 0.0. The camera angle with regard to the horizon.
+
+1. **Moving and resizing target and the platform**
+
+    The main target position can be adjusted using different parameters when editing the task in `teensyExperiment GUI`, it can be:
+    - `target_horiz`: Moved in x (perpendicular to the platform), if `target_horiz` == 0, then it will be centered in the middle of the platform
+    - `target_dist`: Moved in z (distance from start of player)
+    - `target_size`: Depth of the target from its `target_dist` location
+    - `target_width`: Width of the target on both side of its `target_horiz` location
+
+    The main platform can be adjusted using different parameters when editing the task in `teensyExperiment GUI`, it can be:
+    - `plane_width`: resized in width. A width of 10 means the platform spans 5 unity game Unity on both left and right side of the player's starting position in 0.
+    - `target_dist` + `target_size`: Defines the max length of the platform.
+
+2. **Congruent wheels**
+
+    Defining the direction of the rotating vector of the wheel is set by this parameter. By default, `congruent_wheels` is set to 1, meaning that the right wheel will make the player go right, the left wheel go left. Setting it to 0 will invert this.
+
+3. **Removing visual feedback**
+
+    You can use the possibility to switch the visual feedback to a blank screen starting at a set distance until the end of the trial. This can be set using the parameter `mask_dist`. The mask will replace the usual video feedback with a blank screen hiding the actual gameplay from the player, at a distance set by the number inserted in this parameter.
+
+4. **In-game perturbations parameters**
+
+    Different game parameters can be used in order to perturb the game / add some challenge.
+
+    - `adapt_target_dist`: This parameters is changing at each trial. For instance, if set to 0.1; everytime the mouse gets the reward, the target will be moved 0.1 game units farther on the next trial. If the mouse fails, it will be brought 0.1 game units closer. The Min and Max can be adjusted by the `min_target_dist` and `max_target_dist` respectively.
+    - `min_target_dist`: for `adapt_target_dist` parameter.
+    - `max_target_dist`: for `adapt_target_dist` parameter.
+    - `bias`: As explained in [Task 1 : Implicit adaptation](#task-1-implicit-adaptation), the bias adjust the gain of one wheel versus the other.
+    - `use_clamp`: if 1.0, the starting rotation will be clamped regardless of the wheel movements.
+    - `lateralPenalty`: a handicape that can be added on if the mice reach the borders, it will make it harder for them to push through the side of the platforms, versus coming back to the center.
+    - `iti_velocity_threshold`: A threshold for the mice to stay below in order to be rewarded. Originally, the name refers to the velocity at which the mouse needs to stay under, in order to trigger the ITI.
+    - `timeout`: if the mouse doesn't get the reward until this amount of time, in *seconds*, the trial ends.
+    - `max_episode_time`: maximum amount of time a trial can last, in *seconds*.
+    - `center_out_reward`: if 1.0, this parameter enables centered target locations to deliver greater rewards than on the sides. This is done in a linear fashion, but can be adjusted in the [task script directly](https://github.com/AdaptiveMotorControlLab/teensy_tasks/blob/master/wheels/mouse_track_tunnel_baseline.py#L387).
+    - `center_out_min`: smallest amount delivered if far on the side of the target, in ms.
+    - `center_out_max`: largest amount delivered, if centered on the target, in ms.
+    - `reward`: if `center_out_reward` is not used, the reward size in *ms* the pump will be activated once a reward is delivered.
+    - `wheel_read_velocity`: default 0.25. One quarter of wheel turned, represents one Unity in the game. If both wheels are turned one quarter together.
+
+5. **Adding/removing tunnel and other optional configurations**
+
+    Optional game features can be activated or de-activated based on the experimenter's need.
+
+    - `bumper_ON`: if set to 1.0, bumpers will be added on the side of the platform such that the mouse bounces against them and is set back on track. Default 0.0.
+    - `bumper_visible`: if set to 1.0, bumpers will be visible, a default texture is used, but if one wants to modify this texture, the game has to be recomputed through Unity. TODO: Could add option to upload your texture, a bit teadious (/not priority)
+    - `tunnel_ON`: if set to 1.0, tunnel is used over the target. The tunnel adapts in width and size to the target width and size.
+    - `tunnel_walls`: if set to 1.0, walls are displayed on each side of the tunnel. The texture of the tunnel is a pre-set but could be changed if one edits the game using Unity.
+    - `tunnelHeight`: by default 1.0 Unity game Units. Can be set to any height.
+
+6. **Brake extension**
+
+The brake is an additional hardware-feature that enables to stop the wheels on command or automatically, depending on the task demand. If one has a brake and wants to use it:
+
+- `brakes_ON`: if 1.0, brake will be triggered in certain conditions, defined in the task scripts, or it can also simply be used manually from the experimenter's GUI.
+
+```{admonition} Trigger ON and OFF functions, for BRAKE
+:class: dropdown
+```python
+def brake_on(self):
+
+        if self.brakeON == False:
+            print('braking')
+            self.teensy.write('brake_ON')
+            self.n_brakes += 1
+            self.brakeON = True
+            self.trial_brakes[-1] = self.brakeON # Log the use of the brake in that trial
+            
+            self.brake_event_time.append(time.time() - self.start_time)
+            self.brake_event.append(self.brakeON)
+
+    def brake_off(self):
+        if self.brakeON == True:
+            print('unbraking')
+            self.teensy.write('brake_OFF')
+            self.brakeON = False
+            self.trial_brakes[-1] = self.brakeON
+            self.brake_event_time.append(time.time() - self.start_time)
+            self.brake_event.append(self.brakeON)
+```
+
+
+7. **Optogenetics extension**
+
+    If you have a laser extension in your setup (Optional), the option of the use of optogentic `opto_ON` can be activated. Here are a list of parameters that have been implemented. As this is independent of the Unity side, these parameters and new parameters can easily be edited in the task config scripts directly.
+
+    Here's an example of how this was done for one task:
+
+    ```{admonition} Trigger ON and OFF functions, for OPTO
+    :class: dropdown
+    ```python
+    def opto_on(self):
+        if self.opto_ON[0] > 0.0:
+            if self.optoON == False:
+                print('firing laser')
+                print(int(self.opto_stim_freq), int(self.opto_pulse_dur), self.opto_stim_width)
+                self.teensy.write('opto_ON', [int(self.opto_stim_freq), int(self.opto_pulse_dur), self.opto_stim_width])
+                self.optoON = True
+                self.opto_event_time.append(time.time() - self.start_time)
+                self.opto_event.append(self.optoON)
+
+    def opto_off(self):
+        
+        if (self.optoON == True):
+            print('stopping laser')
+            self.teensy.write('opto_ON', [0,0,0])
+            self.optoON = False
+            self.opto_event_time.append(time.time() - self.start_time)
+            self.opto_event.append(self.optoON)
+            self.offTriggered = True
+            print(self.offTriggered)
+    ```
+
+    ```{admonition} Criterai for stimulation
+    :class: dropdown
+    ```python
+    ###### OPTO LENGTH ADAPTATION
+    if self.this_opto_trial:
+        dist_to_target = self.state[1]
+        if ((dist_to_target >= 1.0) & (dist_to_target <= self.target_dist[self.epoch]+ 2.0) & (not self.offTriggered)):
+            self.opto_on()
+        else:
+            self.opto_off()
+    ```
+
+    - `opto_ON`: Activate the option that the TTL can be sent out of the pin. Default: 0.0, inactive
+    - `opto_trial`: Choose what "epochs" or "blocks" you want your stimulation trials. E.g., `epoch_labels` = aseline, perturbation_OPTO, perturbation, washout will result in `opto_trial` = 0,1,0,0
+    - `opto_stim_width`: How long the opto should be ON. The duration of the stimulation. If the stimulation is based on distance on the platform, independently of the mouse's movement, set it to a high number. Default: 32766 (max integer)
+    - `opto_freq`: Frequency of the pulses. Default: 50Hz
+    - `opto_pulse_dur`: Duration of each pulse. Default: 5ms
+
 
 ### Appendix and Links:
 - [Example task script](https://github.com/AdaptiveMotorControlLab/teensy_tasks/blob/master/wheels/mouse_track_tunnel_adaptation_rot_task1.py)
