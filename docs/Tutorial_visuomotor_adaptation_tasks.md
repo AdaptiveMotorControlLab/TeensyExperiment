@@ -166,14 +166,14 @@ def brake_on(self):
             self.brake_event_time.append(time.time() - self.start_time)
             self.brake_event.append(self.brakeON)
 
-    def brake_off(self):
-        if self.brakeON == True:
-            print('unbraking')
-            self.teensy.write('brake_OFF')
-            self.brakeON = False
-            self.trial_brakes[-1] = self.brakeON
-            self.brake_event_time.append(time.time() - self.start_time)
-            self.brake_event.append(self.brakeON)
+def brake_off(self):
+    if self.brakeON == True:
+        print('unbraking')
+        self.teensy.write('brake_OFF')
+        self.brakeON = False
+        self.trial_brakes[-1] = self.brakeON
+        self.brake_event_time.append(time.time() - self.start_time)
+        self.brake_event.append(self.brakeON)
 ```
 
 
