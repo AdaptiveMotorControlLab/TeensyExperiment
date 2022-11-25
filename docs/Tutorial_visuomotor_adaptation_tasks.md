@@ -147,15 +147,14 @@ During the perturbation block, the platform length is for instance divided by a 
 
 6. **Brake extension**
 
-The brake is an additional hardware-feature that enables to stop the wheels on command or automatically, depending on the task demand. If one has a brake and wants to use it:
+    The brake is an additional hardware-feature that enables to stop the wheels on command or automatically, depending on the task demand. If one has a brake and wants to use it:
 
-- `brakes_ON`: if 1.0, brake will be triggered in certain conditions, defined in the task scripts, or it can also simply be used manually from the experimenter's GUI.
+    - `brakes_ON`: if 1.0, brake will be triggered in certain conditions, defined in the task scripts, or it can also simply be used manually from the experimenter's GUI.
 
-```{admonition} Trigger ON and OFF functions, for BRAKE
-:class: dropdown
-```python
-def brake_on(self):
-
+    ```{admonition} Trigger ON and OFF functions, for BRAKE
+    :class: dropdown
+    ```python
+    def brake_on(self):
         if self.brakeON == False:
             print('braking')
             self.teensy.write('brake_ON')
@@ -166,15 +165,15 @@ def brake_on(self):
             self.brake_event_time.append(time.time() - self.start_time)
             self.brake_event.append(self.brakeON)
 
-def brake_off(self):
-    if self.brakeON == True:
-        print('unbraking')
-        self.teensy.write('brake_OFF')
-        self.brakeON = False
-        self.trial_brakes[-1] = self.brakeON
-        self.brake_event_time.append(time.time() - self.start_time)
-        self.brake_event.append(self.brakeON)
-```
+    def brake_off(self):
+        if self.brakeON == True:
+            print('unbraking')
+            self.teensy.write('brake_OFF')
+            self.brakeON = False
+            self.trial_brakes[-1] = self.brakeON
+            self.brake_event_time.append(time.time() - self.start_time)
+            self.brake_event.append(self.brakeON)
+    ```
 
 
 7. **Optogenetics extension**
