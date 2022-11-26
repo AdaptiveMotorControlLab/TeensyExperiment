@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>VR-tasks for visuomotor adaptation &#8212; TeensyExperiment</title>
+    
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+
+    
+  <link rel="stylesheet"
+    href="../_static/vendor/fontawesome/5.13.0/css/all.min.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-solid-900.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-brands-400.woff2">
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=5115cc725059bd94278eecd172e13a965bf8f5a9" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.b7bb847fb20b106c3d81b95245e65545.min.css" />
+    
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf">
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=9c920249402e914e316237a7dbc6769907cce411"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown, .tag_hide_input div.cell_input, .tag_hide-input div.cell_input, .tag_hide_output div.cell_output, .tag_hide-output div.cell_output, .tag_hide_cell.cell, .tag_hide-cell.cell';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Tutorial: SplitBelt Treadmill (Rig10)" href="Tutorial_rig10.html" />
+    <link rel="prev" title="Overview: VR games for rapid motor learning and adaptation" href="Overview_VR_rigs.html" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="docsearch:language" content="None">
+    
+
+    <!-- Google Analytics -->
+    
+  </head>
+  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="60">
+<!-- Checkboxes to toggle the left sidebar -->
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle navigation sidebar">
+<label class="overlay overlay-navbar" for="__navigation">
+    <div class="visually-hidden">Toggle navigation sidebar</div>
+</label>
+<!-- Checkboxes to toggle the in-page toc -->
+<input type="checkbox" class="sidebar-toggle" name="__page-toc" id="__page-toc" aria-label="Toggle in-page Table of Contents">
+<label class="overlay overlay-pagetoc" for="__page-toc">
+    <div class="visually-hidden">Toggle in-page Table of Contents</div>
+</label>
+<!-- Headers at the top -->
+<div class="announcement header-item noprint"></div>
+<div class="header header-item noprint"></div>
+
+    
+    <div class="container-fluid" id="banner"></div>
+
+    
+
+    <div class="container-xl">
+      <div class="row">
+          
+<!-- Sidebar -->
+<div class="bd-sidebar noprint" id="site-navigation">
+    <div class="bd-sidebar__content">
+        <div class="bd-sidebar__top"><div class="navbar-brand-box">
+    <a class="navbar-brand text-wrap" href="../index.html">
+      
+        <!-- `logo` is deprecated in Sphinx 4.0, so remove this when we stop supporting 3 -->
+        
+      
+      
+      <img src="../_static/logo.png" class="logo" alt="logo">
+      
+      
+      <h1 class="site-logo" id="site-title">TeensyExperiment</h1>
+      
+    </a>
+</div><form class="bd-search d-flex align-items-center" action="../search.html" method="get">
+  <i class="icon fas fa-search"></i>
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search this book..." aria-label="Search this book..." autocomplete="off" >
+</form><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../README.html">
+                    TeensyExperiment: Control of behavioral tasks via Python3 and Teensy 3.x Boards & Arduino
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  GUI Overview
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="../teensyexp/README.html">
+   Getting Started
+  </a>
+ </li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Main Task Documentation
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="UseOverviewGuide.html">
+   What is required &amp; how to use this codebase
+  </a>
+ </li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  VR tasks tutorials
+ </span>
+</p>
+<ul class="current nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="Overview_VR_rigs.html">
+   Overview: VR games for rapid motor learning and adaptation
+  </a>
+ </li>
+ <li class="toctree-l1 current active">
+  <a class="current reference internal" href="#">
+   VR-tasks for visuomotor adaptation
+  </a>
+ </li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Split-belt tutorials
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="Tutorial_rig10.html">
+   Tutorial: SplitBelt Treadmill (Rig10)
+  </a>
+ </li>
+</ul>
+
+    </div>
+</nav></div>
+        <div class="bd-sidebar__bottom">
+             <!-- To handle the deprecated key -->
+            
+        </div>
+    </div>
+    <div id="rtd-footer-container"></div>
+</div>
+
+
+          
+
+
+          
+<!-- A tiny helper pixel to detect if we've scrolled -->
+<div class="sbt-scroll-pixel-helper"></div>
+<!-- Main content -->
+<div class="col py-0 content-container">
+    
+    <div class="header-article row sticky-top noprint">
+        
+
+
+
+<div class="col py-1 d-flex header-article-main">
+    <div class="header-article__left">
+        
+        <label for="__navigation"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="right"
+title="Toggle navigation"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-bars"></i>
+  </span>
+
+</label>
+
+        
+    </div>
+    <div class="header-article__right">
+<button onclick="toggleFullScreen()"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="bottom"
+title="Fullscreen mode"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+<div class="menu-dropdown menu-dropdown-repository-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Source repositories">
+      <i class="fab fa-github"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="https://github.com/AdaptiveMotorControlLab/TeensyExperiment"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Source repository"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="headerbtn__text-container">repository</span>
+</a>
+
+      </li>
+      
+      <li>
+        <a href="https://github.com/AdaptiveMotorControlLab/TeensyExperiment/issues/new?title=Issue%20on%20page%20%2Fdocs/Tutorial_visuomotor_adaptation_tasks.html&body=Your%20issue%20content%20here."
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Open an issue"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="headerbtn__text-container">open issue</span>
+</a>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+
+<div class="menu-dropdown menu-dropdown-download-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Download this page">
+      <i class="fas fa-download"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="../_sources/docs/Tutorial_visuomotor_adaptation_tasks.md"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Download source file"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="headerbtn__text-container">.md</span>
+</a>
+
+      </li>
+      
+      <li>
+        
+<button onclick="printPdf(this)"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="left"
+title="Print to PDF"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="headerbtn__text-container">.pdf</span>
+</button>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+<label for="__page-toc"
+  class="headerbtn headerbtn-page-toc"
+  
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-list"></i>
+  </span>
+
+</label>
+
+    </div>
+</div>
+
+<!-- Table of contents -->
+<div class="col-md-3 bd-toc show noprint">
+    <div class="tocsection onthispage pt-5 pb-3">
+        <i class="fas fa-list"></i> Contents
+    </div>
+    <nav id="bd-toc-nav" aria-label="Page">
+        <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#main-layout-of-the-task">
+   Main layout of the task
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#adjustable-parameters">
+   Adjustable Parameters
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#example-tasks">
+   Example tasks
+  </a>
+  <ul class="nav section-nav flex-column">
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#baseline-task">
+     Baseline task
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#task-1-implicit-adaptation">
+     Task 1: Implicit Adaptation
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#task-2-explicit-adaptation">
+     Task 2: Explicit Adaptation
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#task-3-length-change-adaptaion">
+     Task 3: Length Change adaptaion
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#other-tasks-and-parameters">
+     Other tasks and parameters:
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#appendix-and-links">
+     Appendix and Links:
+    </a>
+   </li>
+  </ul>
+ </li>
+</ul>
+
+    </nav>
+</div>
+    </div>
+    <div class="article row">
+        <div class="col pl-md-3 pl-lg-5 content-container">
+            <!-- Table of contents that is only displayed when printing the page -->
+            <div id="jb-print-docs-body" class="onlyprint">
+                <h1>VR-tasks for visuomotor adaptation</h1>
+                <!-- Table of contents -->
+                <div id="print-main-content">
+                    <div id="jb-print-toc">
+                        
+                        <div>
+                            <h2> Contents </h2>
+                        </div>
+                        <nav aria-label="Page">
+                            <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#main-layout-of-the-task">
+   Main layout of the task
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#adjustable-parameters">
+   Adjustable Parameters
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#example-tasks">
+   Example tasks
+  </a>
+  <ul class="nav section-nav flex-column">
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#baseline-task">
+     Baseline task
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#task-1-implicit-adaptation">
+     Task 1: Implicit Adaptation
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#task-2-explicit-adaptation">
+     Task 2: Explicit Adaptation
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#task-3-length-change-adaptaion">
+     Task 3: Length Change adaptaion
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#other-tasks-and-parameters">
+     Other tasks and parameters:
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#appendix-and-links">
+     Appendix and Links:
+    </a>
+   </li>
+  </ul>
+ </li>
+</ul>
+
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            <main id="main-content" role="main">
+                
+              <div>
+                
+  <section class="tex2jax_ignore mathjax_ignore" id="vr-tasks-for-visuomotor-adaptation">
+<h1>VR-tasks for visuomotor adaptation<a class="headerlink" href="#vr-tasks-for-visuomotor-adaptation" title="Permalink to this headline">#</a></h1>
+<p>Guide written by Sebastien Hausmann</p>
+<a class="reference internal image-reference" href="https://user-images.githubusercontent.com/37653619/201322926-bdd5e238-3cf0-4084-af8f-ac6d62bafc5c.png"><img alt="https://user-images.githubusercontent.com/37653619/201322926-bdd5e238-3cf0-4084-af8f-ac6d62bafc5c.png" class="align-center" src="https://user-images.githubusercontent.com/37653619/201322926-bdd5e238-3cf0-4084-af8f-ac6d62bafc5c.png" style="width: 400px;" /></a>
+<section id="main-layout-of-the-task">
+<h2>Main layout of the task<a class="headerlink" href="#main-layout-of-the-task" title="Permalink to this headline">#</a></h2>
+<p>Mice are trained to run on a virtual platform using both wheels to navigate in x-y space. The virtual platform is designed such that once the target is reached at the end of the platform, a trial restarts. Mice can fall of the platform or overshoot the target.
+The main <code class="docutils literal notranslate"><span class="pre">.exe</span></code> file is created through Unity 3D. Once created, it is not supposed to be edited for the course of the experiment. However, a broad range of parameters can be adjusted to edit the main task described.</p>
+</section>
+<section id="adjustable-parameters">
+<h2>Adjustable Parameters<a class="headerlink" href="#adjustable-parameters" title="Permalink to this headline">#</a></h2>
+<p>TODO: explain in details all parameters and how to adjust them depending on blocks.</p>
+</section>
+<section id="example-tasks">
+<h2>Example tasks<a class="headerlink" href="#example-tasks" title="Permalink to this headline">#</a></h2>
+<p>As described in <a class="reference internal" href="Overview_VR_rigs.html"><span class="doc std std-doc">Overview VR Rigs</span></a>, launch the <code class="docutils literal notranslate"><span class="pre">teensyExperimentGUI</span></code>, connect wheels, choose your subject and select for instance the baseline task.</p>
+<section id="baseline-task">
+<h3>Baseline task<a class="headerlink" href="#baseline-task" title="Permalink to this headline">#</a></h3>
+<p><strong>Parameters</strong></p>
+<a class="reference internal image-reference" href="https://user-images.githubusercontent.com/37653619/201386444-0f2ab7e9-ebf7-4ca9-a908-f340376a0232.png"><img alt="https://user-images.githubusercontent.com/37653619/201386444-0f2ab7e9-ebf7-4ca9-a908-f340376a0232.png" class="align-center" src="https://user-images.githubusercontent.com/37653619/201386444-0f2ab7e9-ebf7-4ca9-a908-f340376a0232.png" style="width: 400px;" /></a>
+</section>
+<section id="task-1-implicit-adaptation">
+<h3>Task 1: Implicit Adaptation<a class="headerlink" href="#task-1-implicit-adaptation" title="Permalink to this headline">#</a></h3>
+<p>This task was designed to induce a sensory prediction error (SPE) by changing the gain of one wheel versus the other. In doing so, the mice will experience a discrepancy between their movement and the visual feedback they receive back from the monitors/game.</p>
+<a class="reference internal image-reference" href="https://user-images.githubusercontent.com/37653619/201323935-5eb3f3bd-5c42-4118-992d-a7e557ae2872.png"><img alt="https://user-images.githubusercontent.com/37653619/201323935-5eb3f3bd-5c42-4118-992d-a7e557ae2872.png" class="align-center" src="https://user-images.githubusercontent.com/37653619/201323935-5eb3f3bd-5c42-4118-992d-a7e557ae2872.png" style="width: 400px;" /></a>
+<p>The bias induced can be adjusted in the paremeter <code class="docutils literal notranslate"><span class="pre">bias</span></code>:</p>
+<a class="reference internal image-reference" href="https://user-images.githubusercontent.com/37653619/201902493-c8612b2e-06dc-48ac-88c3-f0a2ce115120.png"><img alt="https://user-images.githubusercontent.com/37653619/201902493-c8612b2e-06dc-48ac-88c3-f0a2ce115120.png" class="align-center" src="https://user-images.githubusercontent.com/37653619/201902493-c8612b2e-06dc-48ac-88c3-f0a2ce115120.png" style="width: 400px;" /></a>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">bias</span></code> affects the velocity vectors in the game from each wheel as such:</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Click the button to see API Docs</p>
+<div class="highlight-c# notranslate"><div class="highlight"><pre><span></span><span class="kt">float</span><span class="w"> </span><span class="n">left_activity</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Mathf</span><span class="p">.</span><span class="n">Max</span><span class="p">(</span><span class="n">v_adjust</span><span class="p">*(</span><span class="m">1</span><span class="p">-</span><span class="n">velocityBias</span><span class="p">)*</span><span class="n">vectorAction</span><span class="p">[</span><span class="m">0</span><span class="p">],</span><span class="w"> </span><span class="m">0.0f</span><span class="p">);</span><span class="w"></span>
+<span class="kt">float</span><span class="w"> </span><span class="n">right_activity</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Mathf</span><span class="p">.</span><span class="n">Max</span><span class="p">(</span><span class="n">v_adjust</span><span class="p">*(</span><span class="m">1</span><span class="p">+</span><span class="n">velocityBias</span><span class="p">)*</span><span class="n">vectorAction</span><span class="p">[</span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="m">0.0f</span><span class="p">);</span><span class="w"></span>
+</pre></div>
+</div>
+</div>
+<p>, with <code class="docutils literal notranslate"><span class="pre">v_adjust</span></code> generally = 1 and vectorAction[0] and [1] being the velocity read from the the wheel encoders, sent to Unity. In this example, the perturbation block (2nd block out of 3) is set to a negative <code class="docutils literal notranslate"><span class="pre">bias</span></code> of -0.23.</p>
+</section>
+<section id="task-2-explicit-adaptation">
+<h3>Task 2: Explicit Adaptation<a class="headerlink" href="#task-2-explicit-adaptation" title="Permalink to this headline">#</a></h3>
+<p>The explicit task was designed to induce an explict shift of the target in the visual field of view of the mouse. As the target on the platform the mice were trained on is chosen to be spawning on the entire width of the platform, 2 options were available in order to “displace the target in the field of view of the mouse”</p>
+<ul class="simple">
+<li><p>Rotate the platform</p></li>
+<li><p>Rotate the mouse</p></li>
+</ul>
+<p>We chose the latter for this experiment.</p>
+<a class="reference internal image-reference" href="https://user-images.githubusercontent.com/37653619/201331286-486a11f6-53e8-4aa8-a074-56c44c8c907d.png"><img alt="https://user-images.githubusercontent.com/37653619/201331286-486a11f6-53e8-4aa8-a074-56c44c8c907d.png" class="align-center" src="https://user-images.githubusercontent.com/37653619/201331286-486a11f6-53e8-4aa8-a074-56c44c8c907d.png" style="width: 400px;" /></a>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">start_rot</span></code>affects the starting angle at which the mouse will virtually spawn on the virtual platform.</p>
+<a class="reference internal image-reference" href="https://user-images.githubusercontent.com/37653619/201896193-fb17b7f4-9c14-4c89-acf9-3672fa661578.png"><img alt="https://user-images.githubusercontent.com/37653619/201896193-fb17b7f4-9c14-4c89-acf9-3672fa661578.png" class="align-center" src="https://user-images.githubusercontent.com/37653619/201896193-fb17b7f4-9c14-4c89-acf9-3672fa661578.png" style="width: 400px;" /></a>
+<p>, in this example, the perturbation block (2nd block out of 3) is set to a negative <code class="docutils literal notranslate"><span class="pre">start_rot</span></code> rotation of -40°.</p>
+<p>A starting angle of 0 (i.e., baseline and washout in this example) means the mouse will face the target platform perpendicularly. E.g., A negative angle turns the virtual field of view to the left.</p>
+</section>
+<section id="task-3-length-change-adaptaion">
+<h3>Task 3: Length Change adaptaion<a class="headerlink" href="#task-3-length-change-adaptaion" title="Permalink to this headline">#</a></h3>
+<p>The length change task was designed to study another form of explicit adaptation in which the mice have to quickly respond to a sudden change in length of the platform or distance from the target.</p>
+<a class="reference internal image-reference" href="https://user-images.githubusercontent.com/37653619/201898042-b37032e5-9140-4b0d-b87e-ef93e70a679d.png"><img alt="https://user-images.githubusercontent.com/37653619/201898042-b37032e5-9140-4b0d-b87e-ef93e70a679d.png" class="align-center" src="https://user-images.githubusercontent.com/37653619/201898042-b37032e5-9140-4b0d-b87e-ef93e70a679d.png" style="width: 400px;" /></a>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">target_dist</span></code> sets the total length of the platform by its distance from the start. As the end of the target (set by <code class="docutils literal notranslate"><span class="pre">target_size</span></code>) + the <code class="docutils literal notranslate"><span class="pre">target_dist</span></code> defines the end of the platform.</p>
+<a class="reference internal image-reference" href="https://user-images.githubusercontent.com/37653619/201901300-d1d84399-7a46-4c43-a5ae-e3c283b364b0.png"><img alt="https://user-images.githubusercontent.com/37653619/201901300-d1d84399-7a46-4c43-a5ae-e3c283b364b0.png" class="align-center" src="https://user-images.githubusercontent.com/37653619/201901300-d1d84399-7a46-4c43-a5ae-e3c283b364b0.png" style="width: 400px;" /></a>
+<p>, in this example the <code class="docutils literal notranslate"><span class="pre">target_dist</span></code> during the perturbation block has been set to be twice the baseline and washout distance.</p>
+<p>During the perturbation block, the platform length is for instance divided by a factor of 2. The entire perturbation session will therefore show a target that is either closer or farther away depending on the experimenter’s choice. The mice will have to adapt their gait to slow down quicker or walk farther.</p>
+</section>
+<section id="other-tasks-and-parameters">
+<h3>Other tasks and parameters:<a class="headerlink" href="#other-tasks-and-parameters" title="Permalink to this headline">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">camera_fov</span></code>: default 30.0. This is pre-parameterised for the triple monitor system and enables optimal displaying of the 3 cameras from Unity game onto the 3 mini monitors. Experimenters that want to change this value should first experiment in Unity editor.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">camera_angle</span></code>: default 0.0. The camera angle with regard to the horizon.</p></li>
+</ul>
+<ol>
+<li><p><strong>Moving and resizing target and the platform</strong></p>
+<p>The main target position can be adjusted using different parameters when editing the task in <code class="docutils literal notranslate"><span class="pre">teensyExperiment</span> <span class="pre">GUI</span></code>, it can be:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target_horiz</span></code>: Moved in x (perpendicular to the platform), if <code class="docutils literal notranslate"><span class="pre">target_horiz</span></code> == 0, then it will be centered in the middle of the platform</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_dist</span></code>: Moved in z (distance from start of player)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_size</span></code>: Depth of the target from its <code class="docutils literal notranslate"><span class="pre">target_dist</span></code> location</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_width</span></code>: Width of the target on both side of its <code class="docutils literal notranslate"><span class="pre">target_horiz</span></code> location</p></li>
+</ul>
+<p>The main platform can be adjusted using different parameters when editing the task in <code class="docutils literal notranslate"><span class="pre">teensyExperiment</span> <span class="pre">GUI</span></code>, it can be:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">plane_width</span></code>: resized in width. A width of 10 means the platform spans 5 unity game Unity on both left and right side of the player’s starting position in 0.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_dist</span></code> + <code class="docutils literal notranslate"><span class="pre">target_size</span></code>: Defines the max length of the platform.</p></li>
+</ul>
+</li>
+<li><p><strong>Congruent wheels</strong></p>
+<p>Defining the direction of the rotating vector of the wheel is set by this parameter. By default, <code class="docutils literal notranslate"><span class="pre">congruent_wheels</span></code> is set to 1, meaning that the right wheel will make the player go right, the left wheel go left. Setting it to 0 will invert this.</p>
+</li>
+<li><p><strong>Removing visual feedback</strong></p>
+<p>You can use the possibility to switch the visual feedback to a blank screen starting at a set distance until the end of the trial. This can be set using the parameter <code class="docutils literal notranslate"><span class="pre">mask_dist</span></code>. The mask will replace the usual video feedback with a blank screen hiding the actual gameplay from the player, at a distance set by the number inserted in this parameter.</p>
+</li>
+<li><p><strong>In-game perturbations parameters</strong></p>
+<p>Different game parameters can be used in order to perturb the game / add some challenge.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">adapt_target_dist</span></code>: This parameters is changing at each trial. For instance, if set to 0.1; everytime the mouse gets the reward, the target will be moved 0.1 game units farther on the next trial. If the mouse fails, it will be brought 0.1 game units closer. The Min and Max can be adjusted by the <code class="docutils literal notranslate"><span class="pre">min_target_dist</span></code> and <code class="docutils literal notranslate"><span class="pre">max_target_dist</span></code> respectively.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">min_target_dist</span></code>: for <code class="docutils literal notranslate"><span class="pre">adapt_target_dist</span></code> parameter.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_target_dist</span></code>: for <code class="docutils literal notranslate"><span class="pre">adapt_target_dist</span></code> parameter.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bias</span></code>: As explained in <a class="reference external" href="#task-1-implicit-adaptation">Task 1 : Implicit adaptation</a>, the bias adjust the gain of one wheel versus the other.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">use_clamp</span></code>: if 1.0, the starting rotation will be clamped regardless of the wheel movements.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lateralPenalty</span></code>: a handicape that can be added on if the mice reach the borders, it will make it harder for them to push through the side of the platforms, versus coming back to the center.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">iti_velocity_threshold</span></code>: A threshold for the mice to stay below in order to be rewarded. Originally, the name refers to the velocity at which the mouse needs to stay under, in order to trigger the ITI.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">timeout</span></code>: if the mouse doesn’t get the reward until this amount of time, in <em>seconds</em>, the trial ends.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_episode_time</span></code>: maximum amount of time a trial can last, in <em>seconds</em>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">center_out_reward</span></code>: if 1.0, this parameter enables centered target locations to deliver greater rewards than on the sides. This is done in a linear fashion, but can be adjusted in the <a class="reference external" href="https://github.com/AdaptiveMotorControlLab/teensy_tasks/blob/master/wheels/mouse_track_tunnel_baseline.py#L387">task script directly</a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">center_out_min</span></code>: smallest amount delivered if far on the side of the target, in ms.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">center_out_max</span></code>: largest amount delivered, if centered on the target, in ms.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reward</span></code>: if <code class="docutils literal notranslate"><span class="pre">center_out_reward</span></code> is not used, the reward size in <em>ms</em> the pump will be activated once a reward is delivered.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wheel_read_velocity</span></code>: default 0.25. One quarter of wheel turned, represents one Unity in the game. If both wheels are turned one quarter together.</p></li>
+</ul>
+</li>
+<li><p><strong>Adding/removing tunnel and other optional configurations</strong></p>
+<p>Optional game features can be activated or de-activated based on the experimenter’s need.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bumper_ON</span></code>: if set to 1.0, bumpers will be added on the side of the platform such that the mouse bounces against them and is set back on track. Default 0.0.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bumper_visible</span></code>: if set to 1.0, bumpers will be visible, a default texture is used, but if one wants to modify this texture, the game has to be recomputed through Unity. TODO: Could add option to upload your texture, a bit teadious (/not priority)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tunnel_ON</span></code>: if set to 1.0, tunnel is used over the target. The tunnel adapts in width and size to the target width and size.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tunnel_walls</span></code>: if set to 1.0, walls are displayed on each side of the tunnel. The texture of the tunnel is a pre-set but could be changed if one edits the game using Unity.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tunnelHeight</span></code>: by default 1.0 Unity game Units. Can be set to any height.</p></li>
+</ul>
+</li>
+<li><p><strong>Brake extension</strong></p>
+<p>The brake is an additional hardware-feature that enables to stop the wheels on command or automatically, depending on the task demand. If one has a brake and wants to use it:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">brakes_ON</span></code>: if 1.0, brake will be triggered in certain conditions, defined in the task scripts, or it can also simply be used manually from the experimenter’s GUI.</p></li>
+</ul>
+<div class="dropdown admonition">
+<p class="admonition-title">Trigger ON and OFF functions, for BRAKE</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">brake_on</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">brakeON</span> <span class="o">==</span> <span class="kc">False</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;braking&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">teensy</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;brake_ON&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_brakes</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">brakeON</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">trial_brakes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">brakeON</span> <span class="c1"># Log the use of the brake in that trial</span>
+        
+        <span class="bp">self</span><span class="o">.</span><span class="n">brake_event_time</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_time</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">brake_event</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">brakeON</span><span class="p">)</span>
+
+<span class="k">def</span> <span class="nf">brake_off</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">brakeON</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;unbraking&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">teensy</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;brake_OFF&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">brakeON</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">trial_brakes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">brakeON</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">brake_event_time</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_time</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">brake_event</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">brakeON</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</li>
+<li><p><strong>Optogenetics extension</strong></p>
+<p>If you have a laser extension in your setup (Optional), the option of the use of optogentic <code class="docutils literal notranslate"><span class="pre">opto_ON</span></code> can be activated. Here are a list of parameters that have been implemented. As this is independent of the Unity side, these parameters and new parameters can easily be edited in the task config scripts directly.</p>
+<p>Here’s an example of how this was done for one task:</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Trigger ON and OFF functions, for OPTO</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">opto_on</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">opto_ON</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">optoON</span> <span class="o">==</span> <span class="kc">False</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;firing laser&#39;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opto_stim_freq</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opto_pulse_dur</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">opto_stim_width</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">teensy</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;opto_ON&#39;</span><span class="p">,</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opto_stim_freq</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opto_pulse_dur</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">opto_stim_width</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">optoON</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">opto_event_time</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_time</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">opto_event</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">optoON</span><span class="p">)</span>
+
+<span class="k">def</span> <span class="nf">opto_off</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    
+    <span class="k">if</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">optoON</span> <span class="o">==</span> <span class="kc">True</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;stopping laser&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">teensy</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;opto_ON&#39;</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">optoON</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">opto_event_time</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_time</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">opto_event</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">optoON</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">offTriggered</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">offTriggered</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Criterai for stimulation</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1">###### OPTO LENGTH ADAPTATION</span>
+<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">this_opto_trial</span><span class="p">:</span>
+    <span class="n">dist_to_target</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">if</span> <span class="p">((</span><span class="n">dist_to_target</span> <span class="o">&gt;=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">dist_to_target</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_dist</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">epoch</span><span class="p">]</span><span class="o">+</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">offTriggered</span><span class="p">)):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">opto_on</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">opto_off</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_ON</span></code>: Activate the option that the TTL can be sent out of the pin. Default: 0.0, inactive</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_trial</span></code>: Choose what “epochs” or “blocks” you want your stimulation trials. E.g., <code class="docutils literal notranslate"><span class="pre">epoch_labels</span></code> = aseline, perturbation_OPTO, perturbation, washout will result in <code class="docutils literal notranslate"><span class="pre">opto_trial</span></code> = 0,1,0,0</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_stim_width</span></code>: How long the opto should be ON. The duration of the stimulation. If the stimulation is based on distance on the platform, independently of the mouse’s movement, set it to a high number. Default: 32766 (max integer)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_freq</span></code>: Frequency of the pulses. Default: 50Hz</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_pulse_dur</span></code>: Duration of each pulse. Default: 5ms</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="appendix-and-links">
+<h3>Appendix and Links:<a class="headerlink" href="#appendix-and-links" title="Permalink to this headline">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/AdaptiveMotorControlLab/teensy_tasks/blob/master/wheels/mouse_track_tunnel_adaptation_rot_task1.py">Example task script</a></p></li>
+</ul>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            kernelName: "python3",
+            path: "./docs"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+              </div>
+              
+            </main>
+            <footer class="footer-article noprint">
+                
+    <!-- Previous / next buttons -->
+<div class='prev-next-area'>
+    <a class='left-prev' id="prev-link" href="Overview_VR_rigs.html" title="previous page">
+        <i class="fas fa-angle-left"></i>
+        <div class="prev-next-info">
+            <p class="prev-next-subtitle">previous</p>
+            <p class="prev-next-title">Overview: VR games for rapid motor learning and adaptation</p>
+        </div>
+    </a>
+    <a class='right-next' id="next-link" href="Tutorial_rig10.html" title="next page">
+    <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Tutorial: SplitBelt Treadmill (Rig10)</p>
+    </div>
+    <i class="fas fa-angle-right"></i>
+    </a>
+</div>
+            </footer>
+        </div>
+    </div>
+    <div class="footer-content row">
+        <footer class="col footer"><p>
+  
+    By MWMathis Lab<br/>
+  
+      &copy; Copyright 2022.<br/>
+    <div class="extra_footer">
+      <div>Powered by <a href="https://jupyterbook.org/">Jupyter Book</a>.</div>
+
+    </div>
+</p>
+        </footer>
+    </div>
+    
+</div>
+
+
+      </div>
+    </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf"></script>
+
+
+  </body>
+</html>

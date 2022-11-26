@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>Overview: VR games for rapid motor learning and adaptation &#8212; TeensyExperiment</title>
+    
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+
+    
+  <link rel="stylesheet"
+    href="../_static/vendor/fontawesome/5.13.0/css/all.min.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-solid-900.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-brands-400.woff2">
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=5115cc725059bd94278eecd172e13a965bf8f5a9" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.b7bb847fb20b106c3d81b95245e65545.min.css" />
+    
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf">
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=9c920249402e914e316237a7dbc6769907cce411"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown, .tag_hide_input div.cell_input, .tag_hide-input div.cell_input, .tag_hide_output div.cell_output, .tag_hide-output div.cell_output, .tag_hide_cell.cell, .tag_hide-cell.cell';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="VR-tasks for visuomotor adaptation" href="Tutorial_visuomotor_adaptation_tasks.html" />
+    <link rel="prev" title="What is required &amp; how to use this codebase" href="UseOverviewGuide.html" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="docsearch:language" content="None">
+    
+
+    <!-- Google Analytics -->
+    
+  </head>
+  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="60">
+<!-- Checkboxes to toggle the left sidebar -->
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle navigation sidebar">
+<label class="overlay overlay-navbar" for="__navigation">
+    <div class="visually-hidden">Toggle navigation sidebar</div>
+</label>
+<!-- Checkboxes to toggle the in-page toc -->
+<input type="checkbox" class="sidebar-toggle" name="__page-toc" id="__page-toc" aria-label="Toggle in-page Table of Contents">
+<label class="overlay overlay-pagetoc" for="__page-toc">
+    <div class="visually-hidden">Toggle in-page Table of Contents</div>
+</label>
+<!-- Headers at the top -->
+<div class="announcement header-item noprint"></div>
+<div class="header header-item noprint"></div>
+
+    
+    <div class="container-fluid" id="banner"></div>
+
+    
+
+    <div class="container-xl">
+      <div class="row">
+          
+<!-- Sidebar -->
+<div class="bd-sidebar noprint" id="site-navigation">
+    <div class="bd-sidebar__content">
+        <div class="bd-sidebar__top"><div class="navbar-brand-box">
+    <a class="navbar-brand text-wrap" href="../index.html">
+      
+        <!-- `logo` is deprecated in Sphinx 4.0, so remove this when we stop supporting 3 -->
+        
+      
+      
+      <img src="../_static/logo.png" class="logo" alt="logo">
+      
+      
+      <h1 class="site-logo" id="site-title">TeensyExperiment</h1>
+      
+    </a>
+</div><form class="bd-search d-flex align-items-center" action="../search.html" method="get">
+  <i class="icon fas fa-search"></i>
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search this book..." aria-label="Search this book..." autocomplete="off" >
+</form><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../README.html">
+                    TeensyExperiment: Control of behavioral tasks via Python3 and Teensy 3.x Boards & Arduino
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  GUI Overview
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="../teensyexp/README.html">
+   Getting Started
+  </a>
+ </li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Main Task Documentation
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="UseOverviewGuide.html">
+   What is required &amp; how to use this codebase
+  </a>
+ </li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  VR tasks tutorials
+ </span>
+</p>
+<ul class="current nav bd-sidenav">
+ <li class="toctree-l1 current active">
+  <a class="current reference internal" href="#">
+   Overview: VR games for rapid motor learning and adaptation
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="Tutorial_visuomotor_adaptation_tasks.html">
+   VR-tasks for visuomotor adaptation
+  </a>
+ </li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Split-belt tutorials
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="Tutorial_rig10.html">
+   Tutorial: SplitBelt Treadmill (Rig10)
+  </a>
+ </li>
+</ul>
+
+    </div>
+</nav></div>
+        <div class="bd-sidebar__bottom">
+             <!-- To handle the deprecated key -->
+            
+        </div>
+    </div>
+    <div id="rtd-footer-container"></div>
+</div>
+
+
+          
+
+
+          
+<!-- A tiny helper pixel to detect if we've scrolled -->
+<div class="sbt-scroll-pixel-helper"></div>
+<!-- Main content -->
+<div class="col py-0 content-container">
+    
+    <div class="header-article row sticky-top noprint">
+        
+
+
+
+<div class="col py-1 d-flex header-article-main">
+    <div class="header-article__left">
+        
+        <label for="__navigation"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="right"
+title="Toggle navigation"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-bars"></i>
+  </span>
+
+</label>
+
+        
+    </div>
+    <div class="header-article__right">
+<button onclick="toggleFullScreen()"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="bottom"
+title="Fullscreen mode"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+<div class="menu-dropdown menu-dropdown-repository-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Source repositories">
+      <i class="fab fa-github"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="https://github.com/AdaptiveMotorControlLab/TeensyExperiment"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Source repository"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="headerbtn__text-container">repository</span>
+</a>
+
+      </li>
+      
+      <li>
+        <a href="https://github.com/AdaptiveMotorControlLab/TeensyExperiment/issues/new?title=Issue%20on%20page%20%2Fdocs/Overview_VR_rigs.html&body=Your%20issue%20content%20here."
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Open an issue"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="headerbtn__text-container">open issue</span>
+</a>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+
+<div class="menu-dropdown menu-dropdown-download-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Download this page">
+      <i class="fas fa-download"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="../_sources/docs/Overview_VR_rigs.md"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Download source file"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="headerbtn__text-container">.md</span>
+</a>
+
+      </li>
+      
+      <li>
+        
+<button onclick="printPdf(this)"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="left"
+title="Print to PDF"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="headerbtn__text-container">.pdf</span>
+</button>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+<label for="__page-toc"
+  class="headerbtn headerbtn-page-toc"
+  
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-list"></i>
+  </span>
+
+</label>
+
+    </div>
+</div>
+
+<!-- Table of contents -->
+<div class="col-md-3 bd-toc show noprint">
+    <div class="tocsection onthispage pt-5 pb-3">
+        <i class="fas fa-list"></i> Contents
+    </div>
+    <nav id="bd-toc-nav" aria-label="Page">
+        <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#hardware-tested-on-not-strict-requirements">
+   Hardware tested on (not strict requirements):
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#software-required">
+   Software Required:
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#before-running-experiment">
+   Before running experiment:
+  </a>
+  <ul class="nav section-nav flex-column">
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#launching-the-experiment-gui">
+     Launching the
+     <code class="docutils literal notranslate">
+      <span class="pre">
+       Experiment
+      </span>
+      <span class="pre">
+       GUI
+      </span>
+     </code>
+     :
+    </a>
+    <ul class="nav section-nav flex-column">
+     <li class="toc-h4 nav-item toc-entry">
+      <a class="reference internal nav-link" href="#attention-the-following-steps-must-be-done-in-order">
+       ATTENTION: the following steps must be done in order:
+      </a>
+     </li>
+    </ul>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#wheels">
+     Wheels:
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#pump-and-water-valve">
+     Pump and water valve:
+    </a>
+   </li>
+  </ul>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#running-an-experiment">
+   Running an Experiment:
+  </a>
+  <ul class="nav section-nav flex-column">
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#troubleshoot-and-issues">
+     Troubleshoot and Issues:
+    </a>
+   </li>
+  </ul>
+ </li>
+</ul>
+
+    </nav>
+</div>
+    </div>
+    <div class="article row">
+        <div class="col pl-md-3 pl-lg-5 content-container">
+            <!-- Table of contents that is only displayed when printing the page -->
+            <div id="jb-print-docs-body" class="onlyprint">
+                <h1>Overview: VR games for rapid motor learning and adaptation</h1>
+                <!-- Table of contents -->
+                <div id="print-main-content">
+                    <div id="jb-print-toc">
+                        
+                        <div>
+                            <h2> Contents </h2>
+                        </div>
+                        <nav aria-label="Page">
+                            <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#hardware-tested-on-not-strict-requirements">
+   Hardware tested on (not strict requirements):
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#software-required">
+   Software Required:
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#before-running-experiment">
+   Before running experiment:
+  </a>
+  <ul class="nav section-nav flex-column">
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#launching-the-experiment-gui">
+     Launching the
+     <code class="docutils literal notranslate">
+      <span class="pre">
+       Experiment
+      </span>
+      <span class="pre">
+       GUI
+      </span>
+     </code>
+     :
+    </a>
+    <ul class="nav section-nav flex-column">
+     <li class="toc-h4 nav-item toc-entry">
+      <a class="reference internal nav-link" href="#attention-the-following-steps-must-be-done-in-order">
+       ATTENTION: the following steps must be done in order:
+      </a>
+     </li>
+    </ul>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#wheels">
+     Wheels:
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#pump-and-water-valve">
+     Pump and water valve:
+    </a>
+   </li>
+  </ul>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#running-an-experiment">
+   Running an Experiment:
+  </a>
+  <ul class="nav section-nav flex-column">
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#troubleshoot-and-issues">
+     Troubleshoot and Issues:
+    </a>
+   </li>
+  </ul>
+ </li>
+</ul>
+
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            <main id="main-content" role="main">
+                
+              <div>
+                
+  <section class="tex2jax_ignore mathjax_ignore" id="overview-vr-games-for-rapid-motor-learning-and-adaptation">
+<h1>Overview: VR games for rapid motor learning and adaptation<a class="headerlink" href="#overview-vr-games-for-rapid-motor-learning-and-adaptation" title="Permalink to this headline">#</a></h1>
+<p>Guide written by Sebastien Hausmann, Thomas Sainsbury, Mackenzie Mathis.
+<img alt="Front right corner" src="https://user-images.githubusercontent.com/37653619/186148160-fd4b2056-ed20-4db3-81b0-f93959952af1.png" /></p>
+<section id="hardware-tested-on-not-strict-requirements">
+<h2>Hardware tested on (not strict requirements):<a class="headerlink" href="#hardware-tested-on-not-strict-requirements" title="Permalink to this headline">#</a></h2>
+<ul class="simple">
+<li><p>Teensy 3.2 board</p></li>
+<li><p>GPUs</p>
+<ul>
+<li><p>Rig 6 (adaptation): 1x NVIDIA GTX 1080, 1x NVIDIA Quadro P1000</p></li>
+<li><p>Rig 11 (RL): 2x NVIDIA RTX 3080</p></li>
+</ul>
+</li>
+<li><p>Monitors:</p>
+<ul>
+<li><p>Ideally 2 main monitors, 1 is fine.</p></li>
+<li><p>3 Waveshare 3.5 inch HDMI LCD, 480x320, IPS</p></li>
+</ul>
+</li>
+<li><p>Custom designed VR rig (CAD image above), building materials are found <a class="reference external" href="https://3.basecamp.com/3651115/buckets/2580323/vaults/2752511864">here</a>.</p></li>
+<li><p>Custom break-out board, design files are <a class="reference external" href="https://3.basecamp.com/3651115/buckets/2580323/vaults/2752511864">here</a>
+#TODO: Seb, please place board-design files and how to order them ^</p></li>
+</ul>
+</section>
+<section id="software-required">
+<h2>Software Required:<a class="headerlink" href="#software-required" title="Permalink to this headline">#</a></h2>
+<ul class="simple">
+<li><p>Python3 (versions tested: 3.7+)</p></li>
+<li><p>Unity3D (versions tested: 2019.3.2.f1)</p></li>
+<li><p>Windows 10 OS</p></li>
+<li><p><a class="reference external" href="https://github.com/AdaptiveMotorControlLab/Camera_Control">Camera_Control software</a></p></li>
+<li><p>Arduino software (versions tested: 1.8.7)</p></li>
+<li><p>teensyduino software add-on for Arduino (<a class="reference external" href="https://www.pjrc.com/teensy/teensyduino.html">https://www.pjrc.com/teensy/teensyduino.html</a>)</p></li>
+<li><p><a class="reference external" href="https://github.com/AdaptiveMotorControlLab/TeensyExperiment">TeensyExperiment</a></p></li>
+</ul>
+</section>
+<section id="before-running-experiment">
+<h2>Before running experiment:<a class="headerlink" href="#before-running-experiment" title="Permalink to this headline">#</a></h2>
+<ul class="simple">
+<li><p>Turn on computer and sign in.</p></li>
+<li><p>Make sure the teensy is plugged in, and if not:</p>
+<ul>
+<li><p>Plug in</p></li>
+<li><p>launch Arduino software</p></li>
+<li><p>Open script <code class="docutils literal notranslate"><span class="pre">teensy_wheels</span></code> in wheels/teensy_wheels/</p></li>
+<li><p>Upload script from Arduino software (CTRL+U or Sketch/Upload)</p></li>
+</ul>
+</li>
+<li><p>launch <code class="docutils literal notranslate"><span class="pre">CameraGUI.bat</span></code> file on Desktop</p></li>
+<li><p>Initialize first and second camera: Wheels Under and Wheels Side</p></li>
+<li><p>Set camera exposure</p>
+<ul>
+<li><p>Amount of time camera shutter stays open</p></li>
+<li><p>Units in seconds</p></li>
+<li><p>1/(camera frame rate) defines the maximum exposure value; for capturing 100 frame rate video, exposure can be no greater than 1/100 seconds or 0.01</p></li>
+<li><p>Adjusting Infrared camera in rig can adjust how much light camera is able to pick up without changing exposure. Keep this consistent between tracking sessions for DeepLabCut.</p></li>
+<li><p>Use real experimental conditions; i.e., Rig doors are shut and room lights are on red-mode or off.</p></li>
+</ul>
+</li>
+<li><p>Plug in monitors from triple USB plug (multi USB hubs).</p>
+<ul>
+<li><p>If the monitors show “no signal”; see troubleshooting</p></li>
+</ul>
+</li>
+<li><p>Launch <code class="docutils literal notranslate"><span class="pre">teensyexpGUI</span></code> on Desktop</p></li>
+</ul>
+<div class="tip admonition">
+<p class="admonition-title">Is this the first time running a particular mouse and you are not seeing it in the dropdown of the GUIs?</p>
+<p>The Camera control config can be found at <code class="docutils literal notranslate"><span class="pre">&quot;C:\Users\Windows\Documents\Camera_Control\camera_details.json&quot;</span></code></p>
+<p>Teensy experiments config can be found at  <code class="docutils literal notranslate"><span class="pre">&quot;C:\Users\Windows\Documents\teensyexp\cfg\a_wheels_wbreaks.json&quot;</span></code></p>
+<p>Open the each of these configs with a text editor and add the new mouse name under the “subjects” key.</p>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Launching the Camera_Control software:</p>
+<ul class="simple">
+<li><p>Launch <code class="docutils literal notranslate"><span class="pre">camera_gui.bat</span></code> file which is a shortcut on the desktop screen.</p></li>
+<li><p>Initialize the cameras first and second camera: Wheels Under and Wheels Side</p></li>
+<li><p>Set exposure: For both cameras this should be set to 0.0002 for rig 11 (this is heavily dependent on lighting; please check and adjust if needed). Use real experimental conditions; i.e., rig doors are shut.</p>
+<ul>
+<li><p>Amount of time camera shutter stays open</p></li>
+<li><p>Units are in seconds</p></li>
+<li><p>1/(camera frame rate) defines the maximum exposure value; for capturing 100 frame rate video, exposure can be no greater than 1/100 seconds or 0.01</p></li>
+<li><p>The amount of light that reaches the camera sensor can also be adjusted on the camera lens without changing the cameras exposure. To keep this consistent between sessions it is best not to adust this.</p></li>
+</ul>
+</li>
+<li><p>Select subject, attempt, frame rate, and output directory</p></li>
+<li><p>Click <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">up</span> <span class="pre">video</span></code></p></li>
+</ul>
+</div>
+<section id="launching-the-experiment-gui">
+<h3>Launching the <code class="docutils literal notranslate"><span class="pre">Experiment</span> <span class="pre">GUI</span></code>:<a class="headerlink" href="#launching-the-experiment-gui" title="Permalink to this headline">#</a></h3>
+<img src="https://user-images.githubusercontent.com/9136089/200037565-9befaaee-125c-46ae-90f0-cfac7cbfebc6.png"  width="300">
+<section id="attention-the-following-steps-must-be-done-in-order">
+<h4>ATTENTION: the following steps must be done in order:<a class="headerlink" href="#attention-the-following-steps-must-be-done-in-order" title="Permalink to this headline">#</a></h4>
+<ul class="simple">
+<li><p>Launch <code class="docutils literal notranslate"><span class="pre">teensytask</span></code> GUI which is a shortcut on the desktop screen.</p></li>
+<li><p>Select configuration</p></li>
+<li><p>Hit connect</p></li>
+<li><p>Select subject, attempt, and save directory to match the camera gui parameters</p></li>
+<li><p>Select the motor adaptation task</p></li>
+<li><p>Edit motor adaptation task parameters, if needed</p>
+<ul>
+<li><p>Defaults parameters for the different tasks remain usually unchanged, but can be changed in this editor (See … for task specific details and adjustments)</p></li>
+<li><p>Save</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="wheels">
+<h3>Wheels:<a class="headerlink" href="#wheels" title="Permalink to this headline">#</a></h3>
+<ul class="simple">
+<li><p>Both wheel encoders are constantly read by the teensy and this information is sent to the PC.</p></li>
+<li><p>Make sure the teensy is connected via USB and the code has been uploaded on it.</p></li>
+<li><p>To make sure the wheel encoders and setup is fully operational, run a trial experiment without using a mouse for several seconds.</p></li>
+</ul>
+</section>
+<section id="pump-and-water-valve">
+<h3>Pump and water valve:<a class="headerlink" href="#pump-and-water-valve" title="Permalink to this headline">#</a></h3>
+<ul>
+<li><p>Syringe must contain exactly 20ml of water before running experiment</p></li>
+<li><p>Prime water manually</p>
+<ul class="simple">
+<li><p>Place paper towel under end of water tube delivery system</p></li>
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">teensy</span> <span class="pre">experiment</span></code> gui via <code class="docutils literal notranslate"><span class="pre">.bat</span></code>, select <code class="docutils literal notranslate"><span class="pre">manual</span> <span class="pre">water</span> <span class="pre">task</span></code></p></li>
+</ul>
+<p><img alt="MainGUI" src="https://user-images.githubusercontent.com/9136089/200037808-08e51911-a550-4898-a07e-7d53fe996851.png" />
+<img alt="ManualWaterGUI" src="https://user-images.githubusercontent.com/37653619/201334778-69af5317-533b-4e82-b28c-c8ce19580d51.png" /></p>
+<ul class="simple">
+<li><p>Set pump time in ms in the GUI to 1000ms</p></li>
+<li><p>Deliver several pulses of water until there are no air bubbles within tube</p></li>
+<li><p>Refill to 20ml</p></li>
+<li><p>Remove paper towel</p></li>
+</ul>
+</li>
+<li><p>Water spout may need adjustment between mice</p>
+<ul class="simple">
+<li><p>Should be placed just under the tip of snout, far enough away that the mouse must do a full trajectory lick and well centered.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="running-an-experiment">
+<h2>Running an Experiment:<a class="headerlink" href="#running-an-experiment" title="Permalink to this headline">#</a></h2>
+<ul class="simple">
+<li><p>Once all the steps above are completed</p>
+<ul>
+<li><p>Collect mouse and place on one wheel:</p></li>
+<li><p>Guide mouse using both hands and turn wheel such that mouse faces the head-plate holder</p></li>
+<li><p>Gently hold both sides of the headplate and guide the mouse to the headplate holder</p></li>
+<li><p>Head-fix mice by tightening the screws on both sides</p></li>
+</ul>
+</li>
+</ul>
+<div class="tip admonition">
+<p class="admonition-title">Tip to make head-fixing easy</p>
+<ul class="simple">
+<li><p>Hold down the left side of the headplate tightly on the screw-holder, using your index and thumb.</p></li>
+<li><p>Screw the right side of the headplate first</p></li>
+<li><p>Then screw down the left side</p></li>
+</ul>
+</div>
+<ul class="simple">
+<li><p>Adjust water tube (centered) just below tip of mouth and far enough away from the mouse to ilicit a full lick</p></li>
+<li><p>Close rig doors</p></li>
+<li><p>In the <code class="docutils literal notranslate"><span class="pre">Camera</span> <span class="pre">GUI</span></code>:</p>
+<ul>
+<li><p>To record press <code class="docutils literal notranslate"><span class="pre">On</span></code> and frames will be collected automatically.</p></li>
+<li><p>To stop the recording press <code class="docutils literal notranslate"><span class="pre">Off</span></code></p></li>
+</ul>
+</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>IMPORTANT:</p>
+<ul class="simple">
+<li><p>Video should be started slightly before starting the game through the game GUI.</p></li>
+<li><p>At the end of each session, <strong>first stop recording</strong> by clicking off, <strong>then select save video</strong> or delete video</p></li>
+<li><p>Don’t forget to <strong>Save Video</strong>, before closing the GUI or launching setting up a new video.</p></li>
+</ul>
+</div>
+<ul class="simple">
+<li><p>In the <code class="docutils literal notranslate"><span class="pre">TeensyExperiment</span> <span class="pre">GUI</span></code>:</p>
+<ul>
+<li><p>click <code class="docutils literal notranslate"><span class="pre">start</span></code> (<strong>after</strong> having started to record the video)</p></li>
+<li><p>At the end of a session, click <code class="docutils literal notranslate"><span class="pre">stop</span></code> then <code class="docutils literal notranslate"><span class="pre">save</span></code> task data.</p></li>
+</ul>
+</li>
+</ul>
+<section id="troubleshoot-and-issues">
+<h3>Troubleshoot and Issues:<a class="headerlink" href="#troubleshoot-and-issues" title="Permalink to this headline">#</a></h3>
+<ul class="simple">
+<li><p>If the “connect” step fails:</p>
+<ul>
+<li><p>often due to the teensy not recognizing the wheels being connected. One way to solve it could be to re-upload the teensy arduino script.</p></li>
+<li><p>could be due to the port number that has changed. Change this in the config file, make sure it’s the same COM port than on arduino.</p></li>
+</ul>
+</li>
+<li><p>Monitor issues:</p>
+<ul>
+<li><p>Monitors have to be placed in a specific order to match the UNITY 3D camera configuration displaying images on the monitors.</p></li>
+<li><p>If monitors show <strong>No Signal</strong>, your GPU might have crashed.</p>
+<ul>
+<li><p>Launch drivers in search bar</p></li>
+<li><p>Check if GPU is disconnected, right click, uninstall completely</p></li>
+<li><p>Scan for new hardware</p></li>
+<li><p>Wait, Windows will automatically reinstall it once it is detected again, can take 15min or more.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            kernelName: "python3",
+            path: "./docs"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+              </div>
+              
+            </main>
+            <footer class="footer-article noprint">
+                
+    <!-- Previous / next buttons -->
+<div class='prev-next-area'>
+    <a class='left-prev' id="prev-link" href="UseOverviewGuide.html" title="previous page">
+        <i class="fas fa-angle-left"></i>
+        <div class="prev-next-info">
+            <p class="prev-next-subtitle">previous</p>
+            <p class="prev-next-title">What is required &amp; how to use this codebase</p>
+        </div>
+    </a>
+    <a class='right-next' id="next-link" href="Tutorial_visuomotor_adaptation_tasks.html" title="next page">
+    <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">VR-tasks for visuomotor adaptation</p>
+    </div>
+    <i class="fas fa-angle-right"></i>
+    </a>
+</div>
+            </footer>
+        </div>
+    </div>
+    <div class="footer-content row">
+        <footer class="col footer"><p>
+  
+    By MWMathis Lab<br/>
+  
+      &copy; Copyright 2022.<br/>
+    <div class="extra_footer">
+      <div>Powered by <a href="https://jupyterbook.org/">Jupyter Book</a>.</div>
+
+    </div>
+</p>
+        </footer>
+    </div>
+    
+</div>
+
+
+      </div>
+    </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf"></script>
+
+
+  </body>
+</html>
