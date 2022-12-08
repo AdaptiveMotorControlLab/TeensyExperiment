@@ -4,7 +4,7 @@ GUI to run teensy experiments
 
 GK 05/07/2019
 
-API documentation added 08/10/2022 by Maria P.
+Note(mary): API documentation added 11/08/2022
 """
 
 import os
@@ -23,24 +23,21 @@ import threading
 import datetime
 import time
 from distutils.util import strtobool
-from . import Teensy
+from teensy import Teensy
 
 
 class TeensyExperimentGUI(object):
     """
-      A class to support the Gui interface
+      Class to support Gui interface
       and orchestrate the experiment logic
-      ...
-      Attributes
-      ----------
-
-      Methods
-      -------
-
     """
 
     def __init__(self):
-
+        """
+            class auto-constructor: loads config and initialises gui
+            Note:
+                class attributes for gui callback are defined locally in methods (ignored in constructor)
+        """
         ### check if default path exists
         self.task_info = None
         self.unity_task = None
@@ -48,10 +45,10 @@ class TeensyExperimentGUI(object):
         self.task_params = None
         self.task_module = None
 
-        if not os.path.isdir(self.get_default_path()):
-            os.mkdir(self.get_default_path())
+        if not os.path.isdir(self._get_default_path()):
+            os.mkdir(self._get_default_path())
         if not os.path.isdir(os.path.dirname(self.get_setup_file_name(''))):
-            os.mkdir(os.path.normpath(self.get_default_path() + '/cfg'))
+            os.mkdir(os.path.normpath(self._get_default_path() + '/cfg'))
 
         ### load configuration from json file
         self.setup_list = self.get_setup_list()  # gui element
@@ -62,9 +59,10 @@ class TeensyExperimentGUI(object):
         self.gui_on = True
         self.saved_ok = False
 
-    def get_default_path(self):
-        """ :priority: helpers
-        This method finds the '/Documents/teensyexp' folder in the host FS
+    def _get_default_path(self):
+        """
+            :priority: helpers
+                This method finds the '/Documents/teensyexp' folder in the host FS
             :requirements: '/Documents/teensyexp' folder in the home directory
             :raises: TODO file not found
             :return: normalized path to the teensyexp folder
@@ -77,8 +75,9 @@ class TeensyExperimentGUI(object):
         return os.path.normpath(home_folder + '/Documents/teensyexp')
 
     def get_setup_file_name(self, name=''):
-        """ :priority: helpers
-        This method finds the config .json file in the host FS
+        """
+            :priority: helpers
+                This method finds the config .json file in the host FS
             :param name: name of the config file without extension, default = ""
             :type name: string
             :requirements: config .json file placed in the '/Documents/teensyexp/cfg/' folder in the home directory
@@ -86,11 +85,12 @@ class TeensyExperimentGUI(object):
             :return: normalized path to the config file
             :rtype: string
         """
-        return os.path.normpath(self.get_default_path() + '/cfg/' + name + '.json')
+        return os.path.normpath(self._get_default_path() + '/cfg/' + name + '.json')
 
     def get_setup_list(self):
-        """ :priority: helpers
-        This method lists all config files from the main config parent directory
+        """
+            :priority: helpers
+                This method lists all config files from the main config parent directory
             :requirements: initial config file placed in the '/Documents/teensyexp/cfg/' folder in the home directory
             :raises: TODO file not found
             :return: list of files without extensions (potential config files)
@@ -100,12 +100,13 @@ class TeensyExperimentGUI(object):
         return [os.path.splitext(f)[0] for f in os.listdir(os.path.dirname(self.get_setup_file_name()))]
 
     def load_setup(self, name=None):
-        """ :priority: utils
-        This method loads the information about user's provided setup (from the .json config file)
-            to the class's :setup dictionary structure;
-        it also initialises the classe's attributes (:task_dir, :rig_entry, :subject_entry, :out_dir etc.)
-            if theirs values were found in the config file (means in setup dictionary structure);
-        it also updates GUI elements with new config info.
+        """
+            :priority: utils
+                This method loads the information about user's provided setup (from the .json config file)
+                to the class's :setup dictionary structure;
+                it also initialises the classe's attributes (:task_dir, :rig_entry, :subject_entry, :out_dir etc.)
+                if theirs values were found in the config file (means in setup dictionary structure);
+                it also updates GUI elements with new config info.
             :param name: name of the config file without extension (name - not path!), default = None
             :type name: string
             :requirements: initial config file placed in the '/Documents/teensyexp/cfg/' folder in the home directory
@@ -157,8 +158,9 @@ class TeensyExperimentGUI(object):
         return setup
 
     def save_setup(self, setup=None, setup_name=None, notify=False):
-        """ :priority: utils
-        This method saves setup in the .json file .
+        """
+            :priority: utils
+                This method saves setup in the .json file .
             :param setup: config structure, default = None
             :param setup_name: name of new config, default = None
             :param notify: flag to determine if the gui message is needed ,default = False
@@ -170,15 +172,17 @@ class TeensyExperimentGUI(object):
             messagebox.showinfo("Config Saved", "Configuration file has been saved.", parent=self.window)
 
     def reset_setup(self, name):
-        """ :priority: utils
-        This method resets (fills with {}) the setup in the .json file
+        """
+        :priority: utils
+            This method resets (fills with {}) the setup in the .json file
         :param name: config name to reset, default = None
         """
         self.save_setup({}, name)
 
     def change_setup(self, event=None):
-        """ :priority: gui callback
-        This method updates the setup structure if new config file were provided by user
+        """
+            :priority: gui callback
+                This method updates the setup structure if new config file were provided by user
             :param event: default None
         """
         ret = True
@@ -190,11 +194,12 @@ class TeensyExperimentGUI(object):
             self.setup_name.set("")  # gui interaction
 
     def create_new_setup(self):
-        """ :priority: utils
-        This method allows user introduce add the new setup name (name of config file);
-        it updates gui elements with new setup
-        :return: True if new name was added, or False if name already exists
-        :rtype: boolean
+        """
+            :priority: utils
+                This method allows user introduce add the new setup name (name of config file);
+            it updates gui elements with new setup
+            :return: True if new name was added, or False if name already exists
+            :rtype: boolean
       """
         # get new setup name
         new_name = simpledialog.askstring("", "Please enter a name (no special characters).", parent=self.window)
@@ -210,8 +215,9 @@ class TeensyExperimentGUI(object):
             return False
 
     def remove_setup(self, name=None):
-        """ :priority: gui callback
-        This method deletes the setup file from file system (attention! all information will be lost)
+        """
+            :priority: gui callback
+                This method deletes the setup file from file system (attention! all information will be lost)
             :param name: name of the config file without extension (name - not path!), default = None
             :type name: string
             :requirements: initial config file placed in the '/Documents/teensyexp/cfg/' folder in the home directory
@@ -233,8 +239,9 @@ class TeensyExperimentGUI(object):
             # TODO :: reset to default drop down boxes!
 
     def update_tasks(self, task_dir):
-        """ :priority: gui callback
-        This method dynamically loads python scripts (package) that corresponds to the tasks to execute
+        """
+            :priority: gui callback
+                This method dynamically loads python scripts (package) that corresponds to the tasks to execute
             :param task_dir: the path to the folder that contains new tasks package
             :type task_dir: string
             :requirements: initial config file placed in the '/Documents/teensyexp/cfg/' folder in the home directory
@@ -280,9 +287,10 @@ class TeensyExperimentGUI(object):
             self.task_entry['values'] = tuple(self.task_params.keys())
 
     def add_new_rig(self):
-        """ :priority: helpers
-        This method provides GUI to connect the rig;
-        it provides GUI input for rig-related structures (:)
+        """
+            :priority: helpers
+                This method provides GUI to connect the rig;
+                it provides GUI input for rig-related structures (:)
             :requirements: connected rig
         """
         new_rig_gui = Toplevel(self.window)
@@ -325,7 +333,7 @@ class TeensyExperimentGUI(object):
         Label(new_rig_gui, text="").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
         new_rig_gui.cur_row += 1
 
-        def add_teensy_output(new_rig_gui):
+        def _add_teensy_output(new_rig_gui):
 
             Label(new_rig_gui, text="Name: ").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
             new_rig_gui.output_names.append(StringVar(new_rig_gui))
@@ -352,7 +360,7 @@ class TeensyExperimentGUI(object):
         new_rig_gui.output_commands = []
         new_rig_gui.output_params = []
         Label(new_rig_gui, text="Outputs: ").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
-        Button(new_rig_gui, text="Add Output", command=lambda: add_teensy_output(new_rig_gui)).grid(sticky="nsew",
+        Button(new_rig_gui, text="Add Output", command=lambda: _add_teensy_output(new_rig_gui)).grid(sticky="nsew",
                                                                                                     row=new_rig_gui.cur_row,
                                                                                                     column=1)
         new_rig_gui.cur_row += 1
@@ -360,17 +368,10 @@ class TeensyExperimentGUI(object):
         Label(new_rig_gui, text="").grid(sticky="w", row=new_rig_gui.cur_row, column=0)
         new_rig_gui.cur_row += 1
 
-        def add_teensy_config(new_rig_gui):
+        def _add_teensy_config(new_rig_gui):
             """
-
-                :param [ParamName]: [ParamDescription], defaults to [DefaultParamVal]
-                :type [ParamName]: [ParamType](, optional)
-                ...
-                :raises [ErrorType]: [ErrorDescription]
-                ...
-                :return: [ReturnDescription]
-                :rtype: [ReturnType]
-             """
+                callback for Submit button to add teensy config
+            """
             output_dict = {'start': {'command': 'A'},
                            'stop': {'command': 'Z'},
                            'reboot': {'command': 'Y'}}
@@ -394,15 +395,16 @@ class TeensyExperimentGUI(object):
                 self.save_setup()
             new_rig_gui.destroy()
 
-        Button(new_rig_gui, text="Submit", command=lambda: add_teensy_config(new_rig_gui)).grid(sticky="nsew", row=100,
-                                                                                                column=1)
+        Button(new_rig_gui, text="Submit", command=lambda: _add_teensy_config(new_rig_gui)).grid(sticky="nsew", row=100,
+                                                                                                 column=1)
         Button(new_rig_gui, text="Cancel", command=new_rig_gui.destroy).grid(sticky="nsew", row=101, column=1)
 
     def connect_teensy(self):
-        """ :priority: gui callback
-        This method adds new rig (teensy) to the system according to the input from GUI
-        If teensy already connected it disconnects it and connects the new rig
-        The creation and initialisation of Teensy object happens here!
+        """
+            :priority: gui callback
+                This method adds new rig (teensy) to the system according to the input from GUI
+                If teensy already connected it disconnects it and connects the new rig
+                The creation and initialisation of Teensy object happens here!
         """
         if self.rig.get() == 'Add New Rig':  # gui interaction
             self.add_new_rig()
@@ -422,8 +424,9 @@ class TeensyExperimentGUI(object):
         self.rig_label['text'] = self.rig.get()
 
     def disconnect_teensy(self):
-        """ :priority: gui callback
-        This method disconnects teensy and closes communication protocol
+        """
+            :priority: gui callback
+                This method disconnects teensy and closes communication protocol
         """
         if self.teensy:
             self.teensy.close()
@@ -432,18 +435,20 @@ class TeensyExperimentGUI(object):
         # TODO delete Teensy instance
 
     def add_sub_to_cfg(self):
-        """ :priority: gui callback
-        This method adds new subject (experimentator/user) to the system
-        and updates the config file
+        """
+            :priority: gui callback
+                This method adds new subject (experimentator/user) to the system
+                and updates the config file
         """
         self.setup['subjects'].append(self.subject.get())  # gui interaction
         self.subject_entry['values'] = tuple(self.setup['subjects'])
         self.save_setup()
 
     def rm_sub_from_cfg(self):
-        """ :priority: gui callback
-        This method removes new subject (experimentator/user) to the system
-        and updates the config file
+        """
+            :priority: gui callback
+                This method removes new subject (experimentator/user) to the system
+                and updates the config file
         """
         self.setup['subjects'].remove(self.subject.get())
         self.subject_entry['values'] = tuple(self.setup['subjects'])
@@ -451,8 +456,9 @@ class TeensyExperimentGUI(object):
         self.save_setup()
 
     def browse_out_dir(self, event=None):
-        """ :priority: gui callback
-        This method adds the new directory for output (via GUI)
+        """
+            :priority: gui callback
+                This method adds the new directory for output (via GUI)
         """
         if self.out_dir.get() == "Browse":
             new_dir = filedialog.askdirectory(parent=self.window, title="Select Save Directory")
@@ -465,8 +471,9 @@ class TeensyExperimentGUI(object):
                 self.out_dir.set("")
 
     def rm_out_dir(self):
-        """ :priority: gui callback
-            This method remove path to storage from the app (via GUI)
+        """
+            :priority: gui callback
+                This method remove path to storage from the app (via GUI)
         """
         self.setup['out_dir'].remove(self.out_dir.get())
         self.out_dir_entry['values'] = tuple(self.setup['out_dir']) + ('Browse',)
@@ -474,10 +481,11 @@ class TeensyExperimentGUI(object):
         self.save_setup()
 
     def browse_task_dir(self):
-        """ :priority: utils
-            This method adds path to tasks folder (via GUI)
-            and dynamically loads the task's module;
-            it updates the .json config file
+        """
+            :priority: utils
+                This method adds path to tasks folder (via GUI)
+                and dynamically loads the task's module;
+                it updates the .json config file
         """
         new_dir = filedialog.askdirectory(parent=self.window, title="Select Task Directory")
         if new_dir:
@@ -488,9 +496,8 @@ class TeensyExperimentGUI(object):
                 self.save_setup()
 
     def submit_params(self, window, entries):
-        """:priority: gui callback
-           :param entries:
-           :param window:
+        """
+            callback method of _create_param_gui
         """
         index = 0
         for key, value in self.task_params[self.task_name.get()].items():
@@ -513,8 +520,9 @@ class TeensyExperimentGUI(object):
         window.quit()
         window.destroy()
 
-    def create_param_gui(self):
+    def _create_param_gui(self):
         """
+            inner method used in edit_task
         """
         window = Toplevel(self.window)
         window.title(self.task_name.get() + " -- enter parameters")
@@ -546,21 +554,23 @@ class TeensyExperimentGUI(object):
         return window
 
     def edit_task(self):
-        """ :priority: gui callback
-            This method verify if the task's package was selected (via GUI)
+        """
+            :priority: gui callback
+                This method verify if the task's package was selected (via GUI)
             and initialize the parameters tasks;
         """
         if self.task_name.get():  # gui interaction
-            param_gui = self.create_param_gui()
+            param_gui = self._create_param_gui()
         else:
             messagebox.showerror("No Task", "No task selected. Please select a task first.", parent=self.window)
 
     def init_task(self):
-        """:priority: gui callback
-        This method initialises the task via extracting of information from the uploaded task's plugin files,
-        it defines the type of task (gui, unity etc.)
-        The initialization happens only in case when the rig is connected and
-        there is no other running task (system is free)
+        """
+            :priority: gui callback
+                This method initialises the task via extracting of information from the uploaded task's plugin files,
+                it defines the type of task (gui, unity etc.)
+                The initialization happens only in case when the rig is connected and
+                there is no other running task (system is free)
         """
         if not self.teensy:
             messagebox.showerror("No Rig!",
@@ -583,7 +593,7 @@ class TeensyExperimentGUI(object):
             self.task_on.set(-1)
 
             try:
-                self.reset_progress_labels()
+                self._reset_progress_labels()
             except:
                 pass
             finally:
@@ -593,8 +603,10 @@ class TeensyExperimentGUI(object):
                 self.check_task_progress()
 
     def check_task_progress(self, info=None):
-        """:priority: utils
-        This method allows track the state of task in real time
+        """
+            :priority: utils
+                This method allows track the state of task in real time on gui
+                get information from task_info dictionary
         """
         if info is None:
             info = self.task_info
@@ -620,7 +632,11 @@ class TeensyExperimentGUI(object):
         #         if self.gui_task:
         #             self.task.window.destroy()
 
-    def reset_progress_labels(self):
+    def _reset_progress_labels(self):
+        """
+            inner method for init_task
+            cleans labels
+        """
         index = 0
         while index < len(self.info_labels):
             self.info_labels[index].destroy()
@@ -628,10 +644,11 @@ class TeensyExperimentGUI(object):
             index += 1
 
     def run_task_on_thread(self):
-        """:priority: threads job
-        Thi s method is a wrapper of the thread's job
-        it controls the end and start of job from inside in function
-        of execution time and state of gui's control button
+        """
+            :priority: threads job
+                This method is a wrapper of the thread's job
+                it controls the end and start of job from inside in function
+                of execution time and state of gui's control button
         """
 
         self.task.start()
@@ -648,8 +665,9 @@ class TeensyExperimentGUI(object):
         self.task_on_button = False
 
     def no_task_window(self, start_button=True):
-        """:priority: callback gui
-        This method shows the message for uninitialized task
+        """
+        :priority: callback gui
+            This method shows the message for uninitialized task
         :param start_button: flag for button start
         :type start_button: boolean
         """
@@ -661,8 +679,9 @@ class TeensyExperimentGUI(object):
         messagebox.showerror("No Task", txt, parent=self.window)
 
     def run_task(self):
-        """:priority: callback gui
-        This method shows the message for uninitialized task
+        """
+        :priority: callback gui
+            This method shows the message for uninitialized task
         :param start_button: flag for button start
         :type start_button: boolean
         """
@@ -677,17 +696,32 @@ class TeensyExperimentGUI(object):
                 self.check_task_progress()
 
     def stop_task(self):
-
+        """
+            method that is callback of stop button
+            updates task_on_button current class attributed that indicates if there is a running task
+            destroys gui window
+        """
         self.task_on_button = False
         if self.gui_task:
             self.task.window.destroy()
 
-    def dump_data(self, data_to_save, filename):
+    def _dump_data(self, data_to_save, filename):
+        """
+            inner method for save_data
+            update saved_ok flag, that checked on exit
+
+            Args:
+                data_to_save: output form task (return of self.task.get_data())
+                filename(str): path and name of file to save
+        """
         pickle.dump(data_to_save, open(filename, 'wb'))
         messagebox.showinfo("File Saved", "File saved to %s" % filename, parent=self.window)
         self.saved_ok = True
 
     def add_note(self):
+        """
+            currently not used
+        """
         add_note_window = Toplevel(self.window)
         note = StringVar(add_note_window)
         Label(add_note_window, txt="Session Note:").pack()
@@ -699,7 +733,14 @@ class TeensyExperimentGUI(object):
         return note
 
     def save_data(self):
+        """
+            method to save data
 
+            Warnings:
+                if file already exists
+            Note:
+                for unity task saves to default_path/tmp/unity_video.avi (avi video format)
+        """
         if self.task is None:
             self.no_task_window(False)
         else:
@@ -720,25 +761,32 @@ class TeensyExperimentGUI(object):
                                            "File %s already exists!\nWould you like to overwrite this file?\nIf no, you can change attempt number and click save again." % filename,
                                            parent=self.window):
                     return
-            self.dump_data(data_to_save, filename)
+            self._dump_data(data_to_save, filename)
 
             if self.unity_task:
-                tmp_file = os.path.normpath(self.get_default_path() + '/tmp/unity_video.avi')
+                tmp_file = os.path.normpath(self._get_default_path() + '/tmp/unity_video.avi')
                 if os.path.isfile(tmp_file):
                     video_file = filename.replace('.pickle', '_video.avi')
                     shutil.move(tmp_file, video_file)
 
     def check_close(self):
+        """
+            method used for close bottom callback
+            checks if there is a running task and if all data saved
+        """
         if self.task_on.get():
             messagebox.showerror("Task Open", "Task is currently open. Please stop task before closing.",
                                  parent=self.window)
         else:
-            if self.saved_ok == False:
+            if not self.saved_ok:
                 if messagebox.askokcancel("Exit", "ARE YOU SURE YOU SAVED YOUR Data?"):
                     self.gui_on = False
 
     def close_window(self):
-
+        """
+            method to close gui window properly
+            closes teensy connection before quit
+        """
         try:
             if self.teensy:
                 self.teensy.close()
@@ -749,7 +797,11 @@ class TeensyExperimentGUI(object):
             self.window.destroy()
 
     def create_gui(self):
+        """
+            method that generates all gui components and defines associated callbacks
+            Note: most of class attributes are defines here locally
 
+        """
         window = Tk()
         window.title("Teensy Experiment")
         cur_row = 0
@@ -897,7 +949,10 @@ class TeensyExperimentGUI(object):
         return window
 
     def run_experiment(self):
-
+        """
+            method calls the check of task progress for current task;
+            updates window if new task is detected
+        """
         print_delay = .01
         last_print = time.time()
 
@@ -918,5 +973,8 @@ class TeensyExperimentGUI(object):
 
 
 def main():
+    """
+        program main entry point
+    """
     exp = TeensyExperimentGUI()
     exp.run_experiment()

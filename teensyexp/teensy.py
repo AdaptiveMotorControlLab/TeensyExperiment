@@ -15,10 +15,19 @@ import threading
 import struct
 
 class Teensy(object):
-
-
+    """
+        class representing teensy microcontroller
+    """
     def __init__(self, serial_port, baudrate, inputs, outputs):
+        """
+            Teensy class constructor
 
+            Args:
+                serial_port
+                baudrate
+                inputs
+                outputs
+        """
         self.serial_port = serial_port
         self.baudrate = baudrate
         self.end_bytes = struct.pack('hh', -32767, 32767)
@@ -29,11 +38,17 @@ class Teensy(object):
         self.outputs = outputs
         self.input_data = []
         self.output_data = []
-        if len(self.inputs) != 0:
+
+        if self.inputs is not "[]" and len(self.inputs) != 0:
              self.start_read_buffer()
 
-
     def connect_serial(self):
+        """
+            method initiates serial communication protocol and reset buffer
+            default timeout = 0
+            Exceptions:
+                ignored
+        """
         connected = False
         while not connected:
             try:
@@ -43,8 +58,11 @@ class Teensy(object):
                 pass
         self.ser.reset_input_buffer()
 
-
     def read_on_thread(self):
+        """
+            thread's worker
+            method that reads serial buffer and adds to the input_data local structure
+        """
         buffer = self.ser.read(self.ser.in_waiting)
         while self.reading:
             buffer = buffer + self.ser.read(self.ser.in_waiting)
@@ -54,14 +72,29 @@ class Teensy(object):
                 this_read = struct.unpack('h'*self.n_inputs, lines[-2])
                 self.input_data.append(list((time.time(),)+this_read))
 
-
     def start_read_buffer(self):
+        """
+            method that starts the reader thread (reader for serial buffer), writer for (input_data)
+            saves the time of start
+        """
         self.start_read_time = time.time()
         self.reading = True
         threading.Thread(target=self.read_on_thread, daemon=True).start()
 
-
     def read(self, index=-1, input=None):
+        """
+            method that used externally to read the input_data buffer filled by thread
+            copies the element of input_data list to return_data dictionary
+            Args:
+                index: precise the minimum length to ignore
+                input: set to None to ignore input if empty (<1)
+                        or precise the dictionary key to fetch from input_data
+            Returns:
+                -1 if buffer is empty and input args is set to None returns -1
+                {} if buffer is empty and input args is not None empty dictionary
+                dictionary with all data
+                dictionary corresponding to key
+        """
         if abs(index) > len(self.input_data):
             if input is None:
                 return {}
@@ -79,9 +112,22 @@ class Teensy(object):
         else:
             return return_dict[input]
 
-
     def write(self, output, params=[]):
-
+        """
+            method to write a command to the serial port buffer, use flush
+            encode command from outputs list of commands as well as parameters
+            Args:
+                output: command to perform
+                params: arguments for command
+            Note:
+                 Writes a command to the teensy as a string of bytes.
+                 The first byte written is the command corresponding to the specified output
+                 (as setup in the teensy configuration), followed by each value in params
+                 (converted from 16-bit integer to 2 bytes).
+            Examples:
+                teensy.write('water', [100]): turns on water for 100,
+                will write (from python syntax): `b'W'+struct.pack('h', 100)`
+        """
         if type(params) is not list:
             params = [params]
 
@@ -97,24 +143,38 @@ class Teensy(object):
         self.ser.write(command)
         self.ser.flush()
 
-
     def stop(self):
+        """
+            change the reading class attribute to False (switch flag)
+        """
         self.reading = False
 
-
     def get_input_data(self, format='array'):
+        """
+            Attr:
+                format: ignored
+            returns:
+                input_data list as a numpy array
+        """
         return np.array(self.input_data)
 
-
     def get_output_data(self):
+        """
+        Returns:
+            output_data list
+        """
         return self.output_data
 
-
     def reset(self):
+        """
+            reset to empty list input_data and output_data attributes
+        """
         self.input_data = []
         self.output_data = []
 
-
     def close(self):
+        """
+            stop serial communication and update reading state attribute to False via stop()
+        """
         self.stop()
         self.ser.close()
