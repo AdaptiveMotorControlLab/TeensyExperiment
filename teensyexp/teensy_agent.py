@@ -2,6 +2,8 @@
 Teensy fake Agent for experiments
 
 GK & SH 11/12/2020
+
+Note(mary) 11/07/2022: currently not used
 """
 
 import os
@@ -10,7 +12,7 @@ import serial
 import time
 import threading
 import struct
-from .teensy import Teensy
+from teensy import Teensy
 
 class Agent(Teensy):
 
