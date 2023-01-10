@@ -12,7 +12,7 @@ import serial
 import time
 import threading
 import struct
-from teensy import Teensy
+from .teensy import Teensy
 
 class Agent(Teensy):
 

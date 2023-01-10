@@ -9,8 +9,8 @@ import numpy as np
 from mlagents_envs.environment import UnityEnvironment
 from mlagents_envs.side_channel.float_properties_channel import FloatPropertiesChannel
 import cv2
-from tasks.task import Task
-
+#from tasks.task import Task
+from . import Task
 class UnityTask(Task):
     """
         Unity Task class

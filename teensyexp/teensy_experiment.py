@@ -23,7 +23,7 @@ import threading
 import datetime
 import time
 from distutils.util import strtobool
-from teensy import Teensy
+from .teensy import Teensy
 
 
 class TeensyExperimentGUI(object):

@@ -4,8 +4,8 @@
     (don't inherit from ABC, but logically it's the abstract class)
 
 """
-from tasks.task import Task
-
+#from tasks.task import Task
+from . import Task
 class GuiTask(Task):
     """
         class representing Gui Task inherits from general Task class
