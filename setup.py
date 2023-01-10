@@ -13,7 +13,8 @@ setuptools.setup(
     'ruamel.yaml>=0.15.0',
     'pyserial',
     'mlagents-envs==0.14.0',
-    'opencv-python'],
+    'opencv-python',
+    'protobuf==3.19'],
     extras_require={
         "docs": ["numpydoc", "jupyter-book","ghp-import"],
     },
