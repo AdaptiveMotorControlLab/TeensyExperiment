@@ -11,7 +11,8 @@ parts:
   #- file: docs/docker
 - caption: VR tasks tutorials
   chapters:
-  - file: docs/Overview_VR_rigs
+  - file: docs/Tutorial_VR_rigs
+  - file: docs/DLCLiveunity
   - file: docs/Tutorial_visuomotor_adaptation_tasks
 - caption: Split-belt tutorials
   chapters:
