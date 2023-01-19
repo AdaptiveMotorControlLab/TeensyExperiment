@@ -1,3 +1,7 @@
+"""
+    Contains the defintion of UnityTask class that should be used for video-game based tasks
+    for which the game is designed using the [Unity ML-Agents Platform]
+"""
 import os
 import sys
 import time
@@ -5,15 +9,34 @@ import numpy as np
 from mlagents_envs.environment import UnityEnvironment
 from mlagents_envs.side_channel.float_properties_channel import FloatPropertiesChannel
 import cv2
-from . import Task
+from tasks.task import Task
 
 class UnityTask(Task):
-
+    """
+        Unity Task class
+    """
     def __init__(self, teensy, env,
                  agent_group=0,
                  monitor=1, fullscreen=1, write_video=False, fps=60.0,
                  epochs=[1e5], epoch_trials=True):
+        """
+            class constructor
 
+            Args:
+
+                teensy(Teensy object): instnace of teensy class
+                env(str): the path to the Unity game executable
+                agent_group(int): indicator of the group of the agent to be controlled, should almost always be left as the default (0)
+                monitor(int): the monitor on which to display the game
+                fullscreen(int): should the monitor be displayed in fullscreen mode (1) or as a window (0)
+                write_video(boolean): should a video of visual observations be written. Caution: if possible, games should not include visual observations, as this really slows down the speed of the game.
+                fps(float): the frame rate at which to write the video of visual observations
+                epochs: how many trials (or how long) before parameter should be changed. The task will end at the end of the last epochis the game trial based (1) or time based (0)
+                epoch_trials(boolean): is the game trial based (1) or time based (0)
+
+                call of parent's class constructor
+
+        """
         super().__init__(teensy)
 
         self.env_path = env
@@ -22,7 +45,7 @@ class UnityTask(Task):
         self.agent_num = 0
         self.channel = FloatPropertiesChannel()
 
-        self.epochs = np.cumsum(self.as_list(epochs))
+        self.epochs = np.cumsum(self._as_list(epochs))
         self.epoch_trials = epoch_trials
         self.epoch = 0
         self.episode = 0
@@ -43,7 +66,10 @@ class UnityTask(Task):
 
 
     def start(self):
-
+        """
+            method tp start unity game: initialises UnityEnvironment, extracts agents, set up state observations,
+            use parent's start() call to notify teensy
+        """
         ### start unity game ###
         self.set_channel()
         self.env = UnityEnvironment(file_name=self.env_path, base_port=5004, args=self.display_args, side_channels=[self.channel])
@@ -68,17 +94,31 @@ class UnityTask(Task):
         super().start()
 
 
-    def as_list(self, val):
+    def _as_list(self, val):
+        """
+            helpers: cast to list
+        """
         return val if type(val) is list else [val]
 
 
     def get_epoch_value(self, name):
+        """
+            getter to get the epoch
+            Args:
+                name(str): name of the attribute to extract
+            Returns:
+                value of attribute that corresponds to the epoch or last one known
+
+        """
         vals = getattr(self, name)
         return vals[min(self.epoch, len(vals)-1)]
 
 
     def create_vid_writer(self, im_shape, fps):
-
+        """
+            method to record the mice visual perception [currently not used]
+            output in '/Documents/teensyexp/tmp'
+        """
         home_folder = os.environ['USERPROFILE'] if 'win' in sys.platform else os.environ['HOME']
         tmp_dir = os.path.normpath(home_folder + '/Documents/teensyexp/tmp')
         if not os.path.isdir(tmp_dir):
@@ -90,21 +130,34 @@ class UnityTask(Task):
 
 
     def get_step_result(self):
+        """
+            getters for step from env agent
+            Returns:
+                step
+        """
         batch_result = self.env.get_step_result(self.agent)
         step_result = batch_result.get_agent_step_result(self.agent_num)
         return step_result
 
 
     def get_state(self):
+        """
+            getters for state
+        """
         step_result = self.env.get_step_result(self.agent)
 
 
     def set_channel(self):
+        """
+            inherited from parent class interface
+        """
         pass
 
 
     def log_channel(self):
-
+        """
+            method to associate proprieties from channel to channel_dict
+        """
         props = self.channel.list_properties()
 
         if len(self.channel_dict) == 0:
@@ -117,15 +170,24 @@ class UnityTask(Task):
 
 
     def get_action(self):
+        """
+            getter for actions
+        """
         dtype = np.float32 if self.agent_spec.action_type == 'continuous' else np.int32
         return np.zeros(self.agent_spec.action_size, dtype=dtype)
 
 
     def check_reward(self):
+        """
+            inherited from parent class interface
+        """
         pass
 
     def reset_environment(self):
-
+        """
+            method to reset environment
+            increments agent's number
+        """
         self.set_channel()
         self.log_channel()
         self.env.reset()
@@ -137,23 +199,26 @@ class UnityTask(Task):
 
 
     def loop(self):
-
+        """
+            method that holds the task logic: corresponds to the task execution, supports the data exchange with unity
+            updates all the attributes every frame
+        """
         self.step += 1
 
         self.cur_time = time.time() - self.start_time
 
-        self.episode_vec.append(self.episode)
-        self.step_vec.append(self.step)
-        self.time_vec.append(self.cur_time)
-        self.state_vec.append(self.state)
+        self.episode_vec.append(self.episode) #trial
+        self.step_vec.append(self.step) #frame
+        self.time_vec.append(self.cur_time) #time for each frame
+        self.state_vec.append(self.state) # all info about the agent (ex. position)
 
         ### get action ###
-        self.action = self.get_action()
+        self.action = self.get_action() # mouse's moves
         self.action_vec.append(self.action)
 
         ### take step in environment ###
         self.env.set_actions(self.agent, self.action)
-        self.env.step()
+        self.env.step() #unity env++
 
         ### get observations ###
         step_result = self.get_step_result()
@@ -164,7 +229,7 @@ class UnityTask(Task):
         self.reward_vec.append(self.reward)
         self.ep_reward += self.reward
 
-        self.terminal = step_result.done
+        self.terminal = step_result.done #last frame --> next trial
         self.terminal_vec.append(self.terminal)
         self.check_reward()
 
@@ -192,13 +257,19 @@ class UnityTask(Task):
 
 
     def get_info(self):
-
+        """
+            Returns:
+                dictionary containing the information about session time, episode, episode_time
+        """
         return {'session time' : round(self.cur_time-self.start_time, 1),
                 'episode' : self.episode,
                 'episode_time' : round(self.cur_time - self.episode_start_time, 1)}
 
     def get_data(self):
-
+        """
+            Returns:
+                dictionary containing the numpy arrays
+        """
         data_dict = {'start_time' : self.start_time,
                      'episode' : np.array(self.episode_vec),
                      'step' : np.array(self.step_vec),
@@ -212,5 +283,9 @@ class UnityTask(Task):
         return data_dict
 
     def stop(self):
+        """
+            stop the task: senf stop message to teensy via parent's call
+            close the unity env
+        """
         super().stop()
         self.env.close()

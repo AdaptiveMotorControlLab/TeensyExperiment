@@ -7,12 +7,13 @@ parts:
 - caption: Main Task Documentation
   chapters:
   - file: docs/UseOverviewGuide
-  - file: docs/installation
-  - file: docs/docker
+  #- file: docs/installation
+  #- file: docs/docker
 - caption: VR tasks tutorials
   chapters:
   - file: docs/Tutorial_VR_rigs
   - file: docs/DLCLiveunity
+  - file: docs/Tutorial_visuomotor_adaptation_tasks
 - caption: Split-belt tutorials
   chapters:
   - file: docs/Tutorial_rig10

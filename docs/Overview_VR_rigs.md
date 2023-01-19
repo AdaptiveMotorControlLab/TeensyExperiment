@@ -91,8 +91,10 @@ Open the each of these configs with a text editor and add the new mouse name und
   - Place paper towel under end of water tube delivery system
   - Using `teensy experiment` gui via `.bat`, select `manual water task`
 
- ![Front right corner](https://user-images.githubusercontent.com/9136089/200037808-08e51911-a550-4898-a07e-7d53fe996851.png)
-  - Set the time the valve is open in the GUI to 1000ms
+   ![MainGUI](https://user-images.githubusercontent.com/9136089/200037808-08e51911-a550-4898-a07e-7d53fe996851.png)
+   ![ManualWaterGUI](https://user-images.githubusercontent.com/37653619/201334778-69af5317-533b-4e82-b28c-c8ce19580d51.png)
+
+  - Set pump time in ms in the GUI to 1000ms
   - Deliver several pulses of water until there are no air bubbles within tube
   - Refill to 20ml
   - Remove paper towel
