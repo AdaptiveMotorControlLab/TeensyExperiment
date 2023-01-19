@@ -53,7 +53,7 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Tutorial: SplitBelt Treadmill (Rig10)" href="Tutorial_rig10.html" />
-    <link rel="prev" title="Overview: VR games for rapid motor learning and adaptation" href="Overview_VR_rigs.html" />
+    <link rel="prev" title="DLCLive + Unity! (Under Construction)" href="DLCLiveunity.html" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="docsearch:language" content="None">
     
@@ -144,8 +144,8 @@ const thebe_selector_output = ".output, .cell_output"
 </p>
 <ul class="current nav bd-sidenav">
  <li class="toctree-l1">
-  <a class="reference internal" href="Overview_VR_rigs.html">
-   Overview: VR games for rapid motor learning and adaptation
+  <a class="reference internal" href="DLCLiveunity.html">
+   DLCLive + Unity! (Under Construction)
   </a>
  </li>
  <li class="toctree-l1 current active">
@@ -476,7 +476,7 @@ The main <code class="docutils literal notranslate"><span class="pre">.exe</span
 </section>
 <section id="example-tasks">
 <h2>Example tasks<a class="headerlink" href="#example-tasks" title="Permalink to this headline">#</a></h2>
-<p>As described in <a class="reference internal" href="Overview_VR_rigs.html"><span class="doc std std-doc">Overview VR Rigs</span></a>, launch the <code class="docutils literal notranslate"><span class="pre">teensyExperimentGUI</span></code>, connect wheels, choose your subject and select for instance the baseline task.</p>
+<p>As described in <span class="xref myst">Overview VR Rigs</span>, launch the <code class="docutils literal notranslate"><span class="pre">teensyExperimentGUI</span></code>, connect wheels, choose your subject and select for instance the baseline task.</p>
 <section id="baseline-task">
 <h3>Baseline task<a class="headerlink" href="#baseline-task" title="Permalink to this headline">#</a></h3>
 <p><strong>Parameters</strong></p>
@@ -491,8 +491,8 @@ The main <code class="docutils literal notranslate"><span class="pre">.exe</span
 <p>The parameter <code class="docutils literal notranslate"><span class="pre">bias</span></code> affects the velocity vectors in the game from each wheel as such:</p>
 <div class="dropdown admonition">
 <p class="admonition-title">Click the button to see API Docs</p>
-<div class="highlight-c# notranslate"><div class="highlight"><pre><span></span><span class="kt">float</span><span class="w"> </span><span class="n">left_activity</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Mathf</span><span class="p">.</span><span class="n">Max</span><span class="p">(</span><span class="n">v_adjust</span><span class="p">*(</span><span class="m">1</span><span class="p">-</span><span class="n">velocityBias</span><span class="p">)*</span><span class="n">vectorAction</span><span class="p">[</span><span class="m">0</span><span class="p">],</span><span class="w"> </span><span class="m">0.0f</span><span class="p">);</span><span class="w"></span>
-<span class="kt">float</span><span class="w"> </span><span class="n">right_activity</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Mathf</span><span class="p">.</span><span class="n">Max</span><span class="p">(</span><span class="n">v_adjust</span><span class="p">*(</span><span class="m">1</span><span class="p">+</span><span class="n">velocityBias</span><span class="p">)*</span><span class="n">vectorAction</span><span class="p">[</span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="m">0.0f</span><span class="p">);</span><span class="w"></span>
+<div class="highlight-c# notranslate"><div class="highlight"><pre><span></span><span class="kt">float</span><span class="w"> </span><span class="n">left_activity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mathf</span><span class="p">.</span><span class="n">Max</span><span class="p">(</span><span class="n">v_adjust</span><span class="o">*</span><span class="p">(</span><span class="m">1</span><span class="o">-</span><span class="n">velocityBias</span><span class="p">)</span><span class="o">*</span><span class="n">vectorAction</span><span class="p">[</span><span class="m">0</span><span class="p">],</span><span class="w"> </span><span class="m">0.0f</span><span class="p">);</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">right_activity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mathf</span><span class="p">.</span><span class="n">Max</span><span class="p">(</span><span class="n">v_adjust</span><span class="o">*</span><span class="p">(</span><span class="m">1</span><span class="o">+</span><span class="n">velocityBias</span><span class="p">)</span><span class="o">*</span><span class="n">vectorAction</span><span class="p">[</span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="m">0.0f</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
@@ -693,11 +693,11 @@ The main <code class="docutils literal notranslate"><span class="pre">.exe</span
                 
     <!-- Previous / next buttons -->
 <div class='prev-next-area'>
-    <a class='left-prev' id="prev-link" href="Overview_VR_rigs.html" title="previous page">
+    <a class='left-prev' id="prev-link" href="DLCLiveunity.html" title="previous page">
         <i class="fas fa-angle-left"></i>
         <div class="prev-next-info">
             <p class="prev-next-subtitle">previous</p>
-            <p class="prev-next-title">Overview: VR games for rapid motor learning and adaptation</p>
+            <p class="prev-next-title">DLCLive + Unity! (Under Construction)</p>
         </div>
     </a>
     <a class='right-next' id="next-link" href="Tutorial_rig10.html" title="next page">
