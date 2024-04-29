@@ -12,8 +12,11 @@ parts:
 - caption: VR tasks tutorials
   chapters:
   - file: docs/Tutorial_VR_rigs
-  - file: docs/DLCLiveunity
+  - file: docs/Tutorial_water_restriction
+  - file: docs/Training_for_visuomotor_adaptation_tasks
   - file: docs/Tutorial_visuomotor_adaptation_tasks
+  - file: docs/Tutorial_entering_sessions_on_gui
+  - file: docs/DLCLiveunity
 - caption: Split-belt tutorials
   chapters:
   - file: docs/Tutorial_rig10

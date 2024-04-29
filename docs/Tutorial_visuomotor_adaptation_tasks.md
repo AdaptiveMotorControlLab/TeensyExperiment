@@ -13,11 +13,15 @@ The main `.exe` file is created through Unity 3D. Once created, it is not suppos
 
 ## Adjustable Parameters
 
-TODO: explain in details all parameters and how to adjust them depending on blocks.
+Table of parameters and what they are used for:
+- `write_video`: 0.0 by default. Not working atm. if 1.0, the video will be recorded and saved in the `video` folder.
+- ...
+
+
 
 ## Example tasks
 
-As described in [Overview VR Rigs](Overview_VR_rigs), launch the `teensyExperimentGUI`, connect wheels, choose your subject and select for instance the baseline task.
+As described in [Tutorial VR Rigs](Tutorial_VR_rigs), launch the `teensyExperimentGUI`, connect wheels, choose your subject and select for instance the baseline task.
 
 ### Baseline task
 

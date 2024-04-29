@@ -1,4 +1,4 @@
-# Overview: VR games for rapid motor learning and adaptation
+# Tutorial: VR Rigs for rapid motor learning and adaptation
 
 Guide written by Sebastien Hausmann, Thomas Sainsbury, Mackenzie Mathis.
 ![Front right corner](https://user-images.githubusercontent.com/37653619/186148160-fd4b2056-ed20-4db3-81b0-f93959952af1.png)
@@ -74,18 +74,34 @@ Open the each of these configs with a text editor and add the new mouse name und
 - Launch `teensytask` GUI which is a shortcut on the desktop screen.
 - Select configuration
 - Hit connect
-- Select subject, attempt, and save directory to match the camera gui parameters
+- Select subject, attempt, and the save directory to match the camera gui parameters (i.e., subject and attempt)
 - Select the motor adaptation task
 - Edit motor adaptation task parameters, if needed
-  - Defaults parameters for the different tasks remain usually unchanged, but can be changed in this editor (See ... for task specific details and adjustments)
-  - Save
+  - Defaults parameters for the different tasks remain usually unchanged, but can be changed in this editor (See [Tutorial visuomotor adaptation tasks](Tutorial_visuomotor_adaptation_tasks) for task specific details and adjustments)
+  - Press `Submit` to save changes
 
-### Wheels:
+#### Set up the Wheels and try them out:
+- Add one each on each side and plug the encoder shaft holder onto the encoder shaft.
+  - Tighten the screw on the encoder shaft holder with the screwdriver, horizontally from bellow the wheel, to secure it in place.
+  - Make sure both wheels are aligned by placing your finger on the mid point - closest point between each wheel - and spinning the wheel. Both wheels should feel aligned at all time. You can use a light level to make sure they are aligned, but finger sensitivity is usually enough/better.
+  - **VERY IMPORTANT FRICTION POINTS TO DOUBLE CHECK, duck down and listen carefully for any friction noise in the rig**
+    - Make sure the wheels shaft holder screws are not touching the wheel platform**. They should be slightly elevated to avoid any friction.
+    - Make sure the top surface of the wheels are not touching the monitor holders when spinning them.
+    - Last but not least, make sure the wheels are not touching the bottom of the headplate holder when spinning them.
 - Both wheel encoders are constantly read by the teensy and this information is sent to the PC.
 - Make sure the teensy is connected via USB and the code has been uploaded on it.
-- To make sure the wheel encoders and setup is fully operational, run a trial experiment without using a mouse for several seconds.
+  - If not, upload the code from the Arduino software (Launch Arduino software, open script `teensy_wheels` in wheels/teensy_wheels/, and upload script from Arduino software (CTRL+U or Sketch/Upload))
+- To make sure the wheel encoders and setup is fully operational, run a trial of one of the task (e.g., `mouse_track_baseline`) experiment without using a mouse for several seconds, if it crashes or does not run, check the teensy connection and the code uploaded on it.
 
-### Pump and water valve:
+#### Pump and water valve:
+```{warning}
+First day of water valve use:
+- Make sure the water valve is calibrated.
+- To do so, use an pipe and measure at least 3 water drop for each ms of pump time, using the ManualWater task.
+- Report the values and plot a regression line to check the linearity of the valve (See Pump calibration).
+```
+![PumpCalibration](images/PumpCalib.png)
+
 - Syringe must contain exactly 20ml of water before running experiment
 - Prime water manually
   - Place paper towel under end of water tube delivery system
@@ -93,24 +109,28 @@ Open the each of these configs with a text editor and add the new mouse name und
 
    ![MainGUI](https://user-images.githubusercontent.com/9136089/200037808-08e51911-a550-4898-a07e-7d53fe996851.png)
    ![ManualWaterGUI](https://user-images.githubusercontent.com/37653619/201334778-69af5317-533b-4e82-b28c-c8ce19580d51.png)
-
+  - ONLY FOR FLUSHING: Plug plunge into syringe and press `pump` button
   - Set pump time in ms in the GUI to 1000ms
-  - Deliver several pulses of water until there are no air bubbles within tube
+  - Deliver several (3-4) pulses of water until there are no air bubbles within tube
+  - Remove plunge from syringe
+  - Set pump time to 100ms and press `pump` button 1-2 times.
   - Refill to 20ml
   - Remove paper towel
 - Water spout may need adjustment between mice
   - Should be placed just under the tip of snout, far enough away that the mouse must do a full trajectory lick and well centered.
 
 ## Running an Experiment:
-- Once all the steps above are completed
-
-   - Collect mouse and place on one wheel:
-    - Guide mouse using both hands and turn wheel such that mouse faces the head-plate holder
-    - Gently hold both sides of the headplate and guide the mouse to the headplate holder
-   - Head-fix mice by tightening the screws on both sides
+- **Once and only once all the steps above are completed**
+   - Prepare the right task in the TeensyExperiment GUI, as described above. Assuming you have tested it and the game didn't crash, press Ready.
+   - I highly recommend preparing 2 screwdrivers with a screw pre-attached to each of them for the headfixing, one for each side of the headplate.
+   - Only then, collect mouse and place on one wheel:
+    - Guide mouse using both hands and turn wheel such that mouse faces the head-plate holder.
+    - Gently hold both sides of the headplate and guide the mouse to the headplate holder.
+   - Head-fix mice, See below for tips.
 
 `````{admonition} Tip to make head-fixing easy
 :class: tip
+- Prepare 2 screwdrivers with a screw pre-attached to each of them for the headfixing, one for each side of the headplate.
 - Hold down the left side of the headplate tightly on the screw-holder, using your index and thumb.
 - Screw the right side of the headplate first
 - Then screw down the left side
@@ -120,27 +140,49 @@ Open the each of these configs with a text editor and add the new mouse name und
 - Close rig doors
 
 - In the `Camera GUI`:
+  - Set up video (equivalent to `ready` in the TeensyExperiment GUI)
   - To record press `On` and frames will be collected automatically.
   - To stop the recording press `Off`
 ```{warning}
-IMPORTANT:
+VERY IMPORTANT:
 - Video should be started slightly before starting the game through the game GUI.
-- At the end of each session, **first stop recording** by clicking off, **then select save video** or delete video
+- At the end of each session, **first stop recording** by clicking off, **then select save video** or delete video if you need to restart by mistake.
 - Don't forget to **Save Video**, before closing the GUI or launching setting up a new video.
+- When the video recording starts, the `On` button will turn green.
 ```
 
 - In the `TeensyExperiment GUI`:
-  - click `start` (**after** having started to record the video)
-  - At the end of a session, click `stop` then `save` task data.
+  - Assuming you already prepared the task, the mouse is head-fixed, and you pressed `ready`:
+    - click `start` (**after** having started to record the video)
+    - At the end of a session, click `stop` -**before having stopped the video**- then `save` task data.
 
-### Troubleshoot and Issues:
+### Troubleshoot and common Issues:
+**Teensy issues**:
 - If the "connect" step fails:
   - often due to the teensy not recognizing the wheels being connected. One way to solve it could be to re-upload the teensy arduino script.
+    - To do so, launch Arduino software, open script `teensy_wheels` in wheels/teensy_wheels/, and upload script from Arduino software (CTRL+U or Sketch/Upload)
+    - Then try to connect again and run a task without a mouse to check if the wheels are being read / the water pump is working.
   - could be due to the port number that has changed. Change this in the config file, make sure it's the same COM port than on arduino.
-- Monitor issues:
-  - Monitors have to be placed in a specific order to match the UNITY 3D camera configuration displaying images on the monitors.
+**Monitor issues**:
+- Monitors have to be placed in a specific order to match the UNITY 3D camera configuration displaying images on the monitors.
+  - If the game is not displayed in the correct monitors, there are 2 solutions:
+    - Quick (and dirty solution, which I don't recommend, and haven't tested) Change the monitor layout physically to match the software configuration.
+    - You need to re-build the game in Unity3D and change the camera configuration to match the monitor layout.
+      - Each camera in Unity3D is linked to a monitor, on the camera game object, you can specify which `Display`it should send the image to.
+      - As a rule of thumb: 
+        - If you have 1 principal monitor and the 3 mini monitors, the `target Display` order in Unity3D should be: RightCamera: 2, CenterCamera: 3, LeftCamera: 4
+        - If you have 2 principal monitor and the 3 mini monitors, the `target Display` order in Unity3D should be: RightCamera: 3, CenterCamera: 4, LeftCamera: 5
+      - Note: If you were to have to change this, you'll have to make sure the `target Display` in all Unity3D cameraS are correctly set (noiseCam and others etc).
+
+![TargetDisplay](images/TargetDisplay.png)
   - If monitors show **No Signal**, your GPU might have crashed.
     - Launch drivers in search bar
-    - Check if GPU is disconnected, right click, uninstall completely
+    - Check if GPU is disconnected, right click, uninstall completely, don't worry this won't delete the drivers, it will get reinstalled automatically after the next steps.
     - Scan for new hardware
     - Wait, Windows will automatically reinstall it once it is detected again, can take 15min or more.
+- If the wheels are not spinning correctly, or you hear some friction noise:
+  - Check the wheels are aligned and not touching any part of the rig, namely:
+    - Make sure the wheels shaft holder screws are not touching the wheel platform.
+    - Make sure the top surface of the wheels are not touching the monitor holders when spinning them.
+    - Make sure the wheels are not touching the bottom of the headplate holder when spinning them.
+
