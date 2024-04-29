@@ -1,9 +1,10 @@
-# Tutorial: VR Rigs for rapid motor learning and adaptation
+# Tutorial: VR Rigs for entering sessions on GUI
 
 Guide written by Sebastien Hausmann
 
 ## Introduction
 In this guide, we will explain how to enter newly acquired sessions from the rig, to datajoint, through a GUI. This guide is intended for users who are already familiar with the rig and the tasks. If you are not familiar with the rig, please refer to the [rig setup guide](Tutorial_rig_setup) and the [task setup guide](Tutorial_rapid_motor_learning_and_adaptation_tasks).
+Moreover, this is directly related to our use of DataJoint for data storage and management. If you are not familiar with DataJoint, please refer to the [DataJoint documentation](https://docs.datajoint.io/).
 
 `````{admonition} Note
 :class: tip

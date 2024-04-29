@@ -2,7 +2,7 @@
 Guide written by Sebastien Hausmann
 
 ## Introduction
-In this guide, we will explain how to train mice on the rig for visuomotor adaptation tasks. This guide is intended for users who are already familiar with the rig and the tasks. If you are not familiar with the rig, please refer to the [rig setup guide](Tutorial_rig_setup) and the [task setup guide](Tutorial_visuomotor_adaptation_tasks).
+In this guide, we will explain how to train mice on the rig for visuomotor adaptation tasks. This guide is intended for users who are already familiar with the rig and the tasks. If you are not familiar with the rig, please refer to the [rig setup guide](Tutorial_VR_rigs) and the [task setup guide](Tutorial_visuomotor_adaptation_tasks).
 
 ## Training mice on the rig
 ### 1. Pre-training - Habituation

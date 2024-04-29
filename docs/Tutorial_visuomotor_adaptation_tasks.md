@@ -13,11 +13,8 @@ The main `.exe` file is created through Unity 3D. Once created, it is not suppos
 
 ## Adjustable Parameters
 
-Table of parameters and what they are used for:
-- `write_video`: 0.0 by default. Not working atm. if 1.0, the video will be recorded and saved in the `video` folder.
-- ...
-
-
+Most of the mouse_track task parameters can be adjusted. See below under section [Other tasks and parameters](#other-tasks-and-parameters) for more details. They will directly overwrite the default parameters set in the teensy config files.
+However, if one wants to create a new config with pre-sets of these variables, this can also be done. More on this in the [task creation guide](Tutorial_VR_rigs_task_creation).
 
 ## Example tasks
 
@@ -26,8 +23,10 @@ As described in [Tutorial VR Rigs](Tutorial_VR_rigs), launch the `teensyExperime
 ### Baseline task
 
 **Parameters**
-```{image} https://user-images.githubusercontent.com/37653619/201386444-0f2ab7e9-ebf7-4ca9-a908-f340376a0232.png
-:width: 400px
+- In the teensyExperiment GUI, once the task is selected, press `Edit Task` to adjust the parameters.
+
+```{image} images/GUI/Teensy_gui_taskParams.png
+:width: 1000px
 :align: center
 ```
 
@@ -54,6 +53,16 @@ float left_activity = Mathf.Max(v_adjust*(1-velocityBias)*vectorAction[0], 0.0f)
 float right_activity = Mathf.Max(v_adjust*(1+velocityBias)*vectorAction[1], 0.0f);
 ```
 , with `v_adjust` generally = 1 and vectorAction[0] and [1] being the velocity read from the the wheel encoders, sent to Unity. In this example, the perturbation block (2nd block out of 3) is set to a negative `bias` of -0.23.
+
+```{admonition} WARNING: Other parameters to adjust
+:class: warning
+- Other parameters have to be properly adjusted as this works on an "epoch" basis. Namely, the `epochs`, `epoch_labels` and `target_dist` have to be set to the correct values for each block.
+- For instance for 75 baseline trials, followed by 100 perturbation trials and 75 washout trials: 
+    - `epochs` = 75,100,75, 
+    - `epoch_labels` = baseline,perturbation,washout
+    - `target_dist` = 7.0,7.0,7.0
+```
+
 ### Task 2: Explicit Adaptation
 
 The explicit task was designed to induce an explict shift of the target in the visual field of view of the mouse. As the target on the platform the mice were trained on is chosen to be spawning on the entire width of the platform, 2 options were available in order to "displace the target in the field of view of the mouse"
@@ -223,8 +232,9 @@ During the perturbation block, the platform length is for instance divided by a 
             self.opto_off()
     ```
 
-    - `opto_ON`: Activate the option that the TTL can be sent out of the pin. Default: 0.0, inactive
-    - `opto_trial`: Choose what "epochs" or "blocks" you want your stimulation trials. E.g., `epoch_labels` = aseline, perturbation_OPTO, perturbation, washout will result in `opto_trial` = 0,1,0,0
+    - `opto_ON`: Activate the option that the TTL can be sent out of the pin. Default: 0.0, inactive. Any of the following parameters will not take effect if this is not set to 1.0, this is a safety measure.
+    - `opto_trial`: Choose what "epochs" or "blocks" you want your stimulation trials. E.g., `epoch_labels` = baseline,perturbation_OPTO,perturbation,washout must be entered as `opto_trial` = 0,1,0,0
+        - This will ensure that opto is only active during the first perturbation block, for instance.
     - `opto_stim_width`: How long the opto should be ON. The duration of the stimulation. If the stimulation is based on distance on the platform, independently of the mouse's movement, set it to a high number. Default: 32766 (max integer)
     - `opto_freq`: Frequency of the pulses. Default: 50Hz
     - `opto_pulse_dur`: Duration of each pulse. Default: 5ms

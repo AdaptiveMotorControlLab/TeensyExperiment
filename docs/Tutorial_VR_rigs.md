@@ -33,7 +33,7 @@ Guide written by Sebastien Hausmann, Thomas Sainsbury, Mackenzie Mathis.
   - launch Arduino software
   - Open script `teensy_wheels` in wheels/teensy_wheels/
   - Upload script from Arduino software (CTRL+U or Sketch/Upload)
-- launch `CameraGUI.bat` file on Desktop
+- launch `CameraGUI.bat` file on Desktop and choose the amount of cameras you are using, should be 2.
 - Initialize first and second camera: Wheels Under and Wheels Side
 - Set camera exposure
    - Amount of time camera shutter stays open
@@ -41,6 +41,10 @@ Guide written by Sebastien Hausmann, Thomas Sainsbury, Mackenzie Mathis.
    - 1/(camera frame rate) defines the maximum exposure value; for capturing 100 frame rate video, exposure can be no greater than 1/100 seconds or 0.01
    - Adjusting Infrared camera in rig can adjust how much light camera is able to pick up without changing exposure. Keep this consistent between tracking sessions for DeepLabCut.
    - Use real experimental conditions; i.e., Rig doors are shut and room lights are on red-mode or off.
+```{image} images/GUI/CameraControl_gui_config.png
+:width: 400px
+:align: Center
+```
 - Plug in monitors from triple USB plug (multi USB hubs).
   - If the monitors show "no signal"; see troubleshooting
 - Launch `teensyexpGUI` on Desktop
@@ -50,8 +54,9 @@ Guide written by Sebastien Hausmann, Thomas Sainsbury, Mackenzie Mathis.
 The Camera control config can be found at ` "C:\Users\Windows\Documents\Camera_Control\camera_details.json" `
 
 Teensy experiments config can be found at  ` "C:\Users\Windows\Documents\teensyexp\cfg\a_wheels_wbreaks.json" `
+For teensy experiments, subjects can also be directly added or removed from the main Gui interface by writing the name of the subject and clicking on `Add Subject` or `Remove Subject` respectively.
 
-Open the each of these configs with a text editor and add the new mouse name under the "subjects" key.
+Open the file for each of these configs with a text editor and add the new mouse name under the "subjects" key.
 `````
 
 `````{admonition} Launching the Camera_Control software:
@@ -64,20 +69,29 @@ Open the each of these configs with a text editor and add the new mouse name und
   - 1/(camera frame rate) defines the maximum exposure value; for capturing 100 frame rate video, exposure can be no greater than 1/100 seconds or 0.01
   - The amount of light that reaches the camera sensor can also be adjusted on the camera lens without changing the cameras exposure. To keep this consistent between sessions it is best not to adust this.
  - Select subject, attempt, frame rate, and output directory
- - Click `set up video`
+ - Don't forget to Click `Set Up Video`
 `````
 ### Launching the `Experiment GUI`:
 
 <img src="https://user-images.githubusercontent.com/9136089/200037565-9befaaee-125c-46ae-90f0-cfac7cbfebc6.png"  width="300">
 
 #### ATTENTION: the following steps must be done in order:
+This part assumes you have already set up the Teensy-Rig config file located in Documents/teensyexp/cfg/meso_wheels_wbreaks.json or a similar file.
 - Launch `teensytask` GUI which is a shortcut on the desktop screen.
 - Select configuration
-- Hit connect
+```{image} images/GUI/Teensy_gui_config.png
+:width: 400px
+:align: Center
+```
+- **Hit connect**
+```{image} images/GUI/Teensy_gui_connect.png
+:width: 400px
+:align: Center
+```
 - Select subject, attempt, and the save directory to match the camera gui parameters (i.e., subject and attempt)
 - Select the motor adaptation task
 - Edit motor adaptation task parameters, if needed
-  - Defaults parameters for the different tasks remain usually unchanged, but can be changed in this editor (See [Tutorial visuomotor adaptation tasks](Tutorial_visuomotor_adaptation_tasks) for task specific details and adjustments)
+  - Defaults parameters for the different tasks remain usually unchanged, but can be changed in this editor (See [Tutorial visuomotor adaptation tasks](Tutorial_visuomotor_adaptation_tasks.html#baseline-task) for task specific details and adjustments)
   - Press `Submit` to save changes
 
 #### Set up the Wheels and try them out:
@@ -140,22 +154,36 @@ First day of water valve use:
 - Close rig doors
 
 - In the `Camera GUI`:
-  - Set up video (equivalent to `ready` in the TeensyExperiment GUI)
-  - To record press `On` and frames will be collected automatically.
-  - To stop the recording press `Off`
-```{warning}
-VERY IMPORTANT:
+  - Click on `Set Up Video` (equivalent to `ready` in the TeensyExperiment GUI). You should see the name of your mouse appear along with the date of today and the attempt number in the format `nnnnnnn_yyyy_mm_dd_aa`.
+```{image} images/GUI/CameraControl_gui_SetUpVideo.png
+:width: 300px
+:align: Center
+```
+  - To record press `On` and frames will be collected automatically. *Notice that the `On` button will turn green and the `Off` button will turn from red to clickable.*
+```{image} images/GUI/CameraControl_gui_RecordVideo.png
+:width: 300px
+:align: Center
+```
+  - To stop the recording press `Off`. *Notice, the `Off` button will turn red and the `On` button will turn from green to clickable.*
+  - To save the video, press `Save Video`, you should get a confirmation when the saving has been done that should look like this if successful:
+
+```{image} images/GUI/CameraControl_gui_Saveconfirmation.png
+:width: 300px
+:align: Center
+```
+```{warning} 
+**VERY IMPORTANT**
 - Video should be started slightly before starting the game through the game GUI.
 - At the end of each session, **first stop recording** by clicking off, **then select save video** or delete video if you need to restart by mistake.
 - Don't forget to **Save Video**, before closing the GUI or launching setting up a new video.
 - When the video recording starts, the `On` button will turn green.
 ```
 
-- In the `TeensyExperiment GUI`:
-  - Assuming you already prepared the task, the mouse is head-fixed, and you pressed `ready`:
-    - click `start` (**after** having started to record the video)
-    - At the end of a session, click `stop` -**before having stopped the video**- then `save` task data.
-
+`````{admonition} Failed your first saving attempt before the session started and want to save a new video?
+:class: tip
+- In case you recorded a video by accident or to try and you don't want to save it, you can delete it by clicking on the `Delete Video` button instead of the `Save Video` button, after stopping the recording.
+- Make sure to press `Set Up Video` again before starting a new recording.
+`````
 ### Troubleshoot and common Issues:
 **Teensy issues**:
 - If the "connect" step fails:
