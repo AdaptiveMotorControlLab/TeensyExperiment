@@ -142,7 +142,7 @@ Here the way the `opto_trial` is set, this allows for a differential stimulation
 :class: tip
 It is critical that you test the optogenetic stimulation before starting the experiment. This can be done by setting the following parameters and running the task. You can simply put for `epochs` = 1,1,1,1. This way you can, by hand, run one baseline trial. Then one perturbation trial and observe the laser turning on at the tip of the fibers. Another perturbation trial should yield the same, and finally the washout shouldn't have the light on. This step is really important to ensure 1) that the laser works and 2) that the game doesn't crash because some parameter was not set properly. If this happens after 75 trials, this can be a real issue, that's why it's safer to test beforehand.
 ```
-##### Implicit adaptation with optogenetic stimulation from T1 to the end of the trial, 10s max and for the entire perturbation block
+##### **Implicit adaptation with optogenetic stimulation from T1 to the end of the trial, 10s max and for the entire perturbation block**
 - Select the `mouse_track_tunnel_meso_baseline` task in the Teensy GUI.
 - Click on `Edit Task` and add the following parameters:
     - `epochs` = 75,50,50,75
@@ -153,8 +153,11 @@ It is critical that you test the optogenetic stimulation before starting the exp
     - `opto_stim_width` = 10000
     - `opto_freq` = 50
     - `opto_pulse_dur` = 5
-
-##### Length adaptation with optogenetic stimulation from T1 to the end of the trial, 10s max and for the entire perturbation block
+```{image} images/GUI/Teensy_gui_ImpOptoVariables.png
+:width: 600px
+:align: center
+```
+##### **Length adaptation with optogenetic stimulation from T1 to the end of the trial, 10s max and for the entire perturbation block**
 - Select the `mouse_track_tunnel_meso_baseline` task in the Teensy GUI.
 - Click on `Edit Task` and add the following parameters:
     - `epochs` = 75,50,50,75
@@ -165,6 +168,10 @@ It is critical that you test the optogenetic stimulation before starting the exp
     - `opto_stim_width` = 10000
     - `opto_freq` = 50
     - `opto_pulse_dur` = 5
+```{image} images/GUI/Teensy_gui_LenOptoVariables.png
+:width: 600px
+:align: center
+```
 
 ### Other tasks and parameters:
 
