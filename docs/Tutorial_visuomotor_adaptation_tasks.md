@@ -104,6 +104,68 @@ The parameter `target_dist` sets the total length of the platform by its distanc
 
 During the perturbation block, the platform length is for instance divided by a factor of 2. The entire perturbation session will therefore show a target that is either closer or farther away depending on the experimenter's choice. The mice will have to adapt their gait to slow down quicker or walk farther.
 
+### Run a session with Optogenetics
+```{admonition} Note
+:class: tip
+It is assumed that you know how to train mice on the rig, and that if you planned to run optogenetic stimulation, you have already trained the mice with the masking light turned on during their training. This masking light will also need to be turned on as soon as the task starts.
+```
+The optogenetics extension can be used in any of the tasks. The optogenetics extension is a TTL signal that can be sent out of the Teensy to trigger an optogenetic stimulation. The parameters for the optogenetics extension can be set in the task script directly (see at section [Optogenetics extension](#optogenetics-extension)). Or it can be added as a parameter in the Teensy GUI with the right config files.
+
+#### Setting it in the Teensy GUI
+```{admonition} WARNING: Before any use of the laser
+:class: warning
+- Make sure you have the lightmeter set up and charged.
+- In the back of the laser, remove the TTL plug to enable the laser to be shine light regardless of the TTL signal (for testing purposes).
+- Turn on the Laser by pressing the button on the laser power supply.
+    - Wait at least 10-15min for it to heat up, ideally turn it on as soon as you arrive in the room while you prepare the rest.
+- Tightly and carefully plug a pre-polished fiber into one of both output ends of the laser.
+- Turn on the key on the laser to open up the laser shutter.
+- Put the fiber above the lightmeter and turn the power dial to reach the expected power in mW. For fiber experiments we usually use 6-7mW, for transparent skull experiments we use 10-12mW.
+- Once the power is set, turn off the key on the laser to close the shutter and **plug back the TTL plug on the back**.
+```
+- In the Teensy GUI, select the main task you want to run.
+- Click on `Edit Task` and add the following parameters; in this example we will run 75 baseline trials, 50 perturbation trials with optogenetic stimulation followed by 50 without optoptogenetic stimulation and 75 washout trials without optogenetic stimulation, NOTICE THIS CORRESPONDS TO 4 blocks. In our experiment, we have the laser pulse going for at most 10s, therefore, opto_stim_width is set to 10000ms.
+    - `epochs` = 75,50,50,75
+    - `epoch_labels` = baseline,perturbation,perturbation,washout
+    - `opto_ON` = 1.0
+    - `opto_trial` = 0.0,1,0,1.0,0.0
+    - `opto_stim_width` = 10000
+    - `opto_freq` = 50
+    - `opto_pulse_dur` = 5
+```{admonition} WARNING: 4 blocks
+:class: warning
+Here the way the `opto_trial` is set, this allows for a differential stimulation between the 2 perturbation blocks. The first perturbation block can both have the optogenetic stimulation, or either one of them can have stimulation. This can be adjusted to your needs. **BUT** this also implies that you need to set other important parameters in 4 blocks as well, such as (if used), `epochs`, `epoch_labels`, `target_dist`, `bias`, `start_rot`.
+```
+
+#### Example of the optogenetic stimulation tasks:
+```{admonition} Note for best practice
+:class: tip
+It is critical that you test the optogenetic stimulation before starting the experiment. This can be done by setting the following parameters and running the task. You can simply put for `epochs` = 1,1,1,1. This way you can, by hand, run one baseline trial. Then one perturbation trial and observe the laser turning on at the tip of the fibers. Another perturbation trial should yield the same, and finally the washout shouldn't have the light on. This step is really important to ensure 1) that the laser works and 2) that the game doesn't crash because some parameter was not set properly. If this happens after 75 trials, this can be a real issue, that's why it's safer to test beforehand.
+```
+##### Implicit adaptation with optogenetic stimulation from T1 to the end of the trial, 10s max and for the entire perturbation block
+- Select the `mouse_track_tunnel_meso_baseline` task in the Teensy GUI.
+- Click on `Edit Task` and add the following parameters:
+    - `epochs` = 75,50,50,75
+    - `epoch_labels` = baseline,perturbation,perturbation,washout
+    - `bias` = 0.0,-0.2301,-0.2301,0.0
+    - `opto_ON` = 1.0
+    - `opto_trial` = 0.0,1,0,1.0,0.0
+    - `opto_stim_width` = 10000
+    - `opto_freq` = 50
+    - `opto_pulse_dur` = 5
+
+##### Length adaptation with optogenetic stimulation from T1 to the end of the trial, 10s max and for the entire perturbation block
+- Select the `mouse_track_tunnel_meso_baseline` task in the Teensy GUI.
+- Click on `Edit Task` and add the following parameters:
+    - `epochs` = 75,50,50,75
+    - `epoch_labels` = baseline,perturbation,perturbation,washout
+    - `target_dist` = 7.0,3.5,3.5,7.0
+    - `opto_ON` = 1.0
+    - `opto_trial` = 0.0,1,0,1.0,0.0
+    - `opto_stim_width` = 10000
+    - `opto_freq` = 50
+    - `opto_pulse_dur` = 5
+
 ### Other tasks and parameters:
 
 - `camera_fov`: default 30.0. This is pre-parameterised for the triple monitor system and enables optimal displaying of the 3 cameras from Unity game onto the 3 mini monitors. Experimenters that want to change this value should first experiment in Unity editor.
