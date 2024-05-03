@@ -20,12 +20,31 @@ However, if one wants to create a new config with pre-sets of these variables, t
 
 As described in [Tutorial VR Rigs](Tutorial_VR_rigs), launch the `teensyExperimentGUI`, connect wheels, choose your subject and select for instance the baseline task.
 
+### Training task
+- In the teensyExperiment GUI, once the task is selected, press `Edit Task` to adjust the parameters. A training task should have the follwing parameters set:
+    - `session_label`= shrt_trn_T1_pITI600
+    - `epochs` = 250
+    - `epoch_labels` = training
+    - `target_dist` = 1.0
+    - `reward` = 90
+
+Each day, the **target_dist** parameter needs to be incremented by 1.0, until the mouse reaches the target distance of 7.0. **PLEASE ALSO INCREMENT IT IN THE SESSION_LABEL**, for instance target_dist 2 will have a session label `srt_trn_T2_pITI600`. This makes it easier ot track in the database.
+The reward and more details can be adjusted following this table [Training_for_visuomotor_adaptation_tasks](Training_for_visuomotor_adaptation_tasks.html#day-4-day7-training-to-the-task-target-distance-3-7-40-60-minutes-per-mouse).
+```{image} images/GUI/Teensy_gui_training.png
+:width: 1000px
+:align: center
+```
 ### Baseline task
 
 **Parameters**
-- In the teensyExperiment GUI, once the task is selected, press `Edit Task` to adjust the parameters.
+- In the teensyExperiment GUI, once the task is selected, press `Edit Task` to adjust the parameters. A baseline task should have the follwing parameters set:
+    - `session_label`= MT_baseline
+    - `epochs` = 250
+    - `epoch_labels` = baseline
+    - `target_dist` = 7.0
+    - `reward` = 70
 
-```{image} images/GUI/Teensy_gui_taskParams.png
+```{image} images/GUI/Teensy_gui_baseline.png
 :width: 1000px
 :align: center
 ```
@@ -39,7 +58,7 @@ This task was designed to induce a sensory prediction error (SPE) by changing th
 :align: center
 ```
 
-The bias induced can be adjusted in the paremeter `bias`:
+The bias induced can be adjusted in the paremeter `bias` 0.0,-0.2301,0.0:
 ```{image} https://user-images.githubusercontent.com/37653619/201902493-c8612b2e-06dc-48ac-88c3-f0a2ce115120.png
 :width: 400px
 :align: center
