@@ -126,9 +126,10 @@ During the perturbation block, the platform length is for instance divided by a 
 ### Run a session with Optogenetics
 ```{admonition} Note
 :class: tip
-It is assumed that you know how to train mice on the rig, and that if you planned to run optogenetic stimulation, you have already trained the mice with the masking light turned on during their training. This masking light will also need to be turned on as soon as the task starts.
+- It is assumed that you know how to train mice on the rig, and that if you planned to run optogenetic stimulation, you have already trained the mice with the masking light turned on during their training. This masking light will also need to be turned on as soon as the task starts.
+- If you never ran optogenetics before, please refer to the [Optogenetics setup guide](Tutorial_VR_optogenetics).
 ```
-The optogenetics extension can be used in any of the tasks. The optogenetics extension is a TTL signal that can be sent out of the Teensy to trigger an optogenetic stimulation. The parameters for the optogenetics extension can be set in the task script directly (see at section [Optogenetics extension](#optogenetics-extension)). Or it can be added as a parameter in the Teensy GUI with the right config files.
+The optogenetics extension can be used in any of the tasks. The optogenetics extension is a TTL signal that can be sent out of the Teensy to trigger an optogenetic stimulation. The parameters for the optogenetics extension can be set in the task script directly (see at section [Optogenetics setup guide - writing your own optogenetic stimulation protocol](Tutorial_VR_optogenetics.html#writing-your-own-optogenetic-stimulation-protocol). Or it can be added as a parameter in the Teensy GUI with the right/pre-made config files.
 
 #### Setting it in the Teensy GUI
 ```{admonition} WARNING: Before any use of the laser

@@ -16,6 +16,7 @@ parts:
   - file: docs/Tutorial_visuomotor_adaptation_tasks
   - file: docs/Tutorial_entering_sessions_on_gui
   - file: docs/Tutorial_water_restriction
+  - file: docs/Tutorial_VR_optogenetics
   - file: docs/DLCLiveunity
 - caption: Split-belt tutorials
   chapters:
