@@ -3,6 +3,8 @@
 ## Introduction
 
 This tutorial will guide you through the process of setting up an optogenetics experiment on the VR rig. The tutorial will cover the following steps:
+- [Material](#material)
+- [Making fibers](#making-fibers)
 - [Setting up the optogenetics hardware](#setting-up-the-optogenetics-hardware)
 - [Setting up the optogenetics software](#setting-up-the-optogenetics-software)
 - [Running an optogenetics experiment](#running-an-optogenetics-experiment)
@@ -14,6 +16,65 @@ This tutorial will guide you through the process of setting up an optogenetics e
 - (Depending on your wavelength/opsin) [Laser](https://optoengine.com/products/bench-top-lasers/red-lasers.html?highlight=WyJtcmwtaWlpLTYzM2wiXQ%25253D%25253D) (635nm, 100mW), Catalog: MRL-III-635L 
 - (Dual) [Splitter branching fiber-optic Patch cords](https://neuro.doriclenses.com/collections/branching-fiber-optic-patchcords/products/splitter-branching-fiber-optic-patch-cords?productoption%255BConnector%2520A%255D=FCM&productoption%255BConnector%2520B%255D=ZF1.25&productoption%255BFiber-optic%2520Material%2520%253A%255D=Silica%2520%252F%2520Silica&productoption%255BFiber-optic%2520Type%2520%253A%255D=200%2520%25C2%25B5m%2520-%2520NA0.37&productoption%255BNumber%2520of%2520Output%2520Fibers%255D=2&productoption%255BProtection%2520Jacket%2520%253A%255D=900) (200um core, 0.39NA, 2m length), Catalog: SBP(2)_200/220/900-0.37_2m_FCM-2xZF1.25
 - [Fiber coupler](https://www.cnilaser.com/Fiber-Coupler.htm), Catalog: cf-2-11 ()
+
+## Making fibers
+### Option 1:
+**You are using the patch cords with the fiber holder and don't need to make any fibers attached at the tip of the patch cords.**
+
+In this case, there's nothing to do regarding the fibers. You can directly attach the patch cords to the fiber holder and align the fibers with the mouse's head.
+
+| Pros | Cons |
+| --- | --- |
+| Easy to use | You need to be able to go very close to the mouse's head to align the fibers with bregma. |
+### Option 2:
+**You are using the patch cords linked to a ferrule and fiber extension that you'll place in the fiber holder**
+
+| Pros| Cons|
+| --- | --- |
+| No risk to damage the patch cord | Need to make the fibers|
+| Can be placed further away from the mouse's head| Need to be careful to not damage the fibers|
+| | The longer the fiber, the more room for error in the alignment|
+
+Make fibers:
+Follow the same steps as in Option 3. Except that the fibers will have to have a certain length of 8-9mm coming out of the ferrules.
+
+**Steps**:
+- Cut fiber
+    - Fiber glass length out of ferrule:~9mm
+- Use epoxy to put fiber in ferrule
+- Polish fiber using aluminium tool and sand paper ([See Thorlabs protocol](https://www.thorlabs.com/drawings/d676c86e8cb48d1d-14B1578A-D23F-6976-7F73781924B59631/FN96A-Manual.pdf))
+- Investigate fiber using [fiber microscope](https://www.thorlabs.com/thorproduct.cfm?partnumber=FS201)
+- Place fiber+ferrule inside aluminium box slot containing a ferrule holder.
+```{image} images/Opto/Opto_fibers_length.jpg
+:width: 300px
+:align: Center
+```
+- Place some Loctite 603 around the ferrule on the ferrule custom alumnium holder. A tiny bit is enough. Leave for a few hours.
+- Fiber should be usable when plugged into laser sleeve.
+```{image} images/Opto/Opto_fibersExtGlued.jpg
+:width: 300px
+:align: Center
+```
+```{image} images/Opto/Opto_fibersExtPatch.jpg
+:width: 300px
+:align: Center
+```
+```{image} images/Opto/Opto_fibersExtHolder.jpg
+:width: 300px
+:align: Center
+```
+### Option 3:
+**You are using the patch cords with the fibers polished, attached to a ferrule and implanted in the brain.**
+| Pros | Cons |
+| --- | --- |
+| No risk to damage the patch cord | Need to make the fibers |
+| No need of any alignement, everything is done in the surgery | Need to be careful not to damage the fibers when plugging/unplugging patch cords |
+|| Need to polish lots of fibers |
+|| Less flexibility over the brain region of interest |
+
+**Steps**:
+- Fibers are made following [Thorlabs protocol](https://www.thorlabs.com/drawings/d676c86e8cb48d1d-14B1578A-D23F-6976-7F73781924B59631/FN96A-Manual.pdf).
+- Then, assuming they were implanted during the surgery, they are ready to be used.
 
 ## Setting up the optogenetics hardware
 Regardless on option 1 (surface stim) or option 2 (ferrule stim) discussed in the following section, setting up the optogenetics hardware involves the following steps:
@@ -38,7 +99,7 @@ In case you plan on using this option, you have mice ready with either transpare
 
 `````{admonition} Important things to consider before going any further
 :class: tip
-- You will need the app "WIFI Check" to connect to the endoscopic camera to visualize the fiber placement and bregma alignment.
+- You will need the app "WIFI Check" ([Google play store](https://play.google.com/store/apps/details?id=com.joyhonest.wifi_check&hl=en_US), [Appstore](https://apps.apple.com/fr/app/wifi-check/id1446825275)) to connect to the endoscopic camera to visualize the fiber placement and bregma alignment.
 - You can connect to this camera by connecting to the WIFI network of the camera module. Turn on the room light for better visualization.
 - A side camera is also required for the experiment to visualize the fiber placement above the skull. Turn on this camera and use the IR light to visualize the fiber placement. Remove the IR light after placement is done, before starting the session.
 `````
