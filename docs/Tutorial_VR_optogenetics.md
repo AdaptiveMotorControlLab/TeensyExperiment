@@ -35,11 +35,15 @@ Regardless on option 1 (surface stim) or option 2 (ferrule stim) discussed in th
 
 ### Option 1: Using optogenetics extension with fiber holder (transparent or crystal skull)
 In case you plan on using this option, you have mice ready with either transparent skull preparations or crystal skull preparations. The fiber holder will be placed and moved around above the skull in order to align it with bregma. Custom fiber holders can be made in order to have the fibers aligned over the target regions. Once the alignement with bregma is done, the fibers are assumed to be over the region of interest.
-You will need the app "WIFI Check" to connect to the endoscopic camera to visualize the fiber placement and bregma alignment.
-You can connect to this camera by connecting to the WIFI network of the camera module. Turn on the room light for better visualization.
-A side camera is also required for the experiment to visualize the fiber placement above the skull. Turn on this camera and use the IR light to visualize the fiber placement. Remove the IR light after placement is done, before starting the session.
 
-Steps:
+`````{admonition} Important things to consider before going any further
+:class: tip
+- You will need the app "WIFI Check" to connect to the endoscopic camera to visualize the fiber placement and bregma alignment.
+- You can connect to this camera by connecting to the WIFI network of the camera module. Turn on the room light for better visualization.
+- A side camera is also required for the experiment to visualize the fiber placement above the skull. Turn on this camera and use the IR light to visualize the fiber placement. Remove the IR light after placement is done, before starting the session.
+`````
+
+**Steps**:
 - Turn on the laser power and laser switch (1h before experiment).
     - Check the light intensity without the TTL cable connected (Pink knob on figure), using the light meter, set on the right wavelength.
     - When done, connect the TTL cable to the laser power (Red circles on figure).
@@ -96,7 +100,7 @@ To do so, you can change the epochs in the task to have only 1 baseline trial (n
 ### Option 2: Using optogenetics with patch cable fiber and ferrule implanted in the brain
 In case you plan on using this option, you have mice ready with ferrules implanted in the brain. The patch cable fiber will be connected to the ferrule via a sleeve that connects both the patch cords and the ferrules.
 
-Steps:
+**Steps**:
 - Turn on the laser power and laser switch (1h before experiment).
     - Check the light intensity without the TTL cable connected, using the light meter, set on the right wavelength.
     - When done, connect the TTL cable to the laser power.
