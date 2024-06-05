@@ -65,7 +65,15 @@ Steps:
 :width: 300px
 :align: Center
 ```
+```{image} images/Opto/Opto_BregmaAlignement.PNG
+:width: 500px
+:align: Center
+```
 - Finally, lower the fiber holder to the skull until touching the skull, visualise the fiber placement with the side camera, and unplug the IR light when done.
+```{image} images/Opto/Opto_FiberTouchdown.png
+:width: 500px
+:align: Center
+```
 - Screw the left screw using the custom 3D printed mask to protect the mouse from the laser light.
 - Turn off the room light.
 - Start the experiment.
