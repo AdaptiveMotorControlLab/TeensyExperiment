@@ -186,11 +186,17 @@ First day of water valve use:
 `````
 ### Troubleshoot and common Issues:
 **Teensy issues**:
-- If the "connect" step fails:
-  - often due to the teensy not recognizing the wheels being connected. One way to solve it could be to re-upload the teensy arduino script.
-    - To do so, launch Arduino software, open script `teensy_wheels` in wheels/teensy_wheels/, and upload script from Arduino software (CTRL+U or Sketch/Upload)
-    - Then try to connect again and run a task without a mouse to check if the wheels are being read / the water pump is working.
+- If the "connect" step fails or if the game doesn't launch:
+  - Check the terminal output, it should be written something about "LeftWheel or RightWheel" not existing, this means that the teensy is not connected and needs to be re-uploaded.
+  - One way to solve it could be to re-upload the teensy arduino script.
+    - To do so, close all teensy related software.
+    - launch Arduino software, open script `teensy_wheels` in wheels/teensy_wheels/ or whichever config file you uploaded in the first place.
+    - Make sure that the teensy 3.2/3.1 or 4.0 (or whichever you are using) is connected under `Tools/Port`. 
+    - Make sure the corrected Board is selected under `Tools/Boards`.
+    - Upload script from Arduino software (CTRL+U or Sketch/Upload)
+    - Then launch the teensy gui and try to `connect` again and run a task without a mouse to check if the wheels are being read / the water pump is working.
   - could be due to the port number that has changed. Change this in the config file, make sure it's the same COM port than on arduino.
+
 **Monitor issues**:
 - Monitors have to be placed in a specific order to match the UNITY 3D camera configuration displaying images on the monitors.
   - If the game is not displayed in the correct monitors, there are 2 solutions:
