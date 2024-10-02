@@ -1,0 +1,728 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Tutorial: VR Rigs for entering sessions on GUI &#8212; TeensyExperiment</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=5b4479735964841361fd" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=5b4479735964841361fd" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=5b4479735964841361fd" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
+  <script src="../_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/Tutorial_entering_sessions_on_gui';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Tutorial: Water restriction to prepare mice for VR rig" href="Tutorial_water_restriction.html" />
+    <link rel="prev" title="VR-tasks for visuomotor adaptation" href="Tutorial_visuomotor_adaptation_tasks.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+    Back to top
+  </button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+
+<a class="navbar-brand logo" href="../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="TeensyExperiment - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="TeensyExperiment - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../README.html">
+                    TeensyExperiment: Control of behavioral tasks via Python3 and Teensy 3.x Boards & Arduino
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">GUI Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../teensyexp/README.html">Getting Started</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Main Task Documentation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="UseOverviewGuide.html">What is required &amp; how to use this codebase</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">VR tasks tutorials</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_VR_rigs.html">Tutorial: VR Rigs for rapid motor learning and adaptation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Training_for_visuomotor_adaptation_tasks.html">Training mice on the rig for visuomotor adaptation tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_visuomotor_adaptation_tasks.html">VR-tasks for visuomotor adaptation</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Tutorial: VR Rigs for entering sessions on GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_water_restriction.html">Tutorial: Water restriction to prepare mice for VR rig</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_VR_optogenetics.html">Tutorial: Optogenetics on VR rig</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DLCLiveunity.html">DLCLive + Unity! (Under Construction)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Split-belt tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_rig10.html">Tutorial: SplitBelt Treadmill (Rig10)</a></li>
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/AdaptiveMotorControlLab/TeensyExperiment" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/AdaptiveMotorControlLab/TeensyExperiment/issues/new?title=Issue%20on%20page%20%2Fdocs/Tutorial_entering_sessions_on_gui.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/docs/Tutorial_entering_sessions_on_gui.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Tutorial: VR Rigs for entering sessions on GUI</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entering-sessions-on-the-gui">Entering sessions on the GUI</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#launch-the-gui">1. Launch the GUI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-the-subject">2. Choose the subject</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-the-task-critical">3. Choose the task (CRITICAL)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-the-experimenter-name-critical">4. Choose the experimenter name (CRITICAL)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enter-the-mouse-delta-weight-loss-critical">5. Enter the mouse delta weight loss (CRITICAL)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enter-the-session-notes-critical">6. Enter the session notes (CRITICAL)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#add-optogenetic-details-if-applicable-but-also-critical">7. Add Optogenetic details (if applicable, but also CRITICAL)</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#if-you-ran-an-implicit-adaptation-session-or-a-length-adaptation-session-with-transparent-skulls">If you ran an <strong>implicit adaptation session</strong> or a <strong>length adaptation session</strong>, with <strong>transparent skulls</strong>:</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#if-you-ran-an-implicit-adaptation-session-or-a-length-adaptation-session-with-fiber-implant">If you ran an <strong>implicit adaptation session</strong> or a <strong>length adaptation session</strong>, with <strong>fiber implant</strong>:</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#add-session-files-critical">8. Add session files (CRITICAL)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#submit-the-session">9. Submit the session</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-dlc-analaysis-of-videos-perform-this-step-at-the-end-of-your-training-day-after-entering-all-sessions">10. Run DLC Analaysis of videos (Perform this step at the end of your training day, after entering ALL sessions)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trouble-shooting">Trouble shooting</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="tutorial-vr-rigs-for-entering-sessions-on-gui">
+<h1>Tutorial: VR Rigs for entering sessions on GUI<a class="headerlink" href="#tutorial-vr-rigs-for-entering-sessions-on-gui" title="Permalink to this heading">#</a></h1>
+<p>Guide written by Sebastien Hausmann</p>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">#</a></h2>
+<p>In this guide, we will explain how to enter newly acquired sessions from the rig, to datajoint, through a GUI. This guide is intended for users who are already familiar with the rig and the tasks. If you are not familiar with the rig, please refer to the <span class="xref myst">rig setup guide</span> and the <span class="xref myst">task setup guide</span>.
+Moreover, this is directly related to our use of DataJoint for data storage and management. If you are not familiar with DataJoint, please refer to the <a class="reference external" href="https://docs.datajoint.io/">DataJoint documentation</a>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Note</p>
+<p>We will describe here only the main steps, to stay consice. More can parameters and variables can be adjusted in the GUI, such as the score sheet information for the mouse’s state. We will describe this later on.</p>
+</div>
+</section>
+<section id="entering-sessions-on-the-gui">
+<h2>Entering sessions on the GUI<a class="headerlink" href="#entering-sessions-on-the-gui" title="Permalink to this heading">#</a></h2>
+<section id="launch-the-gui">
+<h3>1. Launch the GUI<a class="headerlink" href="#launch-the-gui" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Open the GUI by running the <code class="docutils literal notranslate"><span class="pre">rigDataJointGui</span></code> script in the terminal.</p></li>
+<li><p>The GUI will open in a new window.</p></li>
+</ul>
+</section>
+<section id="choose-the-subject">
+<h3>2. Choose the subject<a class="headerlink" href="#choose-the-subject" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Select the subject from the dropdown menu, OR (advised), directly choose the <code class="docutils literal notranslate"><span class="pre">.pickle</span></code> file from the <code class="docutils literal notranslate"><span class="pre">Add</span> <span class="pre">Teensy</span> <span class="pre">file</span></code> button. This will ensure autocompletion of the subject’s information and is less prone to errors.</p></li>
+</ul>
+</section>
+<section id="choose-the-task-critical">
+<h3>3. Choose the task (CRITICAL)<a class="headerlink" href="#choose-the-task-critical" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Select the task from the dropdown menu. This is CRITICAL as the task will define the structure of the data and the way it is stored in the database.</p></li>
+<li><p>In general, the task should be <code class="docutils literal notranslate"><span class="pre">mouse_track_training</span></code>for all training days.</p>
+<ul>
+<li><p>Once mice reach target distance 7 for 1-3 consecutive days with stable performances (Reward rate above 80% and no strong bias towards one side of the track - within -2 and +2 xmean at target), the task should be changed to <code class="docutils literal notranslate"><span class="pre">mouse_track_baseline</span></code> for the baseline phase.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="choose-the-experimenter-name-critical">
+<h3>4. Choose the experimenter name (CRITICAL)<a class="headerlink" href="#choose-the-experimenter-name-critical" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Make sure you enter your experimenter_name, this will ensure you receive the session summary email.</p></li>
+</ul>
+</section>
+<section id="enter-the-mouse-delta-weight-loss-critical">
+<h3>5. Enter the mouse delta weight loss (CRITICAL)<a class="headerlink" href="#enter-the-mouse-delta-weight-loss-critical" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p>This information is obtained from the excel sheet where you report your daily weight loss.</p></li>
+<li><p>Make sure to enter the number with “.” for decimals. For instance: a 5.5% weight loss will be written: 5.5</p></li>
+</ul>
+</section>
+<section id="enter-the-session-notes-critical">
+<h3>6. Enter the session notes (CRITICAL)<a class="headerlink" href="#enter-the-session-notes-critical" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Here you can enter any information you think is relevant for the session. This can be a summary of the mouse’s performance, any issues that occured during the session, or any other information you think is relevant.</p></li>
+</ul>
+<div class="tip admonition">
+<p class="admonition-title">Make best use of the session notes</p>
+<ul class="simple">
+<li><p>Here for each session, we start the session notes by “Training_tY, …” where Y is the target distance. This will help you keep track of the mouse’s progress and make it <strong>much</strong> easier to read the session notes in the database. Please make sure to keep this format.</p></li>
+<li><p>If the mouse is at baseline sessions, simply start your notes by “Baseline, …”</p></li>
+<li><p>If the mouse is running any adaptation task, start your notes for instance by “Adaptation_implicit_opto, …”</p></li>
+<li><p>Finally if something went wrong during the session, write it in capital letters. For instance if you didn’t record/save or start the video before the task started and only noticed at the end: “NO VIDEO RECORDED”. This can really help to debug later on.</p></li>
+</ul>
+</div>
+</section>
+<section id="add-optogenetic-details-if-applicable-but-also-critical">
+<h3>7. Add Optogenetic details (if applicable, but also CRITICAL)<a class="headerlink" href="#add-optogenetic-details-if-applicable-but-also-critical" title="Permalink to this heading">#</a></h3>
+<p>If you ran an optogenetic session (please refer to the <span class="xref myst">Tutorial visuomotor adaptation tasks</span> for more information), you will need to enter the optogenetic details. This is CRITICAL to not forget or not mis-enter.</p>
+<p>Here’s how the GUI looks like when you didn’t run optogenetics and you need to set it to none:</p>
+<a class="reference internal image-reference" href="../_images/GUI_optoNone.png"><img alt="../_images/GUI_optoNone.png" class="align-center" src="../_images/GUI_optoNone.png" style="width: 800px;" /></a>
+<section id="if-you-ran-an-implicit-adaptation-session-or-a-length-adaptation-session-with-transparent-skulls">
+<h4>If you ran an <strong>implicit adaptation session</strong> or a <strong>length adaptation session</strong>, with <strong>transparent skulls</strong>:<a class="headerlink" href="#if-you-ran-an-implicit-adaptation-session-or-a-length-adaptation-session-with-transparent-skulls" title="Permalink to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Set the parameters to:</p>
+<ul>
+<li><p>Optogenetics: <code class="docutils literal notranslate"><span class="pre">vr_length_10s_V1</span></code></p></li>
+<li><p>Optogenetics Variant: <code class="docutils literal notranslate"><span class="pre">ChR2</span></code></p></li>
+<li><p>Optogenetics Timing: <code class="docutils literal notranslate"><span class="pre">dist_1_or_10s</span></code></p></li>
+<li><p>Optogenetics Region: <code class="docutils literal notranslate"><span class="pre">V1</span> <span class="pre">-</span> <span class="pre">bilaterally</span> <span class="pre">applied</span> <span class="pre">over</span> <span class="pre">V1</span></code></p></li>
+</ul>
+</li>
+<li><p>In the session note, please specify the mW, the frequency and the pulse duration used for the session; should always be 10-12mW, 50Hz, 5ms.</p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/GUI_optoTransparent.png"><img alt="../_images/GUI_optoTransparent.png" class="align-center" src="../_images/GUI_optoTransparent.png" style="width: 800px;" /></a>
+</section>
+<section id="if-you-ran-an-implicit-adaptation-session-or-a-length-adaptation-session-with-fiber-implant">
+<h4>If you ran an <strong>implicit adaptation session</strong> or a <strong>length adaptation session</strong>, with <strong>fiber implant</strong>:<a class="headerlink" href="#if-you-ran-an-implicit-adaptation-session-or-a-length-adaptation-session-with-fiber-implant" title="Permalink to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Set the parameters to:</p>
+<ul>
+<li><p>Optogenetics: <code class="docutils literal notranslate"><span class="pre">vr_FImpl_v1_6mW</span></code></p></li>
+<li><p>Optogenetics Variant: <code class="docutils literal notranslate"><span class="pre">ChR2</span></code></p></li>
+<li><p>Optogenetics Timing: <code class="docutils literal notranslate"><span class="pre">dist_1_or_10s</span></code></p></li>
+<li><p>Optogenetics Region: <code class="docutils literal notranslate"><span class="pre">V1</span> <span class="pre">-</span> <span class="pre">fiber</span> <span class="pre">implanted</span> <span class="pre">in</span> <span class="pre">V1</span></code></p></li>
+</ul>
+</li>
+</ul>
+<a class="reference internal image-reference" href="../_images/GUI_optoFibers.png"><img alt="../_images/GUI_optoFibers.png" class="align-center" src="../_images/GUI_optoFibers.png" style="width: 800px;" /></a>
+<ul class="simple">
+<li><p>In the session note, please specify the mW, the frequency and the pulse duration used for the session; should always be 6mW, 50Hz, 5ms.</p></li>
+</ul>
+</section>
+</section>
+<section id="add-session-files-critical">
+<h3>8. Add session files (CRITICAL)<a class="headerlink" href="#add-session-files-critical" title="Permalink to this heading">#</a></h3>
+<a class="reference internal image-reference" href="../_images/GUI_main.png"><img alt="../_images/GUI_main.png" class="align-center" src="../_images/GUI_main.png" style="width: 800px;" /></a>
+<ul class="simple">
+<li><p>Click on the <code class="docutils literal notranslate"><span class="pre">Add</span> <span class="pre">Teensy</span> <span class="pre">file</span></code> button if you haven’t added the file directly before starting to enter the above information. NOTE: There should always just be one file per session/attempt.</p>
+<ul>
+<li><p>Choose the file of the day, this will automatically fill the <code class="docutils literal notranslate"><span class="pre">mouse_name</span></code>,  and all related information for this current day.</p></li>
+</ul>
+</li>
+<li><p>Click on <code class="docutils literal notranslate"><span class="pre">Add</span> <span class="pre">Timestamp(s)</span> <span class="pre">file</span></code>to add the video timestamp files. These are recorded from CameraControl GUI and are necessary to synchronize the video with the data. NOTE: There should always be 2 files per session/attempt.</p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/GUI_TSfiles.png"><img alt="../_images/GUI_TSfiles.png" class="align-center" src="../_images/GUI_TSfiles.png" style="width: 600px;" /></a>
+<ul class="simple">
+<li><p>Click on <code class="docutils literal notranslate"><span class="pre">Add</span> <span class="pre">Video(s)</span> <span class="pre">file</span></code>to add the video file. This is the video recorded from CameraControl GUI and is necessary to for DLC analysis. NOTE: There should always be 2 files per session/attempt.</p></li>
+</ul>
+</section>
+<section id="submit-the-session">
+<h3>9. Submit the session<a class="headerlink" href="#submit-the-session" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Once all information is entered, click on the <code class="docutils literal notranslate"><span class="pre">Submit</span></code> button at the bottom and wait for the confirmation pop-up window. This will send the information to the server and save the files in the correct folder structure. Check the terminal in case of errors.</p></li>
+</ul>
+</section>
+<section id="run-dlc-analaysis-of-videos-perform-this-step-at-the-end-of-your-training-day-after-entering-all-sessions">
+<h3>10. Run DLC Analaysis of videos (Perform this step at the end of your training day, after entering ALL sessions)<a class="headerlink" href="#run-dlc-analaysis-of-videos-perform-this-step-at-the-end-of-your-training-day-after-entering-all-sessions" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Videos are analysed on the rig machine. Their output <code class="docutils literal notranslate"><span class="pre">.h5</span></code> files are saved in the same folder as the video files and sent over to the server.</p></li>
+<li><p>Analyse all your videos: Click on the <code class="docutils literal notranslate"><span class="pre">Run</span> <span class="pre">DLC</span></code> button in the GUI.</p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/GUI_runDLC.png"><img alt="../_images/GUI_runDLC.png" class="align-center" src="../_images/GUI_runDLC.png" style="width: 400px;" /></a>
+<ul class="simple">
+<li><p>Click on <code class="docutils literal notranslate"><span class="pre">Select</span> <span class="pre">individual</span> <span class="pre">videos</span> <span class="pre">to</span> <span class="pre">analyze</span></code> and choose, at once, all video files you want to analyse (all videos of the day), both <code class="docutils literal notranslate"><span class="pre">wheelsUnder</span></code>and <code class="docutils literal notranslate"><span class="pre">wheelsSide</span></code>videos.</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">DLC</span> <span class="pre">Config</span> <span class="pre">[Side]</span> <span class="pre">file</span></code> and <code class="docutils literal notranslate"><span class="pre">DLC</span> <span class="pre">Config</span> <span class="pre">[Under]</span> <span class="pre">file</span></code> by clicking on the respective buttons and choosing their respective <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>file. These are the config files used for the analysis.</p></li>
+<li><p>Click on <code class="docutils literal notranslate"><span class="pre">Run</span></code> and wait for the confirmation pop-up window.</p></li>
+</ul>
+<div class="warning admonition">
+<p class="admonition-title">Check the terminal for errors before leaving the rig</p>
+<ul class="simple">
+<li><p>As of 2024-04-29, the DLC analysis GUI is relying on a proc file in the video folder. Make sure this file is deleted before running the analysis. If not, the analysis will not run and you will have to delete the proc file and run the analysis again.</p></li>
+</ul>
+</div>
+</section>
+</section>
+<section id="trouble-shooting">
+<h2>Trouble shooting<a class="headerlink" href="#trouble-shooting" title="Permalink to this heading">#</a></h2>
+<div class="tip admonition">
+<p class="admonition-title">If you mis-entered a session and you realize it after submitting</p>
+<ul class="simple">
+<li><p>Simply re-enter the session with the correct information. The GUI will automatically update the session by overwritting the created .npy file. This only works if you do it the same day.</p></li>
+</ul>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">DLC analysis failed - Proc file error</p>
+<ul class="simple">
+<li><p>As of 2024-04-29, the DLC analysis GUI is relying on a proc file in the video folder. Make sure this file is deleted before running the analysis. If not, the analysis will not run and you will have to delete the proc file and run the analysis again.</p></li>
+</ul>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">You couldn’t enter the session on the GUI properly or you noticed a mistake after leaving the rig</p>
+<ul class="simple">
+<li><p>Open a git issue on the <a class="reference external" href="https://github.com/AdaptiveMotorControlLab/auxPipelines-DataJoint_Mathis">repository</a> and describe the issue. We will help you to solve it.</p></li>
+<li><p>Inform Mariia Popova and Sébastien Hausmann about the issue.</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./docs"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="Tutorial_visuomotor_adaptation_tasks.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">VR-tasks for visuomotor adaptation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="Tutorial_water_restriction.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Tutorial: Water restriction to prepare mice for VR rig</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entering-sessions-on-the-gui">Entering sessions on the GUI</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#launch-the-gui">1. Launch the GUI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-the-subject">2. Choose the subject</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-the-task-critical">3. Choose the task (CRITICAL)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-the-experimenter-name-critical">4. Choose the experimenter name (CRITICAL)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enter-the-mouse-delta-weight-loss-critical">5. Enter the mouse delta weight loss (CRITICAL)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enter-the-session-notes-critical">6. Enter the session notes (CRITICAL)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#add-optogenetic-details-if-applicable-but-also-critical">7. Add Optogenetic details (if applicable, but also CRITICAL)</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#if-you-ran-an-implicit-adaptation-session-or-a-length-adaptation-session-with-transparent-skulls">If you ran an <strong>implicit adaptation session</strong> or a <strong>length adaptation session</strong>, with <strong>transparent skulls</strong>:</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#if-you-ran-an-implicit-adaptation-session-or-a-length-adaptation-session-with-fiber-implant">If you ran an <strong>implicit adaptation session</strong> or a <strong>length adaptation session</strong>, with <strong>fiber implant</strong>:</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#add-session-files-critical">8. Add session files (CRITICAL)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#submit-the-session">9. Submit the session</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-dlc-analaysis-of-videos-perform-this-step-at-the-end-of-your-training-day-after-entering-all-sessions">10. Run DLC Analaysis of videos (Perform this step at the end of your training day, after entering ALL sessions)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trouble-shooting">Trouble shooting</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By MWMathis Lab
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <div>Powered by <a href="https://jupyterbook.org/">Jupyter Book</a>.</div>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=5b4479735964841361fd"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

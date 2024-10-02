@@ -13,17 +13,39 @@ The main `.exe` file is created through Unity 3D. Once created, it is not suppos
 
 ## Adjustable Parameters
 
-TODO: explain in details all parameters and how to adjust them depending on blocks.
+Most of the mouse_track task parameters can be adjusted. See below under section [Other tasks and parameters](#other-tasks-and-parameters) for more details. They will directly overwrite the default parameters set in the teensy config files.
+However, if one wants to create a new config with pre-sets of these variables, this can also be done. More on this in the [task creation guide](Tutorial_VR_rigs_task_creation).
 
 ## Example tasks
 
-As described in [Overview VR Rigs](Overview_VR_rigs), launch the `teensyExperimentGUI`, connect wheels, choose your subject and select for instance the baseline task.
+As described in [Tutorial VR Rigs](Tutorial_VR_rigs), launch the `teensyExperimentGUI`, connect wheels, choose your subject and select for instance the baseline task.
 
+### Training task
+- In the teensyExperiment GUI, once the task is selected, press `Edit Task` to adjust the parameters. A training task should have the follwing parameters set:
+    - `session_label`= shrt_trn_T1_pITI600
+    - `epochs` = 250
+    - `epoch_labels` = training
+    - `target_dist` = 1.0
+    - `reward` = 90
+
+Each day, the **target_dist** parameter needs to be incremented by 1.0, until the mouse reaches the target distance of 7.0. **PLEASE ALSO INCREMENT IT IN THE SESSION_LABEL**, for instance target_dist 2 will have a session label `srt_trn_T2_pITI600`. This makes it easier ot track in the database.
+The reward and more details can be adjusted following this table [Training_for_visuomotor_adaptation_tasks](Training_for_visuomotor_adaptation_tasks.html#day-4-day7-training-to-the-task-target-distance-3-7-40-60-minutes-per-mouse).
+```{image} images/GUI/Teensy_gui_training.png
+:width: 1000px
+:align: center
+```
 ### Baseline task
 
 **Parameters**
-```{image} https://user-images.githubusercontent.com/37653619/201386444-0f2ab7e9-ebf7-4ca9-a908-f340376a0232.png
-:width: 400px
+- In the teensyExperiment GUI, once the task is selected, press `Edit Task` to adjust the parameters. A baseline task should have the follwing parameters set:
+    - `session_label`= MT_baseline
+    - `epochs` = 250
+    - `epoch_labels` = baseline
+    - `target_dist` = 7.0
+    - `reward` = 70
+
+```{image} images/GUI/Teensy_gui_baseline.png
+:width: 1000px
 :align: center
 ```
 
@@ -36,7 +58,7 @@ This task was designed to induce a sensory prediction error (SPE) by changing th
 :align: center
 ```
 
-The bias induced can be adjusted in the paremeter `bias`:
+The bias induced can be adjusted in the paremeter `bias` 0.0,-0.2301,0.0:
 ```{image} https://user-images.githubusercontent.com/37653619/201902493-c8612b2e-06dc-48ac-88c3-f0a2ce115120.png
 :width: 400px
 :align: center
@@ -50,6 +72,16 @@ float left_activity = Mathf.Max(v_adjust*(1-velocityBias)*vectorAction[0], 0.0f)
 float right_activity = Mathf.Max(v_adjust*(1+velocityBias)*vectorAction[1], 0.0f);
 ```
 , with `v_adjust` generally = 1 and vectorAction[0] and [1] being the velocity read from the the wheel encoders, sent to Unity. In this example, the perturbation block (2nd block out of 3) is set to a negative `bias` of -0.23.
+
+```{admonition} WARNING: Other parameters to adjust
+:class: warning
+- Other parameters have to be properly adjusted as this works on an "epoch" basis. Namely, the `epochs`, `epoch_labels` and `target_dist` have to be set to the correct values for each block.
+- For instance for 75 baseline trials, followed by 100 perturbation trials and 75 washout trials: 
+    - `epochs` = 75,100,75, 
+    - `epoch_labels` = baseline,perturbation,washout
+    - `target_dist` = 7.0,7.0,7.0
+```
+
 ### Task 2: Explicit Adaptation
 
 The explicit task was designed to induce an explict shift of the target in the visual field of view of the mouse. As the target on the platform the mice were trained on is chosen to be spawning on the entire width of the platform, 2 options were available in order to "displace the target in the field of view of the mouse"
@@ -90,6 +122,76 @@ The parameter `target_dist` sets the total length of the platform by its distanc
 , in this example the `target_dist` during the perturbation block has been set to be twice the baseline and washout distance.
 
 During the perturbation block, the platform length is for instance divided by a factor of 2. The entire perturbation session will therefore show a target that is either closer or farther away depending on the experimenter's choice. The mice will have to adapt their gait to slow down quicker or walk farther.
+
+### Run a session with Optogenetics
+```{admonition} Note
+:class: tip
+- It is assumed that you know how to train mice on the rig, and that if you planned to run optogenetic stimulation, you have already trained the mice with the masking light turned on during their training. This masking light will also need to be turned on as soon as the task starts.
+- If you never ran optogenetics before, please refer to the [Optogenetics setup guide](Tutorial_VR_optogenetics).
+```
+The optogenetics extension can be used in any of the tasks. The optogenetics extension is a TTL signal that can be sent out of the Teensy to trigger an optogenetic stimulation. The parameters for the optogenetics extension can be set in the task script directly (see at section [Optogenetics setup guide - writing your own optogenetic stimulation protocol](Tutorial_VR_optogenetics.html#writing-your-own-optogenetic-stimulation-protocol). Or it can be added as a parameter in the Teensy GUI with the right/pre-made config files.
+
+#### Setting it in the Teensy GUI
+```{admonition} WARNING: Before any use of the laser
+:class: warning
+- Make sure you have the lightmeter set up and charged.
+- In the back of the laser, remove the TTL plug to enable the laser to be shine light regardless of the TTL signal (for testing purposes).
+- Turn on the Laser by pressing the button on the laser power supply.
+    - Wait at least 10-15min for it to heat up, ideally turn it on as soon as you arrive in the room while you prepare the rest.
+- Tightly and carefully plug a pre-polished fiber into one of both output ends of the laser.
+- Turn on the key on the laser to open up the laser shutter.
+- Put the fiber above the lightmeter and turn the power dial to reach the expected power in mW. For fiber experiments we usually use 6-7mW, for transparent skull experiments we use 10-12mW.
+- Once the power is set, turn off the key on the laser to close the shutter and **plug back the TTL plug on the back**.
+```
+- In the Teensy GUI, select the main task you want to run.
+- Click on `Edit Task` and add the following parameters; in this example we will run 75 baseline trials, 50 perturbation trials with optogenetic stimulation followed by 50 without optoptogenetic stimulation and 75 washout trials without optogenetic stimulation, NOTICE THIS CORRESPONDS TO 4 blocks. In our experiment, we have the laser pulse going for at most 10s, therefore, opto_stim_width is set to 10000ms.
+    - `epochs` = 75,50,50,75
+    - `epoch_labels` = baseline,perturbation,perturbation,washout
+    - `opto_ON` = 1.0
+    - `opto_trial` = 0.0,1,0,1.0,0.0
+    - `opto_stim_width` = 10000
+    - `opto_freq` = 50
+    - `opto_pulse_dur` = 5
+```{admonition} WARNING: 4 blocks
+:class: warning
+Here the way the `opto_trial` is set, this allows for a differential stimulation between the 2 perturbation blocks. The first perturbation block can both have the optogenetic stimulation, or either one of them can have stimulation. This can be adjusted to your needs. **BUT** this also implies that you need to set other important parameters in 4 blocks as well, such as (if used), `epochs`, `epoch_labels`, `target_dist`, `bias`, `start_rot`.
+```
+
+#### Example of the optogenetic stimulation tasks:
+```{admonition} Note for best practice
+:class: tip
+It is critical that you test the optogenetic stimulation before starting the experiment. This can be done by setting the following parameters and running the task. You can simply put for `epochs` = 1,1,1,1. This way you can, by hand, run one baseline trial. Then one perturbation trial and observe the laser turning on at the tip of the fibers. Another perturbation trial should yield the same, and finally the washout shouldn't have the light on. This step is really important to ensure 1) that the laser works and 2) that the game doesn't crash because some parameter was not set properly. If this happens after 75 trials, this can be a real issue, that's why it's safer to test beforehand.
+```
+##### **Implicit adaptation with optogenetic stimulation from T1 to the end of the trial, 10s max and for the entire perturbation block**
+- Select the `mouse_track_tunnel_meso_baseline` task in the Teensy GUI.
+- Click on `Edit Task` and add the following parameters:
+    - `epochs` = 75,50,50,75
+    - `epoch_labels` = baseline,perturbation,perturbation,washout
+    - `bias` = 0.0,-0.2301,-0.2301,0.0
+    - `opto_ON` = 1.0
+    - `opto_trial` = 0.0,1,0,1.0,0.0
+    - `opto_stim_width` = 10000
+    - `opto_freq` = 50
+    - `opto_pulse_dur` = 5
+```{image} images/GUI/Teensy_gui_ImpOptoVariables.png
+:width: 600px
+:align: center
+```
+##### **Length adaptation with optogenetic stimulation from T1 to the end of the trial, 10s max and for the entire perturbation block**
+- Select the `mouse_track_tunnel_meso_baseline` task in the Teensy GUI.
+- Click on `Edit Task` and add the following parameters:
+    - `epochs` = 75,50,50,75
+    - `epoch_labels` = baseline,perturbation,perturbation,washout
+    - `target_dist` = 7.0,3.5,3.5,7.0
+    - `opto_ON` = 1.0
+    - `opto_trial` = 0.0,1,0,1.0,0.0
+    - `opto_stim_width` = 10000
+    - `opto_freq` = 50
+    - `opto_pulse_dur` = 5
+```{image} images/GUI/Teensy_gui_LenOptoVariables.png
+:width: 600px
+:align: center
+```
 
 ### Other tasks and parameters:
 
@@ -219,8 +321,9 @@ During the perturbation block, the platform length is for instance divided by a 
             self.opto_off()
     ```
 
-    - `opto_ON`: Activate the option that the TTL can be sent out of the pin. Default: 0.0, inactive
-    - `opto_trial`: Choose what "epochs" or "blocks" you want your stimulation trials. E.g., `epoch_labels` = aseline, perturbation_OPTO, perturbation, washout will result in `opto_trial` = 0,1,0,0
+    - `opto_ON`: Activate the option that the TTL can be sent out of the pin. Default: 0.0, inactive. Any of the following parameters will not take effect if this is not set to 1.0, this is a safety measure.
+    - `opto_trial`: Choose what "epochs" or "blocks" you want your stimulation trials. E.g., `epoch_labels` = baseline,perturbation_OPTO,perturbation,washout must be entered as `opto_trial` = 0,1,0,0
+        - This will ensure that opto is only active during the first perturbation block, for instance.
     - `opto_stim_width`: How long the opto should be ON. The duration of the stimulation. If the stimulation is based on distance on the platform, independently of the mouse's movement, set it to a high number. Default: 32766 (max integer)
     - `opto_freq`: Frequency of the pulses. Default: 50Hz
     - `opto_pulse_dur`: Duration of each pulse. Default: 5ms

@@ -1,0 +1,865 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Tutorial: VR Rigs for rapid motor learning and adaptation &#8212; TeensyExperiment</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=5b4479735964841361fd" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=5b4479735964841361fd" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=5b4479735964841361fd" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
+  <script src="../_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/Tutorial_VR_rigs';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Training mice on the rig for visuomotor adaptation tasks" href="Training_for_visuomotor_adaptation_tasks.html" />
+    <link rel="prev" title="What is required &amp; how to use this codebase" href="UseOverviewGuide.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+    Back to top
+  </button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+
+<a class="navbar-brand logo" href="../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="TeensyExperiment - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="TeensyExperiment - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../README.html">
+                    TeensyExperiment: Control of behavioral tasks via Python3 and Teensy 3.x Boards & Arduino
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">GUI Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../teensyexp/README.html">Getting Started</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Main Task Documentation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="UseOverviewGuide.html">What is required &amp; how to use this codebase</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">VR tasks tutorials</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Tutorial: VR Rigs for rapid motor learning and adaptation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Training_for_visuomotor_adaptation_tasks.html">Training mice on the rig for visuomotor adaptation tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_visuomotor_adaptation_tasks.html">VR-tasks for visuomotor adaptation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_entering_sessions_on_gui.html">Tutorial: VR Rigs for entering sessions on GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_water_restriction.html">Tutorial: Water restriction to prepare mice for VR rig</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_VR_optogenetics.html">Tutorial: Optogenetics on VR rig</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DLCLiveunity.html">DLCLive + Unity! (Under Construction)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Split-belt tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_rig10.html">Tutorial: SplitBelt Treadmill (Rig10)</a></li>
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/AdaptiveMotorControlLab/TeensyExperiment" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/AdaptiveMotorControlLab/TeensyExperiment/issues/new?title=Issue%20on%20page%20%2Fdocs/Tutorial_VR_rigs.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/docs/Tutorial_VR_rigs.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Tutorial: VR Rigs for rapid motor learning and adaptation</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hardware-tested-on-not-strict-requirements">Hardware tested on (not strict requirements):</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#software-required">Software Required:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-running-experiment">Before running experiment:</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#launching-the-experiment-gui">Launching the <code class="docutils literal notranslate"><span class="pre">Experiment</span> <span class="pre">GUI</span></code>:</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#attention-the-following-steps-must-be-done-in-order">ATTENTION: the following steps must be done in order:</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-the-wheels-and-try-them-out">Set up the Wheels and try them out:</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pump-and-water-valve">Pump and water valve:</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-an-experiment">Running an Experiment:</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshoot-and-common-issues">Troubleshoot and common Issues:</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="tutorial-vr-rigs-for-rapid-motor-learning-and-adaptation">
+<h1>Tutorial: VR Rigs for rapid motor learning and adaptation<a class="headerlink" href="#tutorial-vr-rigs-for-rapid-motor-learning-and-adaptation" title="Permalink to this heading">#</a></h1>
+<p>Guide written by Sebastien Hausmann, Thomas Sainsbury, Mackenzie Mathis.
+<img alt="Front right corner" src="https://user-images.githubusercontent.com/37653619/186148160-fd4b2056-ed20-4db3-81b0-f93959952af1.png" /></p>
+<section id="hardware-tested-on-not-strict-requirements">
+<h2>Hardware tested on (not strict requirements):<a class="headerlink" href="#hardware-tested-on-not-strict-requirements" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Teensy 3.2 board</p></li>
+<li><p>GPUs</p>
+<ul>
+<li><p>Rig 6 (adaptation): 1x NVIDIA GTX 1080, 1x NVIDIA Quadro P1000</p></li>
+<li><p>Rig 11 (RL): 2x NVIDIA RTX 3080</p></li>
+</ul>
+</li>
+<li><p>Monitors:</p>
+<ul>
+<li><p>Ideally 2 main monitors, 1 is fine.</p></li>
+<li><p>3 Waveshare 3.5 inch HDMI LCD, 480x320, IPS</p></li>
+</ul>
+</li>
+<li><p>Custom designed VR rig (CAD image above), building materials are found <a class="reference external" href="https://3.basecamp.com/3651115/buckets/2580323/vaults/2752511864">here</a>.</p></li>
+<li><p>Custom break-out board, design files are <a class="reference external" href="https://3.basecamp.com/3651115/buckets/2580323/vaults/2752511864">here</a>
+#TODO: Seb, please place board-design files and how to order them ^</p></li>
+</ul>
+</section>
+<section id="software-required">
+<h2>Software Required:<a class="headerlink" href="#software-required" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Python3 (versions tested: 3.7+)</p></li>
+<li><p>Unity3D (versions tested: 2019.3.2.f1)</p></li>
+<li><p>Windows 10 OS</p></li>
+<li><p><a class="reference external" href="https://github.com/AdaptiveMotorControlLab/Camera_Control">Camera_Control software</a></p></li>
+<li><p>Arduino software (versions tested: 1.8.7)</p></li>
+<li><p>teensyduino software add-on for Arduino (<a class="reference external" href="https://www.pjrc.com/teensy/teensyduino.html">https://www.pjrc.com/teensy/teensyduino.html</a>)</p></li>
+<li><p><a class="reference external" href="https://github.com/AdaptiveMotorControlLab/TeensyExperiment">TeensyExperiment</a></p></li>
+</ul>
+</section>
+<section id="before-running-experiment">
+<h2>Before running experiment:<a class="headerlink" href="#before-running-experiment" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Turn on computer and sign in.</p></li>
+<li><p>Make sure the teensy is plugged in, and if not:</p>
+<ul>
+<li><p>Plug in</p></li>
+<li><p>launch Arduino software</p></li>
+<li><p>Open script <code class="docutils literal notranslate"><span class="pre">teensy_wheels</span></code> in wheels/teensy_wheels/</p></li>
+<li><p>Upload script from Arduino software (CTRL+U or Sketch/Upload)</p></li>
+</ul>
+</li>
+<li><p>launch <code class="docutils literal notranslate"><span class="pre">CameraGUI.bat</span></code> file on Desktop and choose the amount of cameras you are using, should be 2.</p></li>
+<li><p>Initialize first and second camera: Wheels Under and Wheels Side</p></li>
+<li><p>Set camera exposure</p>
+<ul>
+<li><p>Amount of time camera shutter stays open</p></li>
+<li><p>Units in seconds</p></li>
+<li><p>1/(camera frame rate) defines the maximum exposure value; for capturing 100 frame rate video, exposure can be no greater than 1/100 seconds or 0.01</p></li>
+<li><p>Adjusting Infrared camera in rig can adjust how much light camera is able to pick up without changing exposure. Keep this consistent between tracking sessions for DeepLabCut.</p></li>
+<li><p>Use real experimental conditions; i.e., Rig doors are shut and room lights are on red-mode or off.</p></li>
+</ul>
+</li>
+</ul>
+<a class="reference internal image-reference" href="../_images/CameraControl_gui_config.png"><img alt="../_images/CameraControl_gui_config.png" class="align-center" src="../_images/CameraControl_gui_config.png" style="width: 400px;" /></a>
+<ul class="simple">
+<li><p>Plug in monitors from triple USB plug (multi USB hubs).</p>
+<ul>
+<li><p>If the monitors show “no signal”; see troubleshooting</p></li>
+</ul>
+</li>
+<li><p>Launch <code class="docutils literal notranslate"><span class="pre">teensyexpGUI</span></code> on Desktop</p></li>
+</ul>
+<div class="tip admonition">
+<p class="admonition-title">Is this the first time running a particular mouse and you are not seeing it in the dropdown of the GUIs?</p>
+<p>The Camera control config can be found at <code class="docutils literal notranslate"><span class="pre">&quot;C:\Users\Windows\Documents\Camera_Control\camera_details.json&quot;</span></code></p>
+<p>Teensy experiments config can be found at  <code class="docutils literal notranslate"><span class="pre">&quot;C:\Users\Windows\Documents\teensyexp\cfg\a_wheels_wbreaks.json&quot;</span></code>
+For teensy experiments, subjects can also be directly added or removed from the main Gui interface by writing the name of the subject and clicking on <code class="docutils literal notranslate"><span class="pre">Add</span> <span class="pre">Subject</span></code> or <code class="docutils literal notranslate"><span class="pre">Remove</span> <span class="pre">Subject</span></code> respectively.</p>
+<p>Open the file for each of these configs with a text editor and add the new mouse name under the “subjects” key.</p>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Launching the Camera_Control software:</p>
+<ul class="simple">
+<li><p>Launch <code class="docutils literal notranslate"><span class="pre">camera_gui.bat</span></code> file which is a shortcut on the desktop screen.</p></li>
+<li><p>Initialize the cameras first and second camera: Wheels Under and Wheels Side</p></li>
+<li><p>Set exposure: For both cameras this should be set to 0.0002 for rig 11 (this is heavily dependent on lighting; please check and adjust if needed). Use real experimental conditions; i.e., rig doors are shut.</p>
+<ul>
+<li><p>Amount of time camera shutter stays open</p></li>
+<li><p>Units are in seconds</p></li>
+<li><p>1/(camera frame rate) defines the maximum exposure value; for capturing 100 frame rate video, exposure can be no greater than 1/100 seconds or 0.01</p></li>
+<li><p>The amount of light that reaches the camera sensor can also be adjusted on the camera lens without changing the cameras exposure. To keep this consistent between sessions it is best not to adust this.</p></li>
+</ul>
+</li>
+<li><p>Select subject, attempt, frame rate, and output directory</p></li>
+<li><p>Don’t forget to Click <code class="docutils literal notranslate"><span class="pre">Set</span> <span class="pre">Up</span> <span class="pre">Video</span></code></p></li>
+</ul>
+</div>
+<section id="launching-the-experiment-gui">
+<h3>Launching the <code class="docutils literal notranslate"><span class="pre">Experiment</span> <span class="pre">GUI</span></code>:<a class="headerlink" href="#launching-the-experiment-gui" title="Permalink to this heading">#</a></h3>
+<img src="https://user-images.githubusercontent.com/9136089/200037565-9befaaee-125c-46ae-90f0-cfac7cbfebc6.png"  width="300">
+<section id="attention-the-following-steps-must-be-done-in-order">
+<h4>ATTENTION: the following steps must be done in order:<a class="headerlink" href="#attention-the-following-steps-must-be-done-in-order" title="Permalink to this heading">#</a></h4>
+<p>This part assumes you have already set up the Teensy-Rig config file located in Documents/teensyexp/cfg/meso_wheels_wbreaks.json or a similar file.</p>
+<ul class="simple">
+<li><p>Launch <code class="docutils literal notranslate"><span class="pre">teensytask</span></code> GUI which is a shortcut on the desktop screen.</p></li>
+<li><p>Select configuration</p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/Teensy_gui_config.png"><img alt="../_images/Teensy_gui_config.png" class="align-center" src="../_images/Teensy_gui_config.png" style="width: 400px;" /></a>
+<ul class="simple">
+<li><p><strong>Hit connect</strong></p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/Teensy_gui_connect.png"><img alt="../_images/Teensy_gui_connect.png" class="align-center" src="../_images/Teensy_gui_connect.png" style="width: 400px;" /></a>
+<ul class="simple">
+<li><p>Select subject, attempt, and the save directory to match the camera gui parameters (i.e., subject and attempt)</p></li>
+<li><p>Select the motor adaptation task</p></li>
+<li><p>Edit motor adaptation task parameters, if needed</p>
+<ul>
+<li><p>Defaults parameters for the different tasks remain usually unchanged, but can be changed in this editor (See <span class="xref myst">Tutorial visuomotor adaptation tasks</span> for task specific details and adjustments)</p></li>
+<li><p>Press <code class="docutils literal notranslate"><span class="pre">Submit</span></code> to save changes</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="set-up-the-wheels-and-try-them-out">
+<h4>Set up the Wheels and try them out:<a class="headerlink" href="#set-up-the-wheels-and-try-them-out" title="Permalink to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Add one each on each side and plug the encoder shaft holder onto the encoder shaft.</p>
+<ul>
+<li><p>Tighten the screw on the encoder shaft holder with the screwdriver, horizontally from bellow the wheel, to secure it in place.</p></li>
+<li><p>Make sure both wheels are aligned by placing your finger on the mid point - closest point between each wheel - and spinning the wheel. Both wheels should feel aligned at all time. You can use a light level to make sure they are aligned, but finger sensitivity is usually enough/better.</p></li>
+<li><p><strong>VERY IMPORTANT FRICTION POINTS TO DOUBLE CHECK, duck down and listen carefully for any friction noise in the rig</strong></p>
+<ul>
+<li><p>Make sure the wheels shaft holder screws are not touching the wheel platform**. They should be slightly elevated to avoid any friction.</p></li>
+<li><p>Make sure the top surface of the wheels are not touching the monitor holders when spinning them.</p></li>
+<li><p>Last but not least, make sure the wheels are not touching the bottom of the headplate holder when spinning them.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Both wheel encoders are constantly read by the teensy and this information is sent to the PC.</p></li>
+<li><p>Make sure the teensy is connected via USB and the code has been uploaded on it.</p>
+<ul>
+<li><p>If not, upload the code from the Arduino software (Launch Arduino software, open script <code class="docutils literal notranslate"><span class="pre">teensy_wheels</span></code> in wheels/teensy_wheels/, and upload script from Arduino software (CTRL+U or Sketch/Upload))</p></li>
+</ul>
+</li>
+<li><p>To make sure the wheel encoders and setup is fully operational, run a trial of one of the task (e.g., <code class="docutils literal notranslate"><span class="pre">mouse_track_baseline</span></code>) experiment without using a mouse for several seconds, if it crashes or does not run, check the teensy connection and the code uploaded on it.</p></li>
+</ul>
+</section>
+<section id="pump-and-water-valve">
+<h4>Pump and water valve:<a class="headerlink" href="#pump-and-water-valve" title="Permalink to this heading">#</a></h4>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>First day of water valve use:</p>
+<ul class="simple">
+<li><p>Make sure the water valve is calibrated.</p></li>
+<li><p>To do so, use an pipe and measure at least 3 water drop for each ms of pump time, using the ManualWater task.</p></li>
+<li><p>Report the values and plot a regression line to check the linearity of the valve (See Pump calibration).</p></li>
+</ul>
+</div>
+<p><img alt="PumpCalibration" src="../_images/PumpCalib.png" /></p>
+<ul>
+<li><p>Syringe must contain exactly 20ml of water before running experiment</p></li>
+<li><p>Prime water manually</p>
+<ul class="simple">
+<li><p>Place paper towel under end of water tube delivery system</p></li>
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">teensy</span> <span class="pre">experiment</span></code> gui via <code class="docutils literal notranslate"><span class="pre">.bat</span></code>, select <code class="docutils literal notranslate"><span class="pre">manual</span> <span class="pre">water</span> <span class="pre">task</span></code></p></li>
+</ul>
+<p><img alt="MainGUI" src="https://user-images.githubusercontent.com/9136089/200037808-08e51911-a550-4898-a07e-7d53fe996851.png" />
+<img alt="ManualWaterGUI" src="https://user-images.githubusercontent.com/37653619/201334778-69af5317-533b-4e82-b28c-c8ce19580d51.png" /></p>
+<ul class="simple">
+<li><p>ONLY FOR FLUSHING: Plug plunge into syringe and press <code class="docutils literal notranslate"><span class="pre">pump</span></code> button</p></li>
+<li><p>Set pump time in ms in the GUI to 1000ms</p></li>
+<li><p>Deliver several (3-4) pulses of water until there are no air bubbles within tube</p></li>
+<li><p>Remove plunge from syringe</p></li>
+<li><p>Set pump time to 100ms and press <code class="docutils literal notranslate"><span class="pre">pump</span></code> button 1-2 times.</p></li>
+<li><p>Refill to 20ml</p></li>
+<li><p>Remove paper towel</p></li>
+</ul>
+</li>
+<li><p>Water spout may need adjustment between mice</p>
+<ul class="simple">
+<li><p>Should be placed just under the tip of snout, far enough away that the mouse must do a full trajectory lick and well centered.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="running-an-experiment">
+<h2>Running an Experiment:<a class="headerlink" href="#running-an-experiment" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Once and only once all the steps above are completed</strong></p>
+<ul>
+<li><p>Prepare the right task in the TeensyExperiment GUI, as described above. Assuming you have tested it and the game didn’t crash, press Ready.</p></li>
+<li><p>I highly recommend preparing 2 screwdrivers with a screw pre-attached to each of them for the headfixing, one for each side of the headplate.</p></li>
+<li><p>Only then, collect mouse and place on one wheel:</p></li>
+<li><p>Guide mouse using both hands and turn wheel such that mouse faces the head-plate holder.</p></li>
+<li><p>Gently hold both sides of the headplate and guide the mouse to the headplate holder.</p></li>
+<li><p>Head-fix mice, See below for tips.</p></li>
+</ul>
+</li>
+</ul>
+<div class="tip admonition">
+<p class="admonition-title">Tip to make head-fixing easy</p>
+<ul class="simple">
+<li><p>Prepare 2 screwdrivers with a screw pre-attached to each of them for the headfixing, one for each side of the headplate.</p></li>
+<li><p>Hold down the left side of the headplate tightly on the screw-holder, using your index and thumb.</p></li>
+<li><p>Screw the right side of the headplate first</p></li>
+<li><p>Then screw down the left side</p></li>
+</ul>
+</div>
+<ul class="simple">
+<li><p>Adjust water tube (centered) just below tip of mouth and far enough away from the mouse to ilicit a full lick</p></li>
+<li><p>Close rig doors</p></li>
+<li><p>In the <code class="docutils literal notranslate"><span class="pre">Camera</span> <span class="pre">GUI</span></code>:</p>
+<ul>
+<li><p>Click on <code class="docutils literal notranslate"><span class="pre">Set</span> <span class="pre">Up</span> <span class="pre">Video</span></code> (equivalent to <code class="docutils literal notranslate"><span class="pre">ready</span></code> in the TeensyExperiment GUI). You should see the name of your mouse appear along with the date of today and the attempt number in the format <code class="docutils literal notranslate"><span class="pre">nnnnnnn_yyyy_mm_dd_aa</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+<a class="reference internal image-reference" href="../_images/CameraControl_gui_SetUpVideo.png"><img alt="../_images/CameraControl_gui_SetUpVideo.png" class="align-center" src="../_images/CameraControl_gui_SetUpVideo.png" style="width: 300px;" /></a>
+<ul class="simple">
+<li><p>To record press <code class="docutils literal notranslate"><span class="pre">On</span></code> and frames will be collected automatically. <em>Notice that the <code class="docutils literal notranslate"><span class="pre">On</span></code> button will turn green and the <code class="docutils literal notranslate"><span class="pre">Off</span></code> button will turn from red to clickable.</em></p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/CameraControl_gui_RecordVideo.png"><img alt="../_images/CameraControl_gui_RecordVideo.png" class="align-center" src="../_images/CameraControl_gui_RecordVideo.png" style="width: 300px;" /></a>
+<ul class="simple">
+<li><p>To stop the recording press <code class="docutils literal notranslate"><span class="pre">Off</span></code>. <em>Notice, the <code class="docutils literal notranslate"><span class="pre">Off</span></code> button will turn red and the <code class="docutils literal notranslate"><span class="pre">On</span></code> button will turn from green to clickable.</em></p></li>
+<li><p>To save the video, press <code class="docutils literal notranslate"><span class="pre">Save</span> <span class="pre">Video</span></code>, you should get a confirmation when the saving has been done that should look like this if successful:</p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/CameraControl_gui_Saveconfirmation.png"><img alt="../_images/CameraControl_gui_Saveconfirmation.png" class="align-center" src="../_images/CameraControl_gui_Saveconfirmation.png" style="width: 300px;" /></a>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>VERY IMPORTANT</strong></p>
+<ul class="simple">
+<li><p>Video should be started slightly before starting the game through the game GUI.</p></li>
+<li><p>At the end of each session, <strong>first stop recording</strong> by clicking off, <strong>then select save video</strong> or delete video if you need to restart by mistake.</p></li>
+<li><p>Don’t forget to <strong>Save Video</strong>, before closing the GUI or launching setting up a new video.</p></li>
+<li><p>When the video recording starts, the <code class="docutils literal notranslate"><span class="pre">On</span></code> button will turn green.</p></li>
+</ul>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">Failed your first saving attempt before the session started and want to save a new video?</p>
+<ul class="simple">
+<li><p>In case you recorded a video by accident or to try and you don’t want to save it, you can delete it by clicking on the <code class="docutils literal notranslate"><span class="pre">Delete</span> <span class="pre">Video</span></code> button instead of the <code class="docutils literal notranslate"><span class="pre">Save</span> <span class="pre">Video</span></code> button, after stopping the recording.</p></li>
+<li><p>Make sure to press <code class="docutils literal notranslate"><span class="pre">Set</span> <span class="pre">Up</span> <span class="pre">Video</span></code> again before starting a new recording.</p></li>
+</ul>
+</div>
+<section id="troubleshoot-and-common-issues">
+<h3>Troubleshoot and common Issues:<a class="headerlink" href="#troubleshoot-and-common-issues" title="Permalink to this heading">#</a></h3>
+<p><strong>Teensy issues</strong>:</p>
+<ul class="simple">
+<li><p>If the “connect” step fails or if the game doesn’t launch:</p>
+<ul>
+<li><p>Check the terminal output, it should be written something about “LeftWheel or RightWheel” not existing, this means that the teensy is not connected and needs to be re-uploaded.</p></li>
+<li><p>One way to solve it could be to re-upload the teensy arduino script.</p>
+<ul>
+<li><p>To do so, close all teensy related software.</p></li>
+<li><p>launch Arduino software, open script <code class="docutils literal notranslate"><span class="pre">teensy_wheels</span></code> in wheels/teensy_wheels/ or whichever config file you uploaded in the first place.</p></li>
+<li><p>Make sure that the teensy 3.2/3.1 or 4.0 (or whichever you are using) is connected under <code class="docutils literal notranslate"><span class="pre">Tools/Port</span></code>.</p></li>
+<li><p>Make sure the corrected Board is selected under <code class="docutils literal notranslate"><span class="pre">Tools/Boards</span></code>.</p></li>
+<li><p>Upload script from Arduino software (CTRL+U or Sketch/Upload)</p></li>
+<li><p>Then launch the teensy gui and try to <code class="docutils literal notranslate"><span class="pre">connect</span></code> again and run a task without a mouse to check if the wheels are being read / the water pump is working.</p></li>
+</ul>
+</li>
+<li><p>could be due to the port number that has changed. Change this in the config file, make sure it’s the same COM port than on arduino.</p></li>
+</ul>
+</li>
+</ul>
+<p><strong>Monitor issues</strong>:</p>
+<ul class="simple">
+<li><p>Monitors have to be placed in a specific order to match the UNITY 3D camera configuration displaying images on the monitors.</p>
+<ul>
+<li><p>If the game is not displayed in the correct monitors, there are 2 solutions:</p>
+<ul>
+<li><p>Quick (and dirty solution, which I don’t recommend, and haven’t tested) Change the monitor layout physically to match the software configuration.</p></li>
+<li><p>You need to re-build the game in Unity3D and change the camera configuration to match the monitor layout.</p>
+<ul>
+<li><p>Each camera in Unity3D is linked to a monitor, on the camera game object, you can specify which <code class="docutils literal notranslate"><span class="pre">Display</span></code>it should send the image to.</p></li>
+<li><p>As a rule of thumb:</p>
+<ul>
+<li><p>If you have 1 principal monitor and the 3 mini monitors, the <code class="docutils literal notranslate"><span class="pre">target</span> <span class="pre">Display</span></code> order in Unity3D should be: RightCamera: 2, CenterCamera: 3, LeftCamera: 4</p></li>
+<li><p>If you have 2 principal monitor and the 3 mini monitors, the <code class="docutils literal notranslate"><span class="pre">target</span> <span class="pre">Display</span></code> order in Unity3D should be: RightCamera: 3, CenterCamera: 4, LeftCamera: 5</p></li>
+</ul>
+</li>
+<li><p>Note: If you were to have to change this, you’ll have to make sure the <code class="docutils literal notranslate"><span class="pre">target</span> <span class="pre">Display</span></code> in all Unity3D cameraS are correctly set (noiseCam and others etc).</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><img alt="TargetDisplay" src="../_images/TargetDisplay.png" /></p>
+<ul class="simple">
+<li><p>If monitors show <strong>No Signal</strong>, your GPU might have crashed.</p>
+<ul>
+<li><p>Launch drivers in search bar</p></li>
+<li><p>Check if GPU is disconnected, right click, uninstall completely, don’t worry this won’t delete the drivers, it will get reinstalled automatically after the next steps.</p></li>
+<li><p>Scan for new hardware</p></li>
+<li><p>Wait, Windows will automatically reinstall it once it is detected again, can take 15min or more.</p></li>
+</ul>
+</li>
+<li><p>If the wheels are not spinning correctly, or you hear some friction noise:</p>
+<ul>
+<li><p>Check the wheels are aligned and not touching any part of the rig, namely:</p>
+<ul>
+<li><p>Make sure the wheels shaft holder screws are not touching the wheel platform.</p></li>
+<li><p>Make sure the top surface of the wheels are not touching the monitor holders when spinning them.</p></li>
+<li><p>Make sure the wheels are not touching the bottom of the headplate holder when spinning them.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./docs"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="UseOverviewGuide.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">What is required &amp; how to use this codebase</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="Training_for_visuomotor_adaptation_tasks.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Training mice on the rig for visuomotor adaptation tasks</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hardware-tested-on-not-strict-requirements">Hardware tested on (not strict requirements):</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#software-required">Software Required:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-running-experiment">Before running experiment:</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#launching-the-experiment-gui">Launching the <code class="docutils literal notranslate"><span class="pre">Experiment</span> <span class="pre">GUI</span></code>:</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#attention-the-following-steps-must-be-done-in-order">ATTENTION: the following steps must be done in order:</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-the-wheels-and-try-them-out">Set up the Wheels and try them out:</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pump-and-water-valve">Pump and water valve:</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-an-experiment">Running an Experiment:</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshoot-and-common-issues">Troubleshoot and common Issues:</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By MWMathis Lab
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <div>Powered by <a href="https://jupyterbook.org/">Jupyter Book</a>.</div>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=5b4479735964841361fd"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

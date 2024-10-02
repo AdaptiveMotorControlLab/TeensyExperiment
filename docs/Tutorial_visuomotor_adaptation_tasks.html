@@ -1,48 +1,60 @@
 
+
 <!DOCTYPE html>
 
-<html>
+
+<html lang="en" data-content_root="" >
+
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
     <title>VR-tasks for visuomotor adaptation &#8212; TeensyExperiment</title>
-    
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+  <link href="../_static/styles/theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=5b4479735964841361fd" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
 
-    
-  <link rel="stylesheet"
-    href="../_static/vendor/fontawesome/5.13.0/css/all.min.css">
-  <link rel="preload" as="font" type="font/woff2" crossorigin
-    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-solid-900.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin
-    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-brands-400.woff2">
+  
+  <link href="../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=5b4479735964841361fd" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
-    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=5115cc725059bd94278eecd172e13a965bf8f5a9" type="text/css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/design-style.b7bb847fb20b106c3d81b95245e65545.min.css" />
-    
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf">
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=5b4479735964841361fd" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
+  <script src="../_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
 
     <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
     <script src="../_static/jquery.js"></script>
     <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
     <script src="../_static/doctools.js"></script>
     <script src="../_static/clipboard.min.js"></script>
     <script src="../_static/copybutton.js"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?digest=9c920249402e914e316237a7dbc6769907cce411"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown, .tag_hide_input div.cell_input, .tag_hide-input div.cell_input, .tag_hide_output div.cell_output, .tag_hide-output div.cell_output, .tag_hide_cell.cell, .tag_hide-cell.cell';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../_static/design-tabs.js"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
 const thebe_selector = ".thebe,.cell"
@@ -50,61 +62,104 @@ const thebe_selector_input = "pre"
 const thebe_selector_output = ".output, .cell_output"
 </script>
     <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'docs/Tutorial_visuomotor_adaptation_tasks';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Tutorial: SplitBelt Treadmill (Rig10)" href="Tutorial_rig10.html" />
-    <link rel="prev" title="DLCLive + Unity! (Under Construction)" href="DLCLiveunity.html" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="docsearch:language" content="None">
-    
-
-    <!-- Google Analytics -->
-    
+    <link rel="next" title="Tutorial: VR Rigs for entering sessions on GUI" href="Tutorial_entering_sessions_on_gui.html" />
+    <link rel="prev" title="Training mice on the rig for visuomotor adaptation tasks" href="Training_for_visuomotor_adaptation_tasks.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
   </head>
-  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="60">
-<!-- Checkboxes to toggle the left sidebar -->
-<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle navigation sidebar">
-<label class="overlay overlay-navbar" for="__navigation">
-    <div class="visually-hidden">Toggle navigation sidebar</div>
-</label>
-<!-- Checkboxes to toggle the in-page toc -->
-<input type="checkbox" class="sidebar-toggle" name="__page-toc" id="__page-toc" aria-label="Toggle in-page Table of Contents">
-<label class="overlay overlay-pagetoc" for="__page-toc">
-    <div class="visually-hidden">Toggle in-page Table of Contents</div>
-</label>
-<!-- Headers at the top -->
-<div class="announcement header-item noprint"></div>
-<div class="header header-item noprint"></div>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
 
-    
-    <div class="container-fluid" id="banner"></div>
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <div id="pst-scroll-pixel-helper"></div>
 
-    
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+    Back to top
+  </button>
 
-    <div class="container-xl">
-      <div class="row">
-          
-<!-- Sidebar -->
-<div class="bd-sidebar noprint" id="site-navigation">
-    <div class="bd-sidebar__content">
-        <div class="bd-sidebar__top"><div class="navbar-brand-box">
-    <a class="navbar-brand text-wrap" href="../index.html">
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
       
-        <!-- `logo` is deprecated in Sphinx 4.0, so remove this when we stop supporting 3 -->
+      <div class="bd-sidebar-primary bd-sidebar">
         
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+
+<a class="navbar-brand logo" href="../README.html">
+  
+  
+  
+  
+  
+    
+    
       
-      
-      <img src="../_static/logo.png" class="logo" alt="logo">
-      
-      
-      <h1 class="site-logo" id="site-title">TeensyExperiment</h1>
-      
-    </a>
-</div><form class="bd-search d-flex align-items-center" action="../search.html" method="get">
-  <i class="icon fas fa-search"></i>
-  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search this book..." aria-label="Search this book..." autocomplete="off" >
-</form><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
-    <div class="bd-toc-item active">
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="TeensyExperiment - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="TeensyExperiment - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
@@ -113,380 +168,310 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <p aria-level="2" class="caption" role="heading">
- <span class="caption-text">
-  GUI Overview
- </span>
-</p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">GUI Overview</span></p>
 <ul class="nav bd-sidenav">
- <li class="toctree-l1">
-  <a class="reference internal" href="../teensyexp/README.html">
-   Getting Started
-  </a>
- </li>
+<li class="toctree-l1"><a class="reference internal" href="../teensyexp/README.html">Getting Started</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading">
- <span class="caption-text">
-  Main Task Documentation
- </span>
-</p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Main Task Documentation</span></p>
 <ul class="nav bd-sidenav">
- <li class="toctree-l1">
-  <a class="reference internal" href="UseOverviewGuide.html">
-   What is required &amp; how to use this codebase
-  </a>
- </li>
+<li class="toctree-l1"><a class="reference internal" href="UseOverviewGuide.html">What is required &amp; how to use this codebase</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading">
- <span class="caption-text">
-  VR tasks tutorials
- </span>
-</p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">VR tasks tutorials</span></p>
 <ul class="current nav bd-sidenav">
- <li class="toctree-l1">
-  <a class="reference internal" href="DLCLiveunity.html">
-   DLCLive + Unity! (Under Construction)
-  </a>
- </li>
- <li class="toctree-l1 current active">
-  <a class="current reference internal" href="#">
-   VR-tasks for visuomotor adaptation
-  </a>
- </li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_VR_rigs.html">Tutorial: VR Rigs for rapid motor learning and adaptation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Training_for_visuomotor_adaptation_tasks.html">Training mice on the rig for visuomotor adaptation tasks</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">VR-tasks for visuomotor adaptation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_entering_sessions_on_gui.html">Tutorial: VR Rigs for entering sessions on GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_water_restriction.html">Tutorial: Water restriction to prepare mice for VR rig</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_VR_optogenetics.html">Tutorial: Optogenetics on VR rig</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DLCLiveunity.html">DLCLive + Unity! (Under Construction)</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading">
- <span class="caption-text">
-  Split-belt tutorials
- </span>
-</p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Split-belt tutorials</span></p>
 <ul class="nav bd-sidenav">
- <li class="toctree-l1">
-  <a class="reference internal" href="Tutorial_rig10.html">
-   Tutorial: SplitBelt Treadmill (Rig10)
-  </a>
- </li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorial_rig10.html">Tutorial: SplitBelt Treadmill (Rig10)</a></li>
+
 </ul>
 
     </div>
 </nav></div>
-        <div class="bd-sidebar__bottom">
-             <!-- To handle the deprecated key -->
-            
-        </div>
     </div>
-    <div id="rtd-footer-container"></div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/AdaptiveMotorControlLab/TeensyExperiment" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/AdaptiveMotorControlLab/TeensyExperiment/issues/new?title=Issue%20on%20page%20%2Fdocs/Tutorial_visuomotor_adaptation_tasks.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
 </div>
 
 
-          
-
-
-          
-<!-- A tiny helper pixel to detect if we've scrolled -->
-<div class="sbt-scroll-pixel-helper"></div>
-<!-- Main content -->
-<div class="col py-0 content-container">
-    
-    <div class="header-article row sticky-top noprint">
-        
 
 
 
-<div class="col py-1 d-flex header-article-main">
-    <div class="header-article__left">
-        
-        <label for="__navigation"
-  class="headerbtn"
-  data-toggle="tooltip"
-data-placement="right"
-title="Toggle navigation"
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/docs/Tutorial_visuomotor_adaptation_tasks.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
 >
   
 
-<span class="headerbtn__icon-container">
-  <i class="fas fa-bars"></i>
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
   </span>
-
-</label>
-
-        
-    </div>
-    <div class="header-article__right">
-<button onclick="toggleFullScreen()"
-  class="headerbtn"
-  data-toggle="tooltip"
-data-placement="bottom"
-title="Fullscreen mode"
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
 >
   
 
-<span class="headerbtn__icon-container">
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
   <i class="fas fa-expand"></i>
   </span>
 
 </button>
 
-<div class="menu-dropdown menu-dropdown-repository-buttons">
-  <button class="headerbtn menu-dropdown__trigger"
-      aria-label="Source repositories">
-      <i class="fab fa-github"></i>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
   </button>
-  <div class="menu-dropdown__content">
-    <ul>
-      <li>
-        <a href="https://github.com/AdaptiveMotorControlLab/TeensyExperiment"
-   class="headerbtn"
-   data-toggle="tooltip"
-data-placement="left"
-title="Source repository"
->
-  
+`);
+</script>
 
-<span class="headerbtn__icon-container">
-  <i class="fab fa-github"></i>
-  </span>
-<span class="headerbtn__text-container">repository</span>
-</a>
 
-      </li>
-      
-      <li>
-        <a href="https://github.com/AdaptiveMotorControlLab/TeensyExperiment/issues/new?title=Issue%20on%20page%20%2Fdocs/Tutorial_visuomotor_adaptation_tasks.html&body=Your%20issue%20content%20here."
-   class="headerbtn"
-   data-toggle="tooltip"
-data-placement="left"
-title="Open an issue"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-lightbulb"></i>
-  </span>
-<span class="headerbtn__text-container">open issue</span>
-</a>
-
-      </li>
-      
-    </ul>
-  </div>
-</div>
-
-<div class="menu-dropdown menu-dropdown-download-buttons">
-  <button class="headerbtn menu-dropdown__trigger"
-      aria-label="Download this page">
-      <i class="fas fa-download"></i>
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
   </button>
-  <div class="menu-dropdown__content">
-    <ul>
-      <li>
-        <a href="../_sources/docs/Tutorial_visuomotor_adaptation_tasks.md"
-   class="headerbtn"
-   data-toggle="tooltip"
-data-placement="left"
-title="Download source file"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-file"></i>
-  </span>
-<span class="headerbtn__text-container">.md</span>
-</a>
-
-      </li>
-      
-      <li>
-        
-<button onclick="printPdf(this)"
-  class="headerbtn"
-  data-toggle="tooltip"
-data-placement="left"
-title="Print to PDF"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-file-pdf"></i>
-  </span>
-<span class="headerbtn__text-container">.pdf</span>
-</button>
-
-      </li>
-      
-    </ul>
-  </div>
-</div>
-<label for="__page-toc"
-  class="headerbtn headerbtn-page-toc"
-  
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-list"></i>
-  </span>
-
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
 </label>
-
+</div></div>
+      
     </div>
+  
 </div>
-
-<!-- Table of contents -->
-<div class="col-md-3 bd-toc show noprint">
-    <div class="tocsection onthispage pt-5 pb-3">
-        <i class="fas fa-list"></i> Contents
-    </div>
-    <nav id="bd-toc-nav" aria-label="Page">
-        <ul class="visible nav section-nav flex-column">
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#main-layout-of-the-task">
-   Main layout of the task
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#adjustable-parameters">
-   Adjustable Parameters
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#example-tasks">
-   Example tasks
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#baseline-task">
-     Baseline task
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#task-1-implicit-adaptation">
-     Task 1: Implicit Adaptation
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#task-2-explicit-adaptation">
-     Task 2: Explicit Adaptation
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#task-3-length-change-adaptaion">
-     Task 3: Length Change adaptaion
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#other-tasks-and-parameters">
-     Other tasks and parameters:
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#appendix-and-links">
-     Appendix and Links:
-    </a>
-   </li>
-  </ul>
- </li>
-</ul>
-
-    </nav>
 </div>
-    </div>
-    <div class="article row">
-        <div class="col pl-md-3 pl-lg-5 content-container">
-            <!-- Table of contents that is only displayed when printing the page -->
-            <div id="jb-print-docs-body" class="onlyprint">
-                <h1>VR-tasks for visuomotor adaptation</h1>
-                <!-- Table of contents -->
-                <div id="print-main-content">
-                    <div id="jb-print-toc">
-                        
-                        <div>
-                            <h2> Contents </h2>
-                        </div>
-                        <nav aria-label="Page">
-                            <ul class="visible nav section-nav flex-column">
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#main-layout-of-the-task">
-   Main layout of the task
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#adjustable-parameters">
-   Adjustable Parameters
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#example-tasks">
-   Example tasks
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#baseline-task">
-     Baseline task
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#task-1-implicit-adaptation">
-     Task 1: Implicit Adaptation
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#task-2-explicit-adaptation">
-     Task 2: Explicit Adaptation
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#task-3-length-change-adaptaion">
-     Task 3: Length Change adaptaion
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#other-tasks-and-parameters">
-     Other tasks and parameters:
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#appendix-and-links">
-     Appendix and Links:
-    </a>
-   </li>
-  </ul>
- </li>
-</ul>
+              
+              
 
-                        </nav>
-                    </div>
-                </div>
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>VR-tasks for visuomotor adaptation</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
             </div>
-            <main id="main-content" role="main">
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#main-layout-of-the-task">Main layout of the task</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adjustable-parameters">Adjustable Parameters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-tasks">Example tasks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#training-task">Training task</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#baseline-task">Baseline task</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#task-1-implicit-adaptation">Task 1: Implicit Adaptation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#task-2-explicit-adaptation">Task 2: Explicit Adaptation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#task-3-length-change-adaptaion">Task 3: Length Change adaptaion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-a-session-with-optogenetics">Run a session with Optogenetics</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-it-in-the-teensy-gui">Setting it in the Teensy GUI</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-of-the-optogenetic-stimulation-tasks">Example of the optogenetic stimulation tasks:</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#implicit-adaptation-with-optogenetic-stimulation-from-t1-to-the-end-of-the-trial-10s-max-and-for-the-entire-perturbation-block"><strong>Implicit adaptation with optogenetic stimulation from T1 to the end of the trial, 10s max and for the entire perturbation block</strong></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#length-adaptation-with-optogenetic-stimulation-from-t1-to-the-end-of-the-trial-10s-max-and-for-the-entire-perturbation-block"><strong>Length adaptation with optogenetic stimulation from T1 to the end of the trial, 10s max and for the entire perturbation block</strong></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#other-tasks-and-parameters">Other tasks and parameters:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-and-links">Appendix and Links:</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
                 
-              <div>
-                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
   <section class="tex2jax_ignore mathjax_ignore" id="vr-tasks-for-visuomotor-adaptation">
-<h1>VR-tasks for visuomotor adaptation<a class="headerlink" href="#vr-tasks-for-visuomotor-adaptation" title="Permalink to this headline">#</a></h1>
+<h1>VR-tasks for visuomotor adaptation<a class="headerlink" href="#vr-tasks-for-visuomotor-adaptation" title="Permalink to this heading">#</a></h1>
 <p>Guide written by Sebastien Hausmann</p>
 <a class="reference internal image-reference" href="https://user-images.githubusercontent.com/37653619/201322926-bdd5e238-3cf0-4084-af8f-ac6d62bafc5c.png"><img alt="https://user-images.githubusercontent.com/37653619/201322926-bdd5e238-3cf0-4084-af8f-ac6d62bafc5c.png" class="align-center" src="https://user-images.githubusercontent.com/37653619/201322926-bdd5e238-3cf0-4084-af8f-ac6d62bafc5c.png" style="width: 400px;" /></a>
 <section id="main-layout-of-the-task">
-<h2>Main layout of the task<a class="headerlink" href="#main-layout-of-the-task" title="Permalink to this headline">#</a></h2>
+<h2>Main layout of the task<a class="headerlink" href="#main-layout-of-the-task" title="Permalink to this heading">#</a></h2>
 <p>Mice are trained to run on a virtual platform using both wheels to navigate in x-y space. The virtual platform is designed such that once the target is reached at the end of the platform, a trial restarts. Mice can fall of the platform or overshoot the target.
 The main <code class="docutils literal notranslate"><span class="pre">.exe</span></code> file is created through Unity 3D. Once created, it is not supposed to be edited for the course of the experiment. However, a broad range of parameters can be adjusted to edit the main task described.</p>
 </section>
 <section id="adjustable-parameters">
-<h2>Adjustable Parameters<a class="headerlink" href="#adjustable-parameters" title="Permalink to this headline">#</a></h2>
-<p>TODO: explain in details all parameters and how to adjust them depending on blocks.</p>
+<h2>Adjustable Parameters<a class="headerlink" href="#adjustable-parameters" title="Permalink to this heading">#</a></h2>
+<p>Most of the mouse_track task parameters can be adjusted. See below under section <span class="xref myst">Other tasks and parameters</span> for more details. They will directly overwrite the default parameters set in the teensy config files.
+However, if one wants to create a new config with pre-sets of these variables, this can also be done. More on this in the <span class="xref myst">task creation guide</span>.</p>
 </section>
 <section id="example-tasks">
-<h2>Example tasks<a class="headerlink" href="#example-tasks" title="Permalink to this headline">#</a></h2>
-<p>As described in <span class="xref myst">Overview VR Rigs</span>, launch the <code class="docutils literal notranslate"><span class="pre">teensyExperimentGUI</span></code>, connect wheels, choose your subject and select for instance the baseline task.</p>
+<h2>Example tasks<a class="headerlink" href="#example-tasks" title="Permalink to this heading">#</a></h2>
+<p>As described in <a class="reference internal" href="Tutorial_VR_rigs.html"><span class="doc std std-doc">Tutorial VR Rigs</span></a>, launch the <code class="docutils literal notranslate"><span class="pre">teensyExperimentGUI</span></code>, connect wheels, choose your subject and select for instance the baseline task.</p>
+<section id="training-task">
+<h3>Training task<a class="headerlink" href="#training-task" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p>In the teensyExperiment GUI, once the task is selected, press <code class="docutils literal notranslate"><span class="pre">Edit</span> <span class="pre">Task</span></code> to adjust the parameters. A training task should have the follwing parameters set:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">session_label</span></code>= shrt_trn_T1_pITI600</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">epochs</span></code> = 250</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">epoch_labels</span></code> = training</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_dist</span></code> = 1.0</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reward</span></code> = 90</p></li>
+</ul>
+</li>
+</ul>
+<p>Each day, the <strong>target_dist</strong> parameter needs to be incremented by 1.0, until the mouse reaches the target distance of 7.0. <strong>PLEASE ALSO INCREMENT IT IN THE SESSION_LABEL</strong>, for instance target_dist 2 will have a session label <code class="docutils literal notranslate"><span class="pre">srt_trn_T2_pITI600</span></code>. This makes it easier ot track in the database.
+The reward and more details can be adjusted following this table <span class="xref myst">Training_for_visuomotor_adaptation_tasks</span>.</p>
+<a class="reference internal image-reference" href="../_images/Teensy_gui_training.png"><img alt="../_images/Teensy_gui_training.png" class="align-center" src="../_images/Teensy_gui_training.png" style="width: 1000px;" /></a>
+</section>
 <section id="baseline-task">
-<h3>Baseline task<a class="headerlink" href="#baseline-task" title="Permalink to this headline">#</a></h3>
+<h3>Baseline task<a class="headerlink" href="#baseline-task" title="Permalink to this heading">#</a></h3>
 <p><strong>Parameters</strong></p>
-<a class="reference internal image-reference" href="https://user-images.githubusercontent.com/37653619/201386444-0f2ab7e9-ebf7-4ca9-a908-f340376a0232.png"><img alt="https://user-images.githubusercontent.com/37653619/201386444-0f2ab7e9-ebf7-4ca9-a908-f340376a0232.png" class="align-center" src="https://user-images.githubusercontent.com/37653619/201386444-0f2ab7e9-ebf7-4ca9-a908-f340376a0232.png" style="width: 400px;" /></a>
+<ul class="simple">
+<li><p>In the teensyExperiment GUI, once the task is selected, press <code class="docutils literal notranslate"><span class="pre">Edit</span> <span class="pre">Task</span></code> to adjust the parameters. A baseline task should have the follwing parameters set:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">session_label</span></code>= MT_baseline</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">epochs</span></code> = 250</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">epoch_labels</span></code> = baseline</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_dist</span></code> = 7.0</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reward</span></code> = 70</p></li>
+</ul>
+</li>
+</ul>
+<a class="reference internal image-reference" href="../_images/Teensy_gui_baseline.png"><img alt="../_images/Teensy_gui_baseline.png" class="align-center" src="../_images/Teensy_gui_baseline.png" style="width: 1000px;" /></a>
 </section>
 <section id="task-1-implicit-adaptation">
-<h3>Task 1: Implicit Adaptation<a class="headerlink" href="#task-1-implicit-adaptation" title="Permalink to this headline">#</a></h3>
+<h3>Task 1: Implicit Adaptation<a class="headerlink" href="#task-1-implicit-adaptation" title="Permalink to this heading">#</a></h3>
 <p>This task was designed to induce a sensory prediction error (SPE) by changing the gain of one wheel versus the other. In doing so, the mice will experience a discrepancy between their movement and the visual feedback they receive back from the monitors/game.</p>
 <a class="reference internal image-reference" href="https://user-images.githubusercontent.com/37653619/201323935-5eb3f3bd-5c42-4118-992d-a7e557ae2872.png"><img alt="https://user-images.githubusercontent.com/37653619/201323935-5eb3f3bd-5c42-4118-992d-a7e557ae2872.png" class="align-center" src="https://user-images.githubusercontent.com/37653619/201323935-5eb3f3bd-5c42-4118-992d-a7e557ae2872.png" style="width: 400px;" /></a>
-<p>The bias induced can be adjusted in the paremeter <code class="docutils literal notranslate"><span class="pre">bias</span></code>:</p>
+<p>The bias induced can be adjusted in the paremeter <code class="docutils literal notranslate"><span class="pre">bias</span></code> 0.0,-0.2301,0.0:</p>
 <a class="reference internal image-reference" href="https://user-images.githubusercontent.com/37653619/201902493-c8612b2e-06dc-48ac-88c3-f0a2ce115120.png"><img alt="https://user-images.githubusercontent.com/37653619/201902493-c8612b2e-06dc-48ac-88c3-f0a2ce115120.png" class="align-center" src="https://user-images.githubusercontent.com/37653619/201902493-c8612b2e-06dc-48ac-88c3-f0a2ce115120.png" style="width: 400px;" /></a>
 <p>The parameter <code class="docutils literal notranslate"><span class="pre">bias</span></code> affects the velocity vectors in the game from each wheel as such:</p>
 <div class="dropdown admonition">
@@ -497,9 +482,22 @@ The main <code class="docutils literal notranslate"><span class="pre">.exe</span
 </div>
 </div>
 <p>, with <code class="docutils literal notranslate"><span class="pre">v_adjust</span></code> generally = 1 and vectorAction[0] and [1] being the velocity read from the the wheel encoders, sent to Unity. In this example, the perturbation block (2nd block out of 3) is set to a negative <code class="docutils literal notranslate"><span class="pre">bias</span></code> of -0.23.</p>
+<div class="warning admonition">
+<p class="admonition-title">WARNING: Other parameters to adjust</p>
+<ul class="simple">
+<li><p>Other parameters have to be properly adjusted as this works on an “epoch” basis. Namely, the <code class="docutils literal notranslate"><span class="pre">epochs</span></code>, <code class="docutils literal notranslate"><span class="pre">epoch_labels</span></code> and <code class="docutils literal notranslate"><span class="pre">target_dist</span></code> have to be set to the correct values for each block.</p></li>
+<li><p>For instance for 75 baseline trials, followed by 100 perturbation trials and 75 washout trials:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">epochs</span></code> = 75,100,75,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">epoch_labels</span></code> = baseline,perturbation,washout</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_dist</span></code> = 7.0,7.0,7.0</p></li>
+</ul>
+</li>
+</ul>
+</div>
 </section>
 <section id="task-2-explicit-adaptation">
-<h3>Task 2: Explicit Adaptation<a class="headerlink" href="#task-2-explicit-adaptation" title="Permalink to this headline">#</a></h3>
+<h3>Task 2: Explicit Adaptation<a class="headerlink" href="#task-2-explicit-adaptation" title="Permalink to this heading">#</a></h3>
 <p>The explicit task was designed to induce an explict shift of the target in the visual field of view of the mouse. As the target on the platform the mice were trained on is chosen to be spawning on the entire width of the platform, 2 options were available in order to “displace the target in the field of view of the mouse”</p>
 <ul class="simple">
 <li><p>Rotate the platform</p></li>
@@ -513,7 +511,7 @@ The main <code class="docutils literal notranslate"><span class="pre">.exe</span
 <p>A starting angle of 0 (i.e., baseline and washout in this example) means the mouse will face the target platform perpendicularly. E.g., A negative angle turns the virtual field of view to the left.</p>
 </section>
 <section id="task-3-length-change-adaptaion">
-<h3>Task 3: Length Change adaptaion<a class="headerlink" href="#task-3-length-change-adaptaion" title="Permalink to this headline">#</a></h3>
+<h3>Task 3: Length Change adaptaion<a class="headerlink" href="#task-3-length-change-adaptaion" title="Permalink to this heading">#</a></h3>
 <p>The length change task was designed to study another form of explicit adaptation in which the mice have to quickly respond to a sudden change in length of the platform or distance from the target.</p>
 <a class="reference internal image-reference" href="https://user-images.githubusercontent.com/37653619/201898042-b37032e5-9140-4b0d-b87e-ef93e70a679d.png"><img alt="https://user-images.githubusercontent.com/37653619/201898042-b37032e5-9140-4b0d-b87e-ef93e70a679d.png" class="align-center" src="https://user-images.githubusercontent.com/37653619/201898042-b37032e5-9140-4b0d-b87e-ef93e70a679d.png" style="width: 400px;" /></a>
 <p>The parameter <code class="docutils literal notranslate"><span class="pre">target_dist</span></code> sets the total length of the platform by its distance from the start. As the end of the target (set by <code class="docutils literal notranslate"><span class="pre">target_size</span></code>) + the <code class="docutils literal notranslate"><span class="pre">target_dist</span></code> defines the end of the platform.</p>
@@ -521,13 +519,106 @@ The main <code class="docutils literal notranslate"><span class="pre">.exe</span
 <p>, in this example the <code class="docutils literal notranslate"><span class="pre">target_dist</span></code> during the perturbation block has been set to be twice the baseline and washout distance.</p>
 <p>During the perturbation block, the platform length is for instance divided by a factor of 2. The entire perturbation session will therefore show a target that is either closer or farther away depending on the experimenter’s choice. The mice will have to adapt their gait to slow down quicker or walk farther.</p>
 </section>
+<section id="run-a-session-with-optogenetics">
+<h3>Run a session with Optogenetics<a class="headerlink" href="#run-a-session-with-optogenetics" title="Permalink to this heading">#</a></h3>
+<div class="tip admonition">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>It is assumed that you know how to train mice on the rig, and that if you planned to run optogenetic stimulation, you have already trained the mice with the masking light turned on during their training. This masking light will also need to be turned on as soon as the task starts.</p></li>
+<li><p>If you never ran optogenetics before, please refer to the <a class="reference internal" href="Tutorial_VR_optogenetics.html"><span class="doc std std-doc">Optogenetics setup guide</span></a>.</p></li>
+</ul>
+</div>
+<p>The optogenetics extension can be used in any of the tasks. The optogenetics extension is a TTL signal that can be sent out of the Teensy to trigger an optogenetic stimulation. The parameters for the optogenetics extension can be set in the task script directly (see at section <span class="xref myst">Optogenetics setup guide - writing your own optogenetic stimulation protocol</span>. Or it can be added as a parameter in the Teensy GUI with the right/pre-made config files.</p>
+<section id="setting-it-in-the-teensy-gui">
+<h4>Setting it in the Teensy GUI<a class="headerlink" href="#setting-it-in-the-teensy-gui" title="Permalink to this heading">#</a></h4>
+<div class="warning admonition">
+<p class="admonition-title">WARNING: Before any use of the laser</p>
+<ul class="simple">
+<li><p>Make sure you have the lightmeter set up and charged.</p></li>
+<li><p>In the back of the laser, remove the TTL plug to enable the laser to be shine light regardless of the TTL signal (for testing purposes).</p></li>
+<li><p>Turn on the Laser by pressing the button on the laser power supply.</p>
+<ul>
+<li><p>Wait at least 10-15min for it to heat up, ideally turn it on as soon as you arrive in the room while you prepare the rest.</p></li>
+</ul>
+</li>
+<li><p>Tightly and carefully plug a pre-polished fiber into one of both output ends of the laser.</p></li>
+<li><p>Turn on the key on the laser to open up the laser shutter.</p></li>
+<li><p>Put the fiber above the lightmeter and turn the power dial to reach the expected power in mW. For fiber experiments we usually use 6-7mW, for transparent skull experiments we use 10-12mW.</p></li>
+<li><p>Once the power is set, turn off the key on the laser to close the shutter and <strong>plug back the TTL plug on the back</strong>.</p></li>
+</ul>
+</div>
+<ul class="simple">
+<li><p>In the Teensy GUI, select the main task you want to run.</p></li>
+<li><p>Click on <code class="docutils literal notranslate"><span class="pre">Edit</span> <span class="pre">Task</span></code> and add the following parameters; in this example we will run 75 baseline trials, 50 perturbation trials with optogenetic stimulation followed by 50 without optoptogenetic stimulation and 75 washout trials without optogenetic stimulation, NOTICE THIS CORRESPONDS TO 4 blocks. In our experiment, we have the laser pulse going for at most 10s, therefore, opto_stim_width is set to 10000ms.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">epochs</span></code> = 75,50,50,75</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">epoch_labels</span></code> = baseline,perturbation,perturbation,washout</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_ON</span></code> = 1.0</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_trial</span></code> = 0.0,1,0,1.0,0.0</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_stim_width</span></code> = 10000</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_freq</span></code> = 50</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_pulse_dur</span></code> = 5</p></li>
+</ul>
+</li>
+</ul>
+<div class="warning admonition">
+<p class="admonition-title">WARNING: 4 blocks</p>
+<p>Here the way the <code class="docutils literal notranslate"><span class="pre">opto_trial</span></code> is set, this allows for a differential stimulation between the 2 perturbation blocks. The first perturbation block can both have the optogenetic stimulation, or either one of them can have stimulation. This can be adjusted to your needs. <strong>BUT</strong> this also implies that you need to set other important parameters in 4 blocks as well, such as (if used), <code class="docutils literal notranslate"><span class="pre">epochs</span></code>, <code class="docutils literal notranslate"><span class="pre">epoch_labels</span></code>, <code class="docutils literal notranslate"><span class="pre">target_dist</span></code>, <code class="docutils literal notranslate"><span class="pre">bias</span></code>, <code class="docutils literal notranslate"><span class="pre">start_rot</span></code>.</p>
+</div>
+</section>
+<section id="example-of-the-optogenetic-stimulation-tasks">
+<h4>Example of the optogenetic stimulation tasks:<a class="headerlink" href="#example-of-the-optogenetic-stimulation-tasks" title="Permalink to this heading">#</a></h4>
+<div class="tip admonition">
+<p class="admonition-title">Note for best practice</p>
+<p>It is critical that you test the optogenetic stimulation before starting the experiment. This can be done by setting the following parameters and running the task. You can simply put for <code class="docutils literal notranslate"><span class="pre">epochs</span></code> = 1,1,1,1. This way you can, by hand, run one baseline trial. Then one perturbation trial and observe the laser turning on at the tip of the fibers. Another perturbation trial should yield the same, and finally the washout shouldn’t have the light on. This step is really important to ensure 1) that the laser works and 2) that the game doesn’t crash because some parameter was not set properly. If this happens after 75 trials, this can be a real issue, that’s why it’s safer to test beforehand.</p>
+</div>
+<section id="implicit-adaptation-with-optogenetic-stimulation-from-t1-to-the-end-of-the-trial-10s-max-and-for-the-entire-perturbation-block">
+<h5><strong>Implicit adaptation with optogenetic stimulation from T1 to the end of the trial, 10s max and for the entire perturbation block</strong><a class="headerlink" href="#implicit-adaptation-with-optogenetic-stimulation-from-t1-to-the-end-of-the-trial-10s-max-and-for-the-entire-perturbation-block" title="Permalink to this heading">#</a></h5>
+<ul class="simple">
+<li><p>Select the <code class="docutils literal notranslate"><span class="pre">mouse_track_tunnel_meso_baseline</span></code> task in the Teensy GUI.</p></li>
+<li><p>Click on <code class="docutils literal notranslate"><span class="pre">Edit</span> <span class="pre">Task</span></code> and add the following parameters:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">epochs</span></code> = 75,50,50,75</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">epoch_labels</span></code> = baseline,perturbation,perturbation,washout</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bias</span></code> = 0.0,-0.2301,-0.2301,0.0</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_ON</span></code> = 1.0</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_trial</span></code> = 0.0,1,0,1.0,0.0</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_stim_width</span></code> = 10000</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_freq</span></code> = 50</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_pulse_dur</span></code> = 5</p></li>
+</ul>
+</li>
+</ul>
+<a class="reference internal image-reference" href="../_images/Teensy_gui_ImpOptoVariables.png"><img alt="../_images/Teensy_gui_ImpOptoVariables.png" class="align-center" src="../_images/Teensy_gui_ImpOptoVariables.png" style="width: 600px;" /></a>
+</section>
+<section id="length-adaptation-with-optogenetic-stimulation-from-t1-to-the-end-of-the-trial-10s-max-and-for-the-entire-perturbation-block">
+<h5><strong>Length adaptation with optogenetic stimulation from T1 to the end of the trial, 10s max and for the entire perturbation block</strong><a class="headerlink" href="#length-adaptation-with-optogenetic-stimulation-from-t1-to-the-end-of-the-trial-10s-max-and-for-the-entire-perturbation-block" title="Permalink to this heading">#</a></h5>
+<ul class="simple">
+<li><p>Select the <code class="docutils literal notranslate"><span class="pre">mouse_track_tunnel_meso_baseline</span></code> task in the Teensy GUI.</p></li>
+<li><p>Click on <code class="docutils literal notranslate"><span class="pre">Edit</span> <span class="pre">Task</span></code> and add the following parameters:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">epochs</span></code> = 75,50,50,75</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">epoch_labels</span></code> = baseline,perturbation,perturbation,washout</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_dist</span></code> = 7.0,3.5,3.5,7.0</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_ON</span></code> = 1.0</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_trial</span></code> = 0.0,1,0,1.0,0.0</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_stim_width</span></code> = 10000</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_freq</span></code> = 50</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_pulse_dur</span></code> = 5</p></li>
+</ul>
+</li>
+</ul>
+<a class="reference internal image-reference" href="../_images/Teensy_gui_LenOptoVariables.png"><img alt="../_images/Teensy_gui_LenOptoVariables.png" class="align-center" src="../_images/Teensy_gui_LenOptoVariables.png" style="width: 600px;" /></a>
+</section>
+</section>
+</section>
 <section id="other-tasks-and-parameters">
-<h3>Other tasks and parameters:<a class="headerlink" href="#other-tasks-and-parameters" title="Permalink to this headline">#</a></h3>
+<h3>Other tasks and parameters:<a class="headerlink" href="#other-tasks-and-parameters" title="Permalink to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">camera_fov</span></code>: default 30.0. This is pre-parameterised for the triple monitor system and enables optimal displaying of the 3 cameras from Unity game onto the 3 mini monitors. Experimenters that want to change this value should first experiment in Unity editor.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">camera_angle</span></code>: default 0.0. The camera angle with regard to the horizon.</p></li>
 </ul>
-<ol>
+<ol class="arabic">
 <li><p><strong>Moving and resizing target and the platform</strong></p>
 <p>The main target position can be adjusted using different parameters when editing the task in <code class="docutils literal notranslate"><span class="pre">teensyExperiment</span> <span class="pre">GUI</span></code>, it can be:</p>
 <ul class="simple">
@@ -554,7 +645,7 @@ The main <code class="docutils literal notranslate"><span class="pre">.exe</span
 <li><p><code class="docutils literal notranslate"><span class="pre">adapt_target_dist</span></code>: This parameters is changing at each trial. For instance, if set to 0.1; everytime the mouse gets the reward, the target will be moved 0.1 game units farther on the next trial. If the mouse fails, it will be brought 0.1 game units closer. The Min and Max can be adjusted by the <code class="docutils literal notranslate"><span class="pre">min_target_dist</span></code> and <code class="docutils literal notranslate"><span class="pre">max_target_dist</span></code> respectively.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">min_target_dist</span></code>: for <code class="docutils literal notranslate"><span class="pre">adapt_target_dist</span></code> parameter.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">max_target_dist</span></code>: for <code class="docutils literal notranslate"><span class="pre">adapt_target_dist</span></code> parameter.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">bias</span></code>: As explained in <a class="reference external" href="#task-1-implicit-adaptation">Task 1 : Implicit adaptation</a>, the bias adjust the gain of one wheel versus the other.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bias</span></code>: As explained in <span class="xref myst">Task 1 : Implicit adaptation</span>, the bias adjust the gain of one wheel versus the other.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">use_clamp</span></code>: if 1.0, the starting rotation will be clamped regardless of the wheel movements.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">lateralPenalty</span></code>: a handicape that can be added on if the mice reach the borders, it will make it harder for them to push through the side of the platforms, versus coming back to the center.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">iti_velocity_threshold</span></code>: A threshold for the mice to stay below in order to be rewarded. Originally, the name refers to the velocity at which the mouse needs to stay under, in order to trigger the ITI.</p></li>
@@ -648,8 +739,12 @@ The main <code class="docutils literal notranslate"><span class="pre">.exe</span
 </div>
 </div>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">opto_ON</span></code>: Activate the option that the TTL can be sent out of the pin. Default: 0.0, inactive</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">opto_trial</span></code>: Choose what “epochs” or “blocks” you want your stimulation trials. E.g., <code class="docutils literal notranslate"><span class="pre">epoch_labels</span></code> = aseline, perturbation_OPTO, perturbation, washout will result in <code class="docutils literal notranslate"><span class="pre">opto_trial</span></code> = 0,1,0,0</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_ON</span></code>: Activate the option that the TTL can be sent out of the pin. Default: 0.0, inactive. Any of the following parameters will not take effect if this is not set to 1.0, this is a safety measure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opto_trial</span></code>: Choose what “epochs” or “blocks” you want your stimulation trials. E.g., <code class="docutils literal notranslate"><span class="pre">epoch_labels</span></code> = baseline,perturbation_OPTO,perturbation,washout must be entered as <code class="docutils literal notranslate"><span class="pre">opto_trial</span></code> = 0,1,0,0</p>
+<ul>
+<li><p>This will ensure that opto is only active during the first perturbation block, for instance.</p></li>
+</ul>
+</li>
 <li><p><code class="docutils literal notranslate"><span class="pre">opto_stim_width</span></code>: How long the opto should be ON. The duration of the stimulation. If the stimulation is based on distance on the platform, independently of the mouse’s movement, set it to a high number. Default: 32766 (max integer)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">opto_freq</span></code>: Frequency of the pulses. Default: 50Hz</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">opto_pulse_dur</span></code>: Duration of each pulse. Default: 5ms</p></li>
@@ -658,7 +753,7 @@ The main <code class="docutils literal notranslate"><span class="pre">.exe</span
 </ol>
 </section>
 <section id="appendix-and-links">
-<h3>Appendix and Links:<a class="headerlink" href="#appendix-and-links" title="Permalink to this headline">#</a></h3>
+<h3>Appendix and Links:<a class="headerlink" href="#appendix-and-links" title="Permalink to this heading">#</a></h3>
 <ul class="simple">
 <li><p><a class="reference external" href="https://github.com/AdaptiveMotorControlLab/teensy_tasks/blob/master/wheels/mouse_track_tunnel_adaptation_rot_task1.py">Example task script</a></p></li>
 </ul>
@@ -678,7 +773,7 @@ The main <code class="docutils literal notranslate"><span class="pre">.exe</span
             mode: "python"
         },
         kernelOptions: {
-            kernelName: "python3",
+            name: "python3",
             path: "./docs"
         },
         predefinedOutput: true
@@ -686,54 +781,126 @@ The main <code class="docutils literal notranslate"><span class="pre">.exe</span
     </script>
     <script>kernelName = 'python3'</script>
 
-              </div>
+                </article>
               
-            </main>
-            <footer class="footer-article noprint">
-                
-    <!-- Previous / next buttons -->
-<div class='prev-next-area'>
-    <a class='left-prev' id="prev-link" href="DLCLiveunity.html" title="previous page">
-        <i class="fas fa-angle-left"></i>
-        <div class="prev-next-info">
-            <p class="prev-next-subtitle">previous</p>
-            <p class="prev-next-title">DLCLive + Unity! (Under Construction)</p>
-        </div>
-    </a>
-    <a class='right-next' id="next-link" href="Tutorial_rig10.html" title="next page">
-    <div class="prev-next-info">
-        <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Tutorial: SplitBelt Treadmill (Rig10)</p>
-    </div>
-    <i class="fas fa-angle-right"></i>
-    </a>
-</div>
-            </footer>
-        </div>
-    </div>
-    <div class="footer-content row">
-        <footer class="col footer"><p>
-  
-    By MWMathis Lab<br/>
-  
-      &copy; Copyright 2022.<br/>
-    <div class="extra_footer">
-      <div>Powered by <a href="https://jupyterbook.org/">Jupyter Book</a>.</div>
 
-    </div>
-</p>
-        </footer>
-    </div>
-    
-</div>
-
-
+              
+              
+              
+              
+                <footer class="prev-next-footer">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="Training_for_visuomotor_adaptation_tasks.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Training mice on the rig for visuomotor adaptation tasks</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="Tutorial_entering_sessions_on_gui.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Tutorial: VR Rigs for entering sessions on GUI</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#main-layout-of-the-task">Main layout of the task</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adjustable-parameters">Adjustable Parameters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-tasks">Example tasks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#training-task">Training task</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#baseline-task">Baseline task</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#task-1-implicit-adaptation">Task 1: Implicit Adaptation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#task-2-explicit-adaptation">Task 2: Explicit Adaptation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#task-3-length-change-adaptaion">Task 3: Length Change adaptaion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-a-session-with-optogenetics">Run a session with Optogenetics</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-it-in-the-teensy-gui">Setting it in the Teensy GUI</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-of-the-optogenetic-stimulation-tasks">Example of the optogenetic stimulation tasks:</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#implicit-adaptation-with-optogenetic-stimulation-from-t1-to-the-end-of-the-trial-10s-max-and-for-the-entire-perturbation-block"><strong>Implicit adaptation with optogenetic stimulation from T1 to the end of the trial, 10s max and for the entire perturbation block</strong></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#length-adaptation-with-optogenetic-stimulation-from-t1-to-the-end-of-the-trial-10s-max-and-for-the-entire-perturbation-block"><strong>Length adaptation with optogenetic stimulation from T1 to the end of the trial, 10s max and for the entire perturbation block</strong></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#other-tasks-and-parameters">Other tasks and parameters:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-and-links">Appendix and Links:</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By MWMathis Lab
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <div>Powered by <a href="https://jupyterbook.org/">Jupyter Book</a>.</div>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
     </div>
+  </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf"></script>
+  <script src="../_static/scripts/bootstrap.js?digest=5b4479735964841361fd"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd"></script>
 
-
+  <footer class="bd-footer">
+  </footer>
   </body>
 </html>
