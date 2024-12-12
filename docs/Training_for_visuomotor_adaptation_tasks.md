@@ -64,7 +64,7 @@ The training is divided into several steps, each step is important to ensure tha
 - Weigh the mouse before the task and report its weight.
 ##### Preparing the session
 - Plug the monitors, Launch the **teensyExperiment GUI** and **CameraControl GUI**.
-- On the teensyExperiment GUI, once connected and **having followed the steps** described in the [task setup guide](Tutorial_VR_rigs), choose `MT_short_tunnel_training` Task.
+- On the teensyExperiment GUI, once connected and **having followed the steps** described in the [task setup guide](Tutorial_VR_rigs), choose `MT_tunnel_baseline_meso` Task.
     - Click on `Edit Task` and edit/check the following parameters:
         - `epoch_label`=`training`
         - `target_dist`=1
@@ -86,7 +86,7 @@ Follow the same steps as for day 1, but this time, the mouse will have to walk o
 - Weigh the mouse before the task and report its weight.
 ##### Preparing the session
 - Plug the monitors, Launch the **teensyExperiment GUI** and **CameraControl GUI**.
-- On the teensyExperiment GUI, once connected and **having followed the steps** described in the [task setup guide](Tutorial_VR_rigs), choose `MT_short_tunnel_training` Task.
+- On the teensyExperiment GUI, once connected and **having followed the steps** described in the [task setup guide](Tutorial_VR_rigs), choose `MT_tunnel_baseline_meso` Task.
     - Click on `Edit Task` and edit/check the following parameters:
         - `epoch_label`=`training`
         - `target_dist`=2

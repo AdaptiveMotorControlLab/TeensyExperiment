@@ -23,6 +23,7 @@ We will describe here only the main steps, to stay consice. More can parameters 
 - Select the task from the dropdown menu. This is CRITICAL as the task will define the structure of the data and the way it is stored in the database.
 - In general, the task should be `mouse_track_training`for all training days.
     - Once mice reach target distance 7 for 1-3 consecutive days with stable performances (Reward rate above 80% and no strong bias towards one side of the track - within -2 and +2 xmean at target), the task should be changed to `mouse_track_baseline` for the baseline phase.
+- If the session was another task from [Tutorial visuomotor adaptation tasks](Tutorial_visuomotor_adaptation_tasks.html#example_tasks), then choose the corresponding task, e.g., implicit task: `mouse_track_task1_vel_bias`, explicit task: `mouse_track_task2_startrot`, length shift task: `mouse_track_task3_len`.
 
 ### 4. Choose the experimenter name (CRITICAL)
 - Make sure you enter your experimenter_name, this will ensure you receive the session summary email.
