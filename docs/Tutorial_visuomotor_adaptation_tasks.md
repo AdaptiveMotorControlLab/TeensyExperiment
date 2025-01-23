@@ -216,8 +216,7 @@ It is critical that you test the optogenetic stimulation before starting the exp
 
 3. **Removing visual feedback**
 
-    You can use the possibility to switch the visual feedback to a blank screen starting at a set distance until the end of the trial. This can be set using the parameter `mask_dist`. The mask will replace the usual video feedback with a blank screen hiding the actual gameplay from the player, at a distance set by the number inserted in this parameter.
-
+    You can use the possibility to switch the visual feedback to a blank screen starting at a set distance until the end of the trial. This can be set using the parameter `mask_dist`. The mask will replace the usual video feedback with a blank screen hiding the actual gameplay from the player, at a distance set by the number inserted in this parameter. However, if you want to remove the visual feedback entirely, you can refer to the [No visual feedback task](Additional_Tasks.html#no-visual-feedback-task), in the Appendix:Additional Tasks section.
 4. **In-game perturbations parameters**
 
     Different game parameters can be used in order to perturb the game / add some challenge.
@@ -329,5 +328,5 @@ It is critical that you test the optogenetic stimulation before starting the exp
     - `opto_pulse_dur`: Duration of each pulse. Default: 5ms
 
 
-### Appendix and Links:
+### Appendix and Links
 - [Example task script](https://github.com/AdaptiveMotorControlLab/teensy_tasks/blob/master/wheels/mouse_track_tunnel_adaptation_rot_task1.py)
