@@ -185,6 +185,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="Tutorial_water_restriction.html">Tutorial: Water restriction to prepare mice for VR rig</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Tutorial_VR_optogenetics.html">Tutorial: Optogenetics on VR rig</a></li>
 <li class="toctree-l1"><a class="reference internal" href="DLCLiveunity.html">DLCLive + Unity! (Under Construction)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Additional_Tasks.html">Appendix: Additional tasks</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Split-belt tutorials</span></p>
 <ul class="nav bd-sidenav">
@@ -403,7 +404,7 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#other-tasks-and-parameters">Other tasks and parameters:</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-and-links">Appendix and Links:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-and-links">Appendix and Links</a></li>
 </ul>
 </li>
 </ul>
@@ -476,8 +477,8 @@ The reward and more details can be adjusted following this table <span class="xr
 <p>The parameter <code class="docutils literal notranslate"><span class="pre">bias</span></code> affects the velocity vectors in the game from each wheel as such:</p>
 <div class="dropdown admonition">
 <p class="admonition-title">Click the button to see API Docs</p>
-<div class="highlight-c# notranslate"><div class="highlight"><pre><span></span><span class="kt">float</span><span class="w"> </span><span class="n">left_activity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mathf</span><span class="p">.</span><span class="n">Max</span><span class="p">(</span><span class="n">v_adjust</span><span class="o">*</span><span class="p">(</span><span class="m">1</span><span class="o">-</span><span class="n">velocityBias</span><span class="p">)</span><span class="o">*</span><span class="n">vectorAction</span><span class="p">[</span><span class="m">0</span><span class="p">],</span><span class="w"> </span><span class="m">0.0f</span><span class="p">);</span>
-<span class="kt">float</span><span class="w"> </span><span class="n">right_activity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mathf</span><span class="p">.</span><span class="n">Max</span><span class="p">(</span><span class="n">v_adjust</span><span class="o">*</span><span class="p">(</span><span class="m">1</span><span class="o">+</span><span class="n">velocityBias</span><span class="p">)</span><span class="o">*</span><span class="n">vectorAction</span><span class="p">[</span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="m">0.0f</span><span class="p">);</span>
+<div class="highlight-c# notranslate"><div class="highlight"><pre><span></span><span class="kt">float</span><span class="w"> </span><span class="n">left_activity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mathf</span><span class="p">.</span><span class="n">Max</span><span class="p">(</span><span class="n">v_adjust</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">velocityBias</span><span class="p">)</span><span class="o">*</span><span class="n">vectorAction</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">);</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">right_activity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mathf</span><span class="p">.</span><span class="n">Max</span><span class="p">(</span><span class="n">v_adjust</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">velocityBias</span><span class="p">)</span><span class="o">*</span><span class="n">vectorAction</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
@@ -637,7 +638,7 @@ The reward and more details can be adjusted following this table <span class="xr
 <p>Defining the direction of the rotating vector of the wheel is set by this parameter. By default, <code class="docutils literal notranslate"><span class="pre">congruent_wheels</span></code> is set to 1, meaning that the right wheel will make the player go right, the left wheel go left. Setting it to 0 will invert this.</p>
 </li>
 <li><p><strong>Removing visual feedback</strong></p>
-<p>You can use the possibility to switch the visual feedback to a blank screen starting at a set distance until the end of the trial. This can be set using the parameter <code class="docutils literal notranslate"><span class="pre">mask_dist</span></code>. The mask will replace the usual video feedback with a blank screen hiding the actual gameplay from the player, at a distance set by the number inserted in this parameter.</p>
+<p>You can use the possibility to switch the visual feedback to a blank screen starting at a set distance until the end of the trial. This can be set using the parameter <code class="docutils literal notranslate"><span class="pre">mask_dist</span></code>. The mask will replace the usual video feedback with a blank screen hiding the actual gameplay from the player, at a distance set by the number inserted in this parameter. However, if you want to remove the visual feedback entirely, you can refer to the <span class="xref myst">No visual feedback task</span>, in the Appendix:Additional Tasks section.</p>
 </li>
 <li><p><strong>In-game perturbations parameters</strong></p>
 <p>Different game parameters can be used in order to perturb the game / add some challenge.</p>
@@ -675,7 +676,7 @@ The reward and more details can be adjusted following this table <span class="xr
 </ul>
 <div class="dropdown admonition">
 <p class="admonition-title">Trigger ON and OFF functions, for BRAKE</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">brake_on</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">brake_on</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">brakeON</span> <span class="o">==</span> <span class="kc">False</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;braking&#39;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">teensy</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;brake_ON&#39;</span><span class="p">)</span>
@@ -686,7 +687,7 @@ The reward and more details can be adjusted following this table <span class="xr
         <span class="bp">self</span><span class="o">.</span><span class="n">brake_event_time</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_time</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">brake_event</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">brakeON</span><span class="p">)</span>
 
-<span class="k">def</span> <span class="nf">brake_off</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">brake_off</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">brakeON</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;unbraking&#39;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">teensy</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;brake_OFF&#39;</span><span class="p">)</span>
@@ -703,7 +704,7 @@ The reward and more details can be adjusted following this table <span class="xr
 <p>Here’s an example of how this was done for one task:</p>
 <div class="dropdown admonition">
 <p class="admonition-title">Trigger ON and OFF functions, for OPTO</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">opto_on</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">opto_on</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">opto_ON</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">optoON</span> <span class="o">==</span> <span class="kc">False</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;firing laser&#39;</span><span class="p">)</span>
@@ -713,7 +714,7 @@ The reward and more details can be adjusted following this table <span class="xr
             <span class="bp">self</span><span class="o">.</span><span class="n">opto_event_time</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_time</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">opto_event</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">optoON</span><span class="p">)</span>
 
-<span class="k">def</span> <span class="nf">opto_off</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">opto_off</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
     
     <span class="k">if</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">optoON</span> <span class="o">==</span> <span class="kc">True</span><span class="p">):</span>
         <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;stopping laser&#39;</span><span class="p">)</span>
@@ -753,7 +754,7 @@ The reward and more details can be adjusted following this table <span class="xr
 </ol>
 </section>
 <section id="appendix-and-links">
-<h3>Appendix and Links:<a class="headerlink" href="#appendix-and-links" title="Permalink to this heading">#</a></h3>
+<h3>Appendix and Links<a class="headerlink" href="#appendix-and-links" title="Permalink to this heading">#</a></h3>
 <ul class="simple">
 <li><p><a class="reference external" href="https://github.com/AdaptiveMotorControlLab/teensy_tasks/blob/master/wheels/mouse_track_tunnel_adaptation_rot_task1.py">Example task script</a></p></li>
 </ul>
@@ -842,7 +843,7 @@ The reward and more details can be adjusted following this table <span class="xr
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#other-tasks-and-parameters">Other tasks and parameters:</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-and-links">Appendix and Links:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-and-links">Appendix and Links</a></li>
 </ul>
 </li>
 </ul>

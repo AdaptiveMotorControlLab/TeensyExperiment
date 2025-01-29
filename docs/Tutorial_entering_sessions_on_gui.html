@@ -185,6 +185,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="Tutorial_water_restriction.html">Tutorial: Water restriction to prepare mice for VR rig</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Tutorial_VR_optogenetics.html">Tutorial: Optogenetics on VR rig</a></li>
 <li class="toctree-l1"><a class="reference internal" href="DLCLiveunity.html">DLCLive + Unity! (Under Construction)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Additional_Tasks.html">Appendix: Additional tasks</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Split-belt tutorials</span></p>
 <ul class="nav bd-sidenav">
@@ -429,10 +430,22 @@ Moreover, this is directly related to our use of DataJoint for data storage and 
 </section>
 <section id="entering-sessions-on-the-gui">
 <h2>Entering sessions on the GUI<a class="headerlink" href="#entering-sessions-on-the-gui" title="Permalink to this heading">#</a></h2>
+<p>This part assumes the GUI was already set up on your machine. If not, refer to the <a class="reference external" href="https://github.com/AdaptiveMotorControlLab/auxPipelines-DataJoint_Mathis">Pipeline repo containing the transfer GUI</a>.</p>
 <section id="launch-the-gui">
 <h3>1. Launch the GUI<a class="headerlink" href="#launch-the-gui" title="Permalink to this heading">#</a></h3>
 <ul class="simple">
-<li><p>Open the GUI by running the <code class="docutils literal notranslate"><span class="pre">rigDataJointGui</span></code> script in the terminal.</p></li>
+<li><p>Open the GUI:</p>
+<ul>
+<li><p>On Rig: On our rigs, on the desktop, double-click on the <code class="docutils literal notranslate"><span class="pre">GUI.bat</span></code> (can have different names. Rig6: <code class="docutils literal notranslate"><span class="pre">new_GUI.bat.Shortcut</span></code>)</p></li>
+<li><p>Through terminal: on Rig6:</p>
+<ul>
+<li><p>cd in <code class="docutils literal notranslate"><span class="pre">C:\Users\mathis-rig-6\Desktop\Seb\Projects\auxPipelines-DataJoint_Mathis\gui_transfer</span></code></p></li>
+<li><p>run <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">activate</span> <span class="pre">newdjdlcgui</span></code></p></li>
+<li><p>run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">main.py</span></code></p></li>
+</ul>
+</li>
+</ul>
+</li>
 <li><p>The GUI will open in a new window.</p></li>
 </ul>
 </section>
