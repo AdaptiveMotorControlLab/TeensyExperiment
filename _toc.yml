@@ -18,6 +18,7 @@ parts:
   - file: docs/Tutorial_water_restriction
   - file: docs/Tutorial_VR_optogenetics
   - file: docs/DLCLiveunity
+  - file: docs/Additional_Tasks
 - caption: Split-belt tutorials
   chapters:
   - file: docs/Tutorial_rig10
