@@ -12,8 +12,14 @@ We will describe here only the main steps, to stay consice. More can parameters 
 `````
 
 ## Entering sessions on the GUI
+This part assumes the GUI was already set up on your machine. If not, refer to the [Pipeline repo containing the transfer GUI](https://github.com/AdaptiveMotorControlLab/auxPipelines-DataJoint_Mathis).
 ### 1. Launch the GUI
-- Open the GUI by running the `rigDataJointGui` script in the terminal.
+- Open the GUI:
+    - On Rig: On our rigs, on the desktop, double-click on the `GUI.bat` (can have different names. Rig6: `new_GUI.bat.Shortcut`)
+    - Through terminal: on Rig6: 
+        - cd in `C:\Users\mathis-rig-6\Desktop\Seb\Projects\auxPipelines-DataJoint_Mathis\gui_transfer`
+        - run `conda activate newdjdlcgui`
+        - run `python main.py`
 - The GUI will open in a new window.
 
 ### 2. Choose the subject
