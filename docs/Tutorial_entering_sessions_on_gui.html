@@ -1,13 +1,12 @@
 
-
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="" >
+<html lang="en" data-content_root="../" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Tutorial: VR Rigs for entering sessions on GUI &#8212; TeensyExperiment</title>
   
@@ -15,53 +14,49 @@
   
   <script data-cfasync="false">
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
-<link href="../_static/styles/bootstrap.css?digest=5b4479735964841361fd" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
 
   
-  <link href="../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=5b4479735964841361fd" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
-    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
-    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=5b4479735964841361fd" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
-  <script src="../_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-    <script src="../_static/jquery.js"></script>
-    <script src="../_static/underscore.js"></script>
-    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-    <script src="../_static/doctools.js"></script>
-    <script src="../_static/clipboard.min.js"></script>
-    <script src="../_static/copybutton.js"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../_static/togglebutton.js"></script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../_static/design-tabs.js"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
-const thebe_selector = ".thebe,.cell"
-const thebe_selector_input = "pre"
-const thebe_selector_output = ".output, .cell_output"
-</script>
-    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'docs/Tutorial_entering_sessions_on_gui';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -76,28 +71,23 @@ const thebe_selector_output = ".output, .cell_output"
 
   
   
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
   
   <div id="pst-scroll-pixel-helper"></div>
-
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
-    <i class="fa-solid fa-arrow-up"></i>
-    Back to top
-  </button>
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
 
   
   <input type="checkbox"
           class="sidebar-toggle"
-          name="__primary"
-          id="__primary"/>
-  <label class="overlay overlay-primary" for="__primary"></label>
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
   <input type="checkbox"
           class="sidebar-toggle"
-          name="__secondary"
-          id="__secondary"/>
-  <label class="overlay overlay-secondary" for="__secondary"></label>
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
   <div class="search-button__wrapper">
     <div class="search-button__overlay"></div>
@@ -119,12 +109,20 @@ const thebe_selector_output = ".output, .cell_output"
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form></div>
   </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
   
-    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
-    </nav>
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
   
+
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
+      
+      
       
       <div class="bd-sidebar-primary bd-sidebar">
         
@@ -140,6 +138,8 @@ const thebe_selector_output = ".output, .cell_output"
     <div class="sidebar-primary-items__start sidebar-primary__section">
         <div class="sidebar-primary-item">
 
+  
+    
   
 
 <a class="navbar-brand logo" href="../README.html">
@@ -158,7 +158,18 @@ const thebe_selector_output = ".output, .cell_output"
   
   
 </a></div>
-        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
@@ -206,7 +217,7 @@ const thebe_selector_output = ".output, .cell_output"
 
       </div>
       
-      <main id="main-content" class="bd-main">
+      <main id="main-content" class="bd-main" role="main">
         
         
 
@@ -215,14 +226,14 @@ const thebe_selector_output = ".output, .cell_output"
           <div class="bd-content">
             <div class="bd-article-container">
               
-              <div class="bd-header-article">
+              <div class="bd-header-article d-print-none">
 <div class="header-article-items header-article__inner">
   
     <div class="header-article-items__start">
       
-        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
   <span class="fa-solid fa-bars"></span>
-</label></div>
+</button></div>
       
     </div>
   
@@ -347,10 +358,10 @@ const thebe_selector_output = ".output, .cell_output"
 
 <script>
 document.write(`
-  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
-    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
-    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
   </button>
 `);
 </script>
@@ -358,14 +369,14 @@ document.write(`
 
 <script>
 document.write(`
-  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
   </button>
 `);
 </script>
-<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
-</label>
+</button>
 </div></div>
       
     </div>
@@ -414,14 +425,14 @@ document.write(`
               
                 
 <div id="searchbox"></div>
-                <article class="bd-article" role="main">
+                <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="tutorial-vr-rigs-for-entering-sessions-on-gui">
-<h1>Tutorial: VR Rigs for entering sessions on GUI<a class="headerlink" href="#tutorial-vr-rigs-for-entering-sessions-on-gui" title="Permalink to this heading">#</a></h1>
+<h1>Tutorial: VR Rigs for entering sessions on GUI<a class="headerlink" href="#tutorial-vr-rigs-for-entering-sessions-on-gui" title="Link to this heading">#</a></h1>
 <p>Guide written by Sebastien Hausmann</p>
 <section id="introduction">
-<h2>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">#</a></h2>
-<p>In this guide, we will explain how to enter newly acquired sessions from the rig, to datajoint, through a GUI. This guide is intended for users who are already familiar with the rig and the tasks. If you are not familiar with the rig, please refer to the <span class="xref myst">rig setup guide</span> and the <span class="xref myst">task setup guide</span>.
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>In this guide, we will explain how to enter newly acquired sessions from the rig, to datajoint, through a GUI. This guide is intended for users who are already familiar with the rig and the tasks. If you are not familiar with the rig, please refer to the <a class="reference internal" href="#Tutorial_rig_setup"><span class="xref myst">rig setup guide</span></a> and the <a class="reference internal" href="#Tutorial_rapid_motor_learning_and_adaptation_tasks"><span class="xref myst">task setup guide</span></a>.
 Moreover, this is directly related to our use of DataJoint for data storage and management. If you are not familiar with DataJoint, please refer to the <a class="reference external" href="https://docs.datajoint.io/">DataJoint documentation</a>.</p>
 <div class="tip admonition">
 <p class="admonition-title">Note</p>
@@ -429,10 +440,10 @@ Moreover, this is directly related to our use of DataJoint for data storage and 
 </div>
 </section>
 <section id="entering-sessions-on-the-gui">
-<h2>Entering sessions on the GUI<a class="headerlink" href="#entering-sessions-on-the-gui" title="Permalink to this heading">#</a></h2>
+<h2>Entering sessions on the GUI<a class="headerlink" href="#entering-sessions-on-the-gui" title="Link to this heading">#</a></h2>
 <p>This part assumes the GUI was already set up on your machine. If not, refer to the <a class="reference external" href="https://github.com/AdaptiveMotorControlLab/auxPipelines-DataJoint_Mathis">Pipeline repo containing the transfer GUI</a>.</p>
 <section id="launch-the-gui">
-<h3>1. Launch the GUI<a class="headerlink" href="#launch-the-gui" title="Permalink to this heading">#</a></h3>
+<h3>1. Launch the GUI<a class="headerlink" href="#launch-the-gui" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Open the GUI:</p>
 <ul>
@@ -450,13 +461,13 @@ Moreover, this is directly related to our use of DataJoint for data storage and 
 </ul>
 </section>
 <section id="choose-the-subject">
-<h3>2. Choose the subject<a class="headerlink" href="#choose-the-subject" title="Permalink to this heading">#</a></h3>
+<h3>2. Choose the subject<a class="headerlink" href="#choose-the-subject" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Select the subject from the dropdown menu, OR (advised), directly choose the <code class="docutils literal notranslate"><span class="pre">.pickle</span></code> file from the <code class="docutils literal notranslate"><span class="pre">Add</span> <span class="pre">Teensy</span> <span class="pre">file</span></code> button. This will ensure autocompletion of the subject’s information and is less prone to errors.</p></li>
 </ul>
 </section>
 <section id="choose-the-task-critical">
-<h3>3. Choose the task (CRITICAL)<a class="headerlink" href="#choose-the-task-critical" title="Permalink to this heading">#</a></h3>
+<h3>3. Choose the task (CRITICAL)<a class="headerlink" href="#choose-the-task-critical" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Select the task from the dropdown menu. This is CRITICAL as the task will define the structure of the data and the way it is stored in the database.</p></li>
 <li><p>In general, the task should be <code class="docutils literal notranslate"><span class="pre">mouse_track_training</span></code>for all training days.</p>
@@ -464,24 +475,24 @@ Moreover, this is directly related to our use of DataJoint for data storage and 
 <li><p>Once mice reach target distance 7 for 1-3 consecutive days with stable performances (Reward rate above 80% and no strong bias towards one side of the track - within -2 and +2 xmean at target), the task should be changed to <code class="docutils literal notranslate"><span class="pre">mouse_track_baseline</span></code> for the baseline phase.</p></li>
 </ul>
 </li>
-<li><p>If the session was another task from <span class="xref myst">Tutorial visuomotor adaptation tasks</span>, then choose the corresponding task, e.g., implicit task: <code class="docutils literal notranslate"><span class="pre">mouse_track_task1_vel_bias</span></code>, explicit task: <code class="docutils literal notranslate"><span class="pre">mouse_track_task2_startrot</span></code>, length shift task: <code class="docutils literal notranslate"><span class="pre">mouse_track_task3_len</span></code>.</p></li>
+<li><p>If the session was another task from <a class="reference internal" href="#Tutorial_visuomotor_adaptation_tasks.html#example_tasks"><span class="xref myst">Tutorial visuomotor adaptation tasks</span></a>, then choose the corresponding task, e.g., implicit task: <code class="docutils literal notranslate"><span class="pre">mouse_track_task1_vel_bias</span></code>, explicit task: <code class="docutils literal notranslate"><span class="pre">mouse_track_task2_startrot</span></code>, length shift task: <code class="docutils literal notranslate"><span class="pre">mouse_track_task3_len</span></code>.</p></li>
 </ul>
 </section>
 <section id="choose-the-experimenter-name-critical">
-<h3>4. Choose the experimenter name (CRITICAL)<a class="headerlink" href="#choose-the-experimenter-name-critical" title="Permalink to this heading">#</a></h3>
+<h3>4. Choose the experimenter name (CRITICAL)<a class="headerlink" href="#choose-the-experimenter-name-critical" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Make sure you enter your experimenter_name, this will ensure you receive the session summary email.</p></li>
 </ul>
 </section>
 <section id="enter-the-mouse-delta-weight-loss-critical">
-<h3>5. Enter the mouse delta weight loss (CRITICAL)<a class="headerlink" href="#enter-the-mouse-delta-weight-loss-critical" title="Permalink to this heading">#</a></h3>
+<h3>5. Enter the mouse delta weight loss (CRITICAL)<a class="headerlink" href="#enter-the-mouse-delta-weight-loss-critical" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>This information is obtained from the excel sheet where you report your daily weight loss.</p></li>
 <li><p>Make sure to enter the number with “.” for decimals. For instance: a 5.5% weight loss will be written: 5.5</p></li>
 </ul>
 </section>
 <section id="enter-the-session-notes-critical">
-<h3>6. Enter the session notes (CRITICAL)<a class="headerlink" href="#enter-the-session-notes-critical" title="Permalink to this heading">#</a></h3>
+<h3>6. Enter the session notes (CRITICAL)<a class="headerlink" href="#enter-the-session-notes-critical" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Here you can enter any information you think is relevant for the session. This can be a summary of the mouse’s performance, any issues that occured during the session, or any other information you think is relevant.</p></li>
 </ul>
@@ -496,12 +507,13 @@ Moreover, this is directly related to our use of DataJoint for data storage and 
 </div>
 </section>
 <section id="add-optogenetic-details-if-applicable-but-also-critical">
-<h3>7. Add Optogenetic details (if applicable, but also CRITICAL)<a class="headerlink" href="#add-optogenetic-details-if-applicable-but-also-critical" title="Permalink to this heading">#</a></h3>
-<p>If you ran an optogenetic session (please refer to the <span class="xref myst">Tutorial visuomotor adaptation tasks</span> for more information), you will need to enter the optogenetic details. This is CRITICAL to not forget or not mis-enter.</p>
+<h3>7. Add Optogenetic details (if applicable, but also CRITICAL)<a class="headerlink" href="#add-optogenetic-details-if-applicable-but-also-critical" title="Link to this heading">#</a></h3>
+<p>If you ran an optogenetic session (please refer to the <a class="reference internal" href="#Tutorial_visuomotor_adaptation_tasks.html#run-a-session-with-optogenetics"><span class="xref myst">Tutorial visuomotor adaptation tasks</span></a> for more information), you will need to enter the optogenetic details. This is CRITICAL to not forget or not mis-enter.</p>
 <p>Here’s how the GUI looks like when you didn’t run optogenetics and you need to set it to none:</p>
-<a class="reference internal image-reference" href="../_images/GUI_optoNone.png"><img alt="../_images/GUI_optoNone.png" class="align-center" src="../_images/GUI_optoNone.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/GUI_optoNone.png"><img alt="../_images/GUI_optoNone.png" class="align-center" src="../_images/GUI_optoNone.png" style="width: 800px;" />
+</a>
 <section id="if-you-ran-an-implicit-adaptation-session-or-a-length-adaptation-session-with-transparent-skulls">
-<h4>If you ran an <strong>implicit adaptation session</strong> or a <strong>length adaptation session</strong>, with <strong>transparent skulls</strong>:<a class="headerlink" href="#if-you-ran-an-implicit-adaptation-session-or-a-length-adaptation-session-with-transparent-skulls" title="Permalink to this heading">#</a></h4>
+<h4>If you ran an <strong>implicit adaptation session</strong> or a <strong>length adaptation session</strong>, with <strong>transparent skulls</strong>:<a class="headerlink" href="#if-you-ran-an-implicit-adaptation-session-or-a-length-adaptation-session-with-transparent-skulls" title="Link to this heading">#</a></h4>
 <ul class="simple">
 <li><p>Set the parameters to:</p>
 <ul>
@@ -513,10 +525,11 @@ Moreover, this is directly related to our use of DataJoint for data storage and 
 </li>
 <li><p>In the session note, please specify the mW, the frequency and the pulse duration used for the session; should always be 10-12mW, 50Hz, 5ms.</p></li>
 </ul>
-<a class="reference internal image-reference" href="../_images/GUI_optoTransparent.png"><img alt="../_images/GUI_optoTransparent.png" class="align-center" src="../_images/GUI_optoTransparent.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/GUI_optoTransparent.png"><img alt="../_images/GUI_optoTransparent.png" class="align-center" src="../_images/GUI_optoTransparent.png" style="width: 800px;" />
+</a>
 </section>
 <section id="if-you-ran-an-implicit-adaptation-session-or-a-length-adaptation-session-with-fiber-implant">
-<h4>If you ran an <strong>implicit adaptation session</strong> or a <strong>length adaptation session</strong>, with <strong>fiber implant</strong>:<a class="headerlink" href="#if-you-ran-an-implicit-adaptation-session-or-a-length-adaptation-session-with-fiber-implant" title="Permalink to this heading">#</a></h4>
+<h4>If you ran an <strong>implicit adaptation session</strong> or a <strong>length adaptation session</strong>, with <strong>fiber implant</strong>:<a class="headerlink" href="#if-you-ran-an-implicit-adaptation-session-or-a-length-adaptation-session-with-fiber-implant" title="Link to this heading">#</a></h4>
 <ul class="simple">
 <li><p>Set the parameters to:</p>
 <ul>
@@ -527,15 +540,17 @@ Moreover, this is directly related to our use of DataJoint for data storage and 
 </ul>
 </li>
 </ul>
-<a class="reference internal image-reference" href="../_images/GUI_optoFibers.png"><img alt="../_images/GUI_optoFibers.png" class="align-center" src="../_images/GUI_optoFibers.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/GUI_optoFibers.png"><img alt="../_images/GUI_optoFibers.png" class="align-center" src="../_images/GUI_optoFibers.png" style="width: 800px;" />
+</a>
 <ul class="simple">
 <li><p>In the session note, please specify the mW, the frequency and the pulse duration used for the session; should always be 6mW, 50Hz, 5ms.</p></li>
 </ul>
 </section>
 </section>
 <section id="add-session-files-critical">
-<h3>8. Add session files (CRITICAL)<a class="headerlink" href="#add-session-files-critical" title="Permalink to this heading">#</a></h3>
-<a class="reference internal image-reference" href="../_images/GUI_main.png"><img alt="../_images/GUI_main.png" class="align-center" src="../_images/GUI_main.png" style="width: 800px;" /></a>
+<h3>8. Add session files (CRITICAL)<a class="headerlink" href="#add-session-files-critical" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="../_images/GUI_main.png"><img alt="../_images/GUI_main.png" class="align-center" src="../_images/GUI_main.png" style="width: 800px;" />
+</a>
 <ul class="simple">
 <li><p>Click on the <code class="docutils literal notranslate"><span class="pre">Add</span> <span class="pre">Teensy</span> <span class="pre">file</span></code> button if you haven’t added the file directly before starting to enter the above information. NOTE: There should always just be one file per session/attempt.</p>
 <ul>
@@ -544,24 +559,26 @@ Moreover, this is directly related to our use of DataJoint for data storage and 
 </li>
 <li><p>Click on <code class="docutils literal notranslate"><span class="pre">Add</span> <span class="pre">Timestamp(s)</span> <span class="pre">file</span></code>to add the video timestamp files. These are recorded from CameraControl GUI and are necessary to synchronize the video with the data. NOTE: There should always be 2 files per session/attempt.</p></li>
 </ul>
-<a class="reference internal image-reference" href="../_images/GUI_TSfiles.png"><img alt="../_images/GUI_TSfiles.png" class="align-center" src="../_images/GUI_TSfiles.png" style="width: 600px;" /></a>
+<a class="reference internal image-reference" href="../_images/GUI_TSfiles.png"><img alt="../_images/GUI_TSfiles.png" class="align-center" src="../_images/GUI_TSfiles.png" style="width: 600px;" />
+</a>
 <ul class="simple">
 <li><p>Click on <code class="docutils literal notranslate"><span class="pre">Add</span> <span class="pre">Video(s)</span> <span class="pre">file</span></code>to add the video file. This is the video recorded from CameraControl GUI and is necessary to for DLC analysis. NOTE: There should always be 2 files per session/attempt.</p></li>
 </ul>
 </section>
 <section id="submit-the-session">
-<h3>9. Submit the session<a class="headerlink" href="#submit-the-session" title="Permalink to this heading">#</a></h3>
+<h3>9. Submit the session<a class="headerlink" href="#submit-the-session" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Once all information is entered, click on the <code class="docutils literal notranslate"><span class="pre">Submit</span></code> button at the bottom and wait for the confirmation pop-up window. This will send the information to the server and save the files in the correct folder structure. Check the terminal in case of errors.</p></li>
 </ul>
 </section>
 <section id="run-dlc-analaysis-of-videos-perform-this-step-at-the-end-of-your-training-day-after-entering-all-sessions">
-<h3>10. Run DLC Analaysis of videos (Perform this step at the end of your training day, after entering ALL sessions)<a class="headerlink" href="#run-dlc-analaysis-of-videos-perform-this-step-at-the-end-of-your-training-day-after-entering-all-sessions" title="Permalink to this heading">#</a></h3>
+<h3>10. Run DLC Analaysis of videos (Perform this step at the end of your training day, after entering ALL sessions)<a class="headerlink" href="#run-dlc-analaysis-of-videos-perform-this-step-at-the-end-of-your-training-day-after-entering-all-sessions" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Videos are analysed on the rig machine. Their output <code class="docutils literal notranslate"><span class="pre">.h5</span></code> files are saved in the same folder as the video files and sent over to the server.</p></li>
 <li><p>Analyse all your videos: Click on the <code class="docutils literal notranslate"><span class="pre">Run</span> <span class="pre">DLC</span></code> button in the GUI.</p></li>
 </ul>
-<a class="reference internal image-reference" href="../_images/GUI_runDLC.png"><img alt="../_images/GUI_runDLC.png" class="align-center" src="../_images/GUI_runDLC.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="../_images/GUI_runDLC.png"><img alt="../_images/GUI_runDLC.png" class="align-center" src="../_images/GUI_runDLC.png" style="width: 400px;" />
+</a>
 <ul class="simple">
 <li><p>Click on <code class="docutils literal notranslate"><span class="pre">Select</span> <span class="pre">individual</span> <span class="pre">videos</span> <span class="pre">to</span> <span class="pre">analyze</span></code> and choose, at once, all video files you want to analyse (all videos of the day), both <code class="docutils literal notranslate"><span class="pre">wheelsUnder</span></code>and <code class="docutils literal notranslate"><span class="pre">wheelsSide</span></code>videos.</p></li>
 <li><p>Add <code class="docutils literal notranslate"><span class="pre">DLC</span> <span class="pre">Config</span> <span class="pre">[Side]</span> <span class="pre">file</span></code> and <code class="docutils literal notranslate"><span class="pre">DLC</span> <span class="pre">Config</span> <span class="pre">[Under]</span> <span class="pre">file</span></code> by clicking on the respective buttons and choosing their respective <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>file. These are the config files used for the analysis.</p></li>
@@ -576,7 +593,7 @@ Moreover, this is directly related to our use of DataJoint for data storage and 
 </section>
 </section>
 <section id="trouble-shooting">
-<h2>Trouble shooting<a class="headerlink" href="#trouble-shooting" title="Permalink to this heading">#</a></h2>
+<h2>Trouble shooting<a class="headerlink" href="#trouble-shooting" title="Link to this heading">#</a></h2>
 <div class="tip admonition">
 <p class="admonition-title">If you mis-entered a session and you realize it after submitting</p>
 <ul class="simple">
@@ -626,7 +643,7 @@ Moreover, this is directly related to our use of DataJoint for data storage and 
               
               
               
-                <footer class="prev-next-footer">
+                <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
     <a class="left-prev"
@@ -655,6 +672,7 @@ Moreover, this is directly related to our use of DataJoint for data storage and 
             
               
                 <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
 
   <div class="sidebar-secondary-item">
   <div class="page-toc tocsection onthispage">
@@ -705,7 +723,7 @@ By MWMathis Lab
 
   <p class="copyright">
     
-      © Copyright 2022.
+      © Copyright 2023.
       <br/>
     
   </p>
@@ -733,8 +751,8 @@ By MWMathis Lab
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../_static/scripts/bootstrap.js?digest=5b4479735964841361fd"></script>
-<script src="../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd"></script>
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
 
   <footer class="bd-footer">
   </footer>
