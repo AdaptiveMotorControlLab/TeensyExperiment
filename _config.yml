@@ -1,11 +1,19 @@
 title: TeensyExperiment
-author: MWMathis Lab
-logo: docs/images/logo.png
+author: Mackenzie Weygandt Mathis
+copyright: "2018–present"
+logo: https://mlabofai.org/assets/img/logo-mark-light.webp
 only_build_toc_files: true
 
 sphinx:
+  recursive_update: true
   config:
     autodoc_mock_imports: "list"
+    html_theme_options:
+      logo:
+        image_light: https://mlabofai.org/assets/img/logo-mark-light.webp
+        image_dark: https://mlabofai.org/assets/img/logo-mark-dark.webp
+        link: https://mlabofai.org/
+        alt_text: M-Lab of Adaptive Intelligence
   extra_extensions:
     - numpydoc
 
@@ -17,7 +25,7 @@ html:
   use_issues_button: true
   use_repository_button: true
   extra_footer: |
-    <div>Powered by <a href="https://jupyterbook.org/">Jupyter Book</a>.</div>
+    <div><a href="https://mlabofai.org/">M-Lab of Adaptive Intelligence</a> · Powered by <a href="https://jupyterbook.org/">Jupyter Book</a>.</div>
 
 repository:
   url: https://github.com/AdaptiveMotorControlLab/TeensyExperiment #change me
